@@ -203,7 +203,7 @@ export default function HouseScene({
           const updated = placedItems.map((p) =>
             p.instanceId === draggingPlacedId ? { ...p, x, y } : p
           );
-          onUpdatePlacedItems?.(activeRoomId, updated);
+          onUpdatePlacedItems?.(activeRoom.id, updated);
         }
       }
     };
@@ -223,10 +223,10 @@ export default function HouseScene({
             x,
             y,
             flipped: false,
-            layer: dragGhost.item.category === 'rug' ? 'back' : 'back',
+            layer: 'back',
           };
           sfx.correct();
-          onUpdatePlacedItems?.(activeRoomId, [...placedItems, newInst]);
+          onUpdatePlacedItems?.(activeRoom.id, [...placedItems, newInst]);
           setSelectedInstanceId(newInst.instanceId);
         }
         setDragGhost(null);
@@ -236,7 +236,7 @@ export default function HouseScene({
         if (isHoveringReturn) {
           sfx.click();
           onUpdatePlacedItems?.(
-            activeRoomId,
+            activeRoom.id,
             placedItems.filter((p) => p.instanceId !== draggingPlacedId)
           );
           setSelectedInstanceId(null);
@@ -252,7 +252,7 @@ export default function HouseScene({
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
     };
-  }, [dragGhost, draggingPlacedId, isHoveringReturn, placedItems, activeRoomId, onUpdatePlacedItems]);
+  }, [dragGhost, draggingPlacedId, isHoveringReturn, placedItems, activeRoom.id, onUpdatePlacedItems]);
 
   // Flechas laterales inteligentes: solo si existe otro cuarto construido en el mismo piso
   const currentFloor = activeRoom.floor || 1;
