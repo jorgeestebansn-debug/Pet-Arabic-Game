@@ -427,7 +427,17 @@ export default function App() {
               activeRoomAnim={activeRoomAnim}
               roomMood={roomMood}
               debugOverrides={isDebugMode ? debugOverrides : null}
-              onPetTap={handlePetTap}
+              onPetTap={() => {
+                sfx.correct();
+                setRoomOverrideLine(null);
+                setRoomTempAnim('happy');
+                setShowRoomBubble(true);
+                audioService.playDialogue({
+                  arabic: activeRoomDialogue.arabic,
+                  rate: 1.0,
+                });
+                setTimeout(() => setRoomTempAnim(null), 2000);
+              }}
             />
 
         <HudBar
@@ -521,50 +531,8 @@ export default function App() {
                 </button>
               </div>
 
-              {/* الصاحب في النص */}
-              <div className="flex flex-col items-center">
-                {!showRoomBubble && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sfx.click();
-                      setShowRoomBubble(true);
-                      audioService.playDialogue({
-                        arabic: activeRoomDialogue.arabic,
-                        rate: 1.0,
-                      });
-                    }}
-                    className="mb-1 cozy-pill px-3 py-0.5 text-xs font-arabic font-bold text-[#4a2810] flex items-center gap-1.5 cursor-pointer hover:scale-105 transition"
-                    dir="rtl"
-                  >
-                    <span>💬</span>
-                    <span className="truncate max-w-[140px]">{activeRoomDialogue.arabic}</span>
-                  </button>
-                )}
-
-                <PetAvatar
-                  petId={gameState.petId}
-                  equipped={gameState.equipped}
-                  animation={activeRoomAnim}
-                  thoughtIcon={
-                    roomMood !== 'happy' && !roomTempAnim
-                      ? activeRoomDialogue.thoughtIcon
-                      : null
-                  }
-                  sizeClass="w-36 h-36 sm:w-40 sm:h-40"
-                  onClick={() => {
-                    sfx.correct();
-                    setRoomOverrideLine(null);
-                    setRoomTempAnim('happy');
-                    setShowRoomBubble(true);
-                    audioService.playDialogue({
-                      arabic: activeRoomDialogue.arabic,
-                      rate: 1.0,
-                    });
-                    setTimeout(() => setRoomTempAnim(null), 2000);
-                  }}
-                />
-              </div>
+              {/* الصاحب بيتحرك بحرية جوه HouseScene */}
+              <div className="w-36 h-36 sm:w-40 sm:h-40 pointer-events-none" />
 
               {/* اليمين: السوق */}
               <button
