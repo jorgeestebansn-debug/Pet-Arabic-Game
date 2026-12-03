@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getPetById } from '../data/pets';
 import PetAvatar from './PetAvatar';
+import { translateEsToEnLive } from '../utils/i18nHelper';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
 
@@ -40,7 +41,9 @@ export default function RpgDialogueScene({
   const [totalFriendshipGain, setTotalFriendshipGain] = useState(0);
   const [totalXpGain, setTotalXpGain] = useState(0);
   const [memoryUpdates, setMemoryUpdates] = useState({});
+  const [enLineText, setEnLineText] = useState('');
 
+  const isEn = gameState.settings?.studyLanguage === 'en';
   const userKey = gameState.userGender === 'f' ? 'user_f' : 'user_m';
   const currentNode =
     chapter.nodes.find((n) => n.id === nodeId) || chapter.nodes[0];
@@ -51,12 +54,16 @@ export default function RpgDialogueScene({
 
   useEffect(() => {
     setShowTranslation(false);
+    setEnLineText('');
     if (line?.ar) {
       audioService.playDialogue({ arabic: line.ar, rate: 1.0 });
     }
+    if (isEn && line?.es) {
+      translateEsToEnLive(line.es).then((res) => setEnLineText(res));
+    }
     return () => audioService.stopPlayback();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nodeId]);
+  }, [nodeId, isEn]);
 
   const handleRevealTranslation = () => {
     sfx.click();
@@ -208,7 +215,7 @@ export default function RpgDialogueScene({
               dir="ltr"
             >
               <div className="font-mono text-[#ffd04d]">{line?.translit}</div>
-              <div className="text-[#FFF8EB]/90">{line?.es}</div>
+              <div className="text-[#FFF8EB]/90">{isEn ? enLineText || line?.es : line?.es}</div>
             </div>
           )}
 

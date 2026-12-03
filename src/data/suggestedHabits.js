@@ -10,6 +10,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_study_ar_30',
     titleEs: 'Estudiar árabe 30 min',
+    titleEn: 'Study Arabic 30 min',
     titleAr: 'أذاكر عربي نص ساعة',
     translit: "Azaker arabi noss sa'a",
     category: 'study',
@@ -24,6 +25,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_listen_ar_10',
     titleEs: 'Escuchar 10 min de audio en árabe',
+    titleEn: 'Listen to Arabic audio 10 min',
     titleAr: 'أسمع عربي عشر دقايق',
     translit: "Asma' arabi ashar da'ayek",
     category: 'study',
@@ -38,6 +40,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_review_vocab',
     titleEs: 'Repasar vocabulario nuevo',
+    titleEn: 'Review new vocabulary',
     titleAr: 'أراجع كلمات جديدة',
     translit: "Arage' kalimat gedeeda",
     category: 'study',
@@ -52,6 +55,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_talk_neighbor',
     titleEs: 'Hablar 1 vez con un vecino del barrio',
+    titleEn: 'Talk once with a neighbor',
     titleAr: 'أتكلم مع جار في الحي',
     translit: "Atkallem ma'a gar fel-hayy",
     category: 'study',
@@ -68,6 +72,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_brush_teeth',
     titleEs: 'Lavarme los dientes',
+    titleEn: 'Brush my teeth',
     titleAr: 'أغسل سناني',
     translit: 'Aghsel senani',
     category: 'selfcare',
@@ -82,6 +87,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_drink_water',
     titleEs: 'Tomar un vaso de agua',
+    titleEn: 'Drink a glass of water',
     titleAr: 'أشرب مية',
     translit: 'Ashrab mayya',
     category: 'selfcare',
@@ -96,6 +102,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_sleep_early',
     titleEs: 'Dormir a buena hora',
+    titleEn: 'Go to sleep on time',
     titleAr: 'أنام بدري',
     translit: 'Anam badri',
     category: 'selfcare',
@@ -110,6 +117,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_walk_15',
     titleEs: 'Estirarme o caminar 15 min',
+    titleEn: 'Stretch or walk 15 min',
     titleAr: 'أتمشى شوية',
     translit: 'Atmasha shwayya',
     category: 'selfcare',
@@ -126,6 +134,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_make_bed',
     titleEs: 'Tender la cama',
+    titleEn: 'Make my bed',
     titleAr: 'أرتب سريري',
     translit: 'Aratteb sereeri',
     category: 'home',
@@ -140,6 +149,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_tidy_room',
     titleEs: 'Ordenar mi espacio',
+    titleEn: 'Tidy my room',
     titleAr: 'أرتب أوضتي',
     translit: 'Aratteb odti',
     category: 'home',
@@ -154,6 +164,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_cook_meal',
     titleEs: 'Preparar comida rica',
+    titleEn: 'Prepare a nice meal',
     titleAr: 'أجهز أكل حلو',
     translit: 'Agahhez akl helw',
     category: 'home',
@@ -170,6 +181,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_focus_25',
     titleEs: 'Sesión de enfoque libre 25 min',
+    titleEn: 'Focus session 25 min',
     titleAr: 'جلسة تركيز',
     translit: 'Galsat tarkeez',
     category: 'focus',
@@ -184,6 +196,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_breathe_5',
     titleEs: 'Respirar profundo 5 min',
+    titleEn: 'Deep breathing 5 min',
     titleAr: 'أخد نفس عميق وأرتاح',
     translit: 'Akhod nafas ameeq w artah',
     category: 'focus',
@@ -198,6 +211,7 @@ export const SUGGESTED_HABITS = [
   {
     id: 'habit_read_20',
     titleEs: 'Leer un rato 20 min',
+    titleEn: 'Read for 20 min',
     titleAr: 'أقرأ شوية',
     translit: 'Aqra shwayya',
     category: 'focus',

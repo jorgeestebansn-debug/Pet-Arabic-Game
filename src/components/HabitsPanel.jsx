@@ -40,6 +40,7 @@ export default function HabitsPanel({
 
   const pet = getPetById(gameState.petId);
   const isUserF = gameState.userGender === 'f';
+  const isEn = gameState.settings?.studyLanguage === 'en';
 
   // Incomplete first, completed at bottom
   const sortedHabits = useMemo(() => {
@@ -169,7 +170,7 @@ export default function HabitsPanel({
               <span className="text-2xl shrink-0">{h.icon || '⭐'}</span>
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-black text-[#3d2314] truncate" dir="ltr">
-                  {h.titleEs}
+                  {isEn ? h.titleEn || h.titleEs : h.titleEs}
                 </div>
 
                 {h.titleAr && (
@@ -327,7 +328,7 @@ export default function HabitsPanel({
                             <span className="text-xl">{s.icon}</span>
                             <div className="min-w-0">
                               <div className="text-xs font-black text-[#3d2314] truncate" dir="ltr">
-                                {s.titleEs}
+                                {isEn ? s.titleEn || s.titleEs : s.titleEs}
                               </div>
                               <div className="font-arabic text-[11px] font-bold text-[#7B4B28] truncate">
                                 {s.titleAr}
@@ -368,7 +369,7 @@ export default function HabitsPanel({
                       required
                       value={titleEs}
                       onChange={(e) => setTitleEs(e.target.value)}
-                      placeholder="Ej. Estudiar verbos 20 min"
+                      placeholder={isEn ? 'e.g. Study verbs 20 min' : 'Ej. Estudiar verbos 20 min'}
                       className="w-full bg-[#FFF9ED] border-2 border-[#C8A176] rounded-xl px-3 py-1.5 text-xs font-bold text-[#3d2314]"
                       dir="ltr"
                     />

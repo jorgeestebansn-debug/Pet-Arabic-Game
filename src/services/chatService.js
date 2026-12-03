@@ -2,6 +2,7 @@ import { getPetById, PETS } from '../data/pets';
 import { SHOP_ITEMS, PET_SHOP_CATEGORIES, FURNITURE_CATEGORIES } from '../data/shopItems';
 import { LEVELS } from '../data/levels';
 import { VOCAB_ITEMS } from '../data/vocab';
+import { translateEsToEnLive } from '../utils/i18nHelper';
 
 /**
  * Motor de Chat Tutor + Conversación en Árabe Egipcio Coloquial (chatService.js):
@@ -705,9 +706,10 @@ async function generateOfflineTutorReply(userText, context) {
   const dictHit = findDictionaryMatch(raw);
 
   if (dictHit) {
+    const meaning = isEn ? await translateEsToEnLive(dictHit.es) : dictHit.es;
     return {
       arabic: `${dictHit.ar}`,
-      explanation: `📖 "${dictHit.ar}"${dictHit.tr ? ` (${dictHit.tr})` : ''}: ${dictHit.es}`,
+      explanation: `📖 "${dictHit.ar}"${dictHit.tr ? ` (${dictHit.tr})` : ''}: ${meaning}`,
       emotion: 'happy',
       mode: 'offline',
     };
@@ -718,9 +720,12 @@ async function generateOfflineTutorReply(userText, context) {
   if (isTranslateIntent && query) {
     const reverseHit = findReverseTranslationMatch(query);
     if (reverseHit) {
+      const note = isEn ? await translateEsToEnLive(reverseHit.es) : reverseHit.es;
       return {
         arabic: reverseHit.ar,
-        explanation: `🔄 "${rawQuery}" en árabe egipcio: "${reverseHit.ar}"${reverseHit.tr ? ` (${reverseHit.tr})` : ''} — ${reverseHit.es}`,
+        explanation: isEn
+          ? `🔄 "${rawQuery}" in Egyptian Arabic: "${reverseHit.ar}"${reverseHit.tr ? ` (${reverseHit.tr})` : ''} — ${note}`
+          : `🔄 "${rawQuery}" en árabe egipcio: "${reverseHit.ar}"${reverseHit.tr ? ` (${reverseHit.tr})` : ''} — ${note}`,
         emotion: 'happy',
         mode: 'offline',
       };
@@ -759,19 +764,21 @@ async function generateOfflineTutorReply(userText, context) {
   if (isQuestionIntent) {
     return {
       arabic: `ولا يهمك ${friendVocAr}! اكتبلي الكلمة العربي أو دوس على أي كلمة فوق وأنا أشرحلك معناها فوراً!`,
-      explanation:
-        '💡 No te preocupes: toca cualquiera de los botones de palabras arriba (como مهمات, السوق, دولابي, جنيه, إزيك) o pega aquí la palabra árabe que viste en la pantalla y te explico exactamente qué significa.',
+      explanation: isEn
+        ? '💡 No worries: tap any word chip above (like مهمات, السوق, دولابي, جنيه, إزيك) or paste any Arabic/English/Spanish word here and I will translate it.'
+        : '💡 No te preocupes: toca cualquiera de los botones de palabras arriba (como مهمات, السوق, دولابي, جنيه, إزيك) o pega aquí la palabra árabe que viste en la pantalla y te explico exactamente qué significa.',
       emotion: 'idle',
       mode: 'offline',
     };
   }
 
   // 2. Saludos
-  if (/اهلا|أهلا|سلام|ازيك|إزيك|صباح|مساء|hola|buenos|ezay|ahlan|salam/.test(q + ' ' + raw)) {
+  if (/اهلا|أهلا|سلام|ازيك|إزيك|صباح|مساء|hola|buenos|hello|hi|ezay|ahlan|salam/.test(q + ' ' + raw)) {
     return {
       arabic: `أهلاً بيك! أنا ${mabsoutPet} أوي، الحمد لله! إزيك و${aamelAr} النهاردة؟`,
-      explanation:
-        '🗣️ Significa: "¡Hola! Estoy muy feliz, ¡gracias a Dios! ¿Cómo estás y qué tal te va hoy?" (إزيك = ¿cómo estás? • عامل/عاملة إيه = ¿qué tal?).',
+      explanation: isEn
+        ? '🗣️ Means: "Hello! I am very happy, thank God! How are you doing today?" (إزيك = how are you? • عامل/عاملة إيه = how is it going?).'
+        : '🗣️ Significa: "¡Hola! Estoy muy feliz, ¡gracias a Dios! ¿Cómo estás y qué tal te va hoy?" (إزيك = ¿cómo estás? • عامل/عاملة إيه = ¿qué tal?).',
       emotion: 'happy',
       mode: 'offline',
     };

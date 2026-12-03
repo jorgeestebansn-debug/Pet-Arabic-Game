@@ -576,6 +576,7 @@ export default function App() {
             <div className="pointer-events-auto w-full">
               <RoomDialogueBubbles
                 activeRoomDialogue={showRoomBubble ? activeRoomDialogue : null}
+                studyLanguage={gameState.settings?.studyLanguage || 'es'}
                 onAskAboutText={(txt) => openTutorChatWith(txt)}
               />
             </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { VOCAB_ITEMS } from '../data/vocab';
+import { translateEsToEnLive } from '../utils/i18nHelper';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
 
@@ -14,6 +15,7 @@ function shuffleVocab(items) {
 
 export default function RoomDialogueBubbles({
   activeRoomDialogue,
+  studyLanguage = 'es',
   onAskAboutText,
 }) {
   const vocabDeck = useMemo(() => shuffleVocab(VOCAB_ITEMS), []);
@@ -23,6 +25,7 @@ export default function RoomDialogueBubbles({
   const [isListening, setIsListening] = useState(false);
   const [visible, setVisible] = useState(false);
   const [usingRoomOverride, setUsingRoomOverride] = useState(Boolean(activeRoomDialogue?.arabic));
+  const [enExplanation, setEnExplanation] = useState('');
 
   useEffect(() => {
     if (activeRoomDialogue?.arabic) {
@@ -50,6 +53,23 @@ export default function RoomDialogueBubbles({
             ? `${vocabItem.es} — مثال: "${vocabItem.example}"`
             : vocabItem.es,
         };
+
+  const isEn = studyLanguage === 'en';
+  const rawExplanation = currentPhrase.explanation;
+
+  useEffect(() => {
+    let active = true;
+    if (!isEn || !showExplanation || !rawExplanation) {
+      setEnExplanation('');
+      return undefined;
+    }
+    translateEsToEnLive(rawExplanation).then((res) => {
+      if (active) setEnExplanation(res);
+    });
+    return () => {
+      active = false;
+    };
+  }, [isEn, showExplanation, rawExplanation]);
 
   const handlePlay = (rate) => {
     sfx.click();
@@ -154,7 +174,7 @@ export default function RoomDialogueBubbles({
               className="mt-1.5 text-[11px] font-semibold text-[#5C2E16] bg-[#FFF2D6] border border-[#E6C79C] rounded-xl px-2 py-1 leading-snug"
               dir="ltr"
             >
-              {currentPhrase.explanation}
+              {isEn ? enExplanation || currentPhrase.explanation : currentPhrase.explanation}
             </p>
           )}
 
@@ -209,7 +229,13 @@ export default function RoomDialogueBubbles({
           </button>
 
           <span className="text-[11px] font-bold text-[#2b4257] truncate">
-            {turn === 3 ? 'Siguiente frase' : `¿Qué significa "${firstWord}"?`}
+            {turn === 3
+              ? isEn
+                ? 'Next phrase'
+                : 'Siguiente frase'
+              : isEn
+                ? `What does "${firstWord}" mean?`
+                : `¿Qué significa "${firstWord}"?`}
           </span>
 
           <button

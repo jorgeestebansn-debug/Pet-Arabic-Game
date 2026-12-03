@@ -56,6 +56,8 @@ export default function FocusTimerOverlay({
   if (!activeTimer || !habit) return null;
 
   const isStudy = habit.category === 'study';
+  const isEn = gameState.settings?.studyLanguage === 'en';
+  const habitLabel = isEn ? habit.titleEn || habit.titleEs : habit.titleEs;
   const elapsedMinutes = elapsedMs / 60000;
 
   return (
@@ -76,7 +78,7 @@ export default function FocusTimerOverlay({
 
         <div className="relative z-10 flex flex-col items-center gap-3 text-center">
           <div className="cozy-pill px-3.5 py-1 text-xs font-arabic font-black text-[#3d2314]">
-            {habit.icon} {habit.titleAr || habit.titleEs}
+            {habit.icon} {habit.titleAr || habitLabel}
           </div>
 
           <div className="pet-idle">
@@ -101,7 +103,7 @@ export default function FocusTimerOverlay({
           </div>
 
           <p className="font-arabic text-xs font-bold text-[#ffd04d]">
-            يلا نركز سوا! ({habit.titleEs})
+            يلا نركز سوا! ({habitLabel})
           </p>
         </div>
       </div>
