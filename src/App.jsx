@@ -478,20 +478,6 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     sfx.click();
-                    setHouseRoomType((r) => (r === 'home' ? 'kitchen' : 'home'));
-                  }}
-                  className="relative cozy-card w-[74px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
-                >
-                  <span className="text-xl leading-none">{houseRoomType === 'home' ? '🍳' : '🛋️'}</span>
-                  <span className="font-arabic font-extrabold text-[11px] text-[#3d2314]">
-                    {houseRoomType === 'home' ? 'المطبخ' : 'الصالة'}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
                     switchSceneWithTransition('neighborhood');
                   }}
                   className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
