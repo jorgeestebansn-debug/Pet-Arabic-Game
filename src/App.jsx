@@ -35,6 +35,7 @@ import {
 } from './components/CozyIcons';
 import { audioService } from './services/audioService';
 import { sfx } from './services/sfxService';
+import { loadCloudSave, syncCloudSave } from './services/supabaseService';
 
 export default function App() {
   const [gameState, setGameState] = useState(() => loadGameState());
@@ -49,8 +50,31 @@ export default function App() {
   const [levelUpBanner, setLevelUpBanner] = useState(null);
 
   useEffect(() => {
+    let active = true;
+    loadCloudSave().then((cloudState) => {
+      if (!active || !cloudState) return;
+      setGameState((prev) => {
+        const prevScore = (prev.xp || 0) + (prev.learnedVocab?.length || 0) * 10;
+        const cloudScore = (cloudState.xp || 0) + (cloudState.learnedVocab?.length || 0) * 10;
+        if (cloudScore > prevScore || (!prev.adopted && cloudState.adopted)) {
+          return { ...prev, ...cloudState };
+        }
+        return prev;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
     sfx.setEnabled(gameState.settings?.sfxEnabled ?? true);
     saveGameState(gameState);
+
+    const timer = setTimeout(() => {
+      syncCloudSave(gameState);
+    }, 1200);
+    return () => clearTimeout(timer);
   }, [gameState]);
 
   const petSpecies = useMemo(() => getPetById(gameState.petId), [gameState.petId]);
