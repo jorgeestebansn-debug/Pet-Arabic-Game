@@ -13,6 +13,7 @@ export default function SettingsModal({
   const [userGender, setUserGender] = useState(gameState.userGender);
   const [petGender, setPetGender] = useState(gameState.petGender);
   const [sfxEnabled, setSfxEnabled] = useState(gameState.settings?.sfxEnabled ?? true);
+  const [studyLanguage, setStudyLanguage] = useState(gameState.settings?.studyLanguage || 'es');
   const [llmProvider, setLlmProvider] = useState(gameState.settings?.llmProvider || 'gemini');
   const [llmApiKey, setLlmApiKey] = useState(gameState.settings?.llmApiKey || '');
   const [llmModel, setLlmModel] = useState(
@@ -33,6 +34,7 @@ export default function SettingsModal({
       settings: {
         ...gameState.settings,
         sfxEnabled,
+        studyLanguage,
         llmProvider,
         llmApiKey: llmApiKey.trim(),
         llmModel:
@@ -95,6 +97,32 @@ export default function SettingsModal({
                 </option>
               ))}
             </select>
+          </div>
+
+          <div>
+            <label className="block font-arabic text-[11px] font-bold text-[#5c3920] mb-1">
+              🌍 لغة الشرح والترجمة
+            </label>
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={() => setStudyLanguage('es')}
+                className={`cozy-btn py-1.5 text-xs font-bold ${
+                  studyLanguage === 'es' ? 'cozy-btn-yellow' : ''
+                }`}
+              >
+                🇪🇸 Español / عربي
+              </button>
+              <button
+                type="button"
+                onClick={() => setStudyLanguage('en')}
+                className={`cozy-btn py-1.5 text-xs font-bold ${
+                  studyLanguage === 'en' ? 'cozy-btn-yellow' : ''
+                }`}
+              >
+                🇬🇧 English / عربي
+              </button>
+            </div>
           </div>
 
           <div>

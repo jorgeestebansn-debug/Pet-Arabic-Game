@@ -29,6 +29,7 @@ export default function FreeChatModal({
   embedded = false,
 }) {
   const isUserF = gameState.userGender === 'f';
+  const isEn = gameState.settings?.studyLanguage === 'en';
 
   const initialGreeting = {
     id: 'welcome_msg',
@@ -37,8 +38,9 @@ export default function FreeChatModal({
       arabic: isUserF
         ? `أهلاً يا قمر! لو فيه أي كلمة في اللعبة مش فاهماها اسأليني هنا وأنا أشرحلك معناها!`
         : `أهلاً يا صاحبي! لو فيه أي كلمة في اللعبة مش فاهمها اسألني هنا وأنا أشرحلك معناها!`,
-      explanation:
-        '💬 Pregúntame qué significa cualquier palabra en árabe, o escribe cualquier palabra en español o inglés (ej. "¿cómo se dice agua?" / "how do you say coffee?") y te la traduzco al árabe.',
+      explanation: isEn
+        ? '💬 Ask me what any Arabic word means, or type any word/sentence in English or Spanish to translate it to Egyptian Arabic.'
+        : '💬 Pregúntame qué significa cualquier palabra en árabe, o escribe cualquier palabra en español o inglés (ej. "¿cómo se dice agua?" / "how do you say coffee?") y te la traduzco al árabe.',
       emotion: 'happy',
     },
   };

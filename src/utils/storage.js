@@ -112,6 +112,7 @@ export const DEFAULT_GAME_STATE = {
   settings: {
     sfxEnabled: true,
     voiceMuted: false,
+    studyLanguage: 'es', // 'es' (Español/Árabe) | 'en' (English/Arabic)
     llmProvider: 'gemini',
     llmApiKey: '',
     llmModel: 'gemini-2.5-flash',

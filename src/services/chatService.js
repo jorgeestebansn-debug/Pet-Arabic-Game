@@ -524,18 +524,18 @@ async function fetchLiveTranslationFallback(query, srcLang) {
   return null;
 }
 
-async function fetchArabicToSpanishFallback(arabicText) {
+async function fetchArabicToSpanishFallback(arabicText, targetLang = 'es') {
   const cleanAr = arabicText
     .replace(/^(؟|\?|يعني إيه|معناها إيه|ايه معنى)\s*/i, '')
     .trim();
   if (!cleanAr || !/[\u0600-\u06FF]/.test(cleanAr)) return null;
 
-  const gtx = await fetchGoogleTranslate(cleanAr, 'ar', 'es');
+  const gtx = await fetchGoogleTranslate(cleanAr, 'ar', targetLang);
   if (gtx?.translated) {
     return { ar: cleanAr, es: gtx.translated, tr: gtx.romanization || '' };
   }
 
-  const mm = await fetchMyMemoryTranslate(cleanAr, 'ar', 'es');
+  const mm = await fetchMyMemoryTranslate(cleanAr, 'ar', targetLang);
   if (mm?.translated) {
     return { ar: cleanAr, es: mm.translated, tr: '' };
   }
@@ -650,7 +650,8 @@ function findDictionaryMatch(userText) {
   return null;
 }
 
-export function buildEgyptianSystemPrompt({ petName, petId, petGender, userGender, level }) {
+export function buildEgyptianSystemPrompt({ petName, petId, petGender, userGender, level, studyLanguage = 'es' }) {
+  const targetLangName = studyLanguage === 'en' ? 'INGLÉS (English)' : 'ESPAÑOL';
   const pet = getPetById(petId);
   const petGenderDesc =
     petGender === 'f'
@@ -671,7 +672,7 @@ C) Pedirte la traducción de palabras o frases del ESPAÑOL o INGLÉS al árabe 
 REGLAS:
 1. Tu respuesta principal en "arabic" debe estar SIEMPRE en árabe egipcio coloquial natural (nunca Fusha). Si el jugador pidió traducir una palabra o frase del español/inglés al árabe, pon la traducción en árabe egipcio directamente en "arabic" para que pueda escuchar su pronunciación.
 2. Tu género es ${petGenderDesc}. El género del jugador es ${userGenderDesc}. Nivel del jugador: ${level}.
-3. En "explanation", si el jugador preguntó qué significa algo o pidió traducir del español/inglés, explícale en el idioma que usó (español o inglés) la traducción, su pronunciación aproximada en letras latinas y cómo se usa en Egipto. Si solo está conversando en árabe, pon una breve guía útil en español o traducción rápida de lo que dijiste para ayudarlo a aprender.
+3. En "explanation", responde SIEMPRE en ${targetLangName}: si el jugador preguntó qué significa algo o pidió traducir del español/inglés, explícale en ${targetLangName} la traducción, su pronunciación aproximada en letras latinas y cómo se usa en Egipto. Si solo está conversando en árabe, pon una breve guía útil en ${targetLangName} de lo que dijiste para ayudarlo a aprender.
 
 FORMATO JSON ESTRICTO:
 {
@@ -682,7 +683,8 @@ FORMATO JSON ESTRICTO:
 }
 
 async function generateOfflineTutorReply(userText, context) {
-  const { petName, petGender, userGender } = context;
+  const { petName, petGender, userGender, studyLanguage = 'es' } = context;
+  const isEn = studyLanguage === 'en';
   const raw = userText.trim();
   const q = raw.toLowerCase();
 
@@ -729,21 +731,25 @@ async function generateOfflineTutorReply(userText, context) {
       const pron = liveResult.romanization ? ` (${liveResult.romanization})` : '';
       return {
         arabic: liveResult.translated,
-        explanation: `🇪🇬 "${rawQuery}" en árabe egipcio: ${liveResult.translated}${pron} — Toca 🔊 اسمع para escuchar cómo se pronuncia.`,
+        explanation: isEn
+          ? `🇪🇬 "${rawQuery}" in Egyptian Arabic: ${liveResult.translated}${pron} — Tap 🔊 اسمع to hear it.`
+          : `🇪🇬 "${rawQuery}" en árabe egipcio: ${liveResult.translated}${pron} — Toca 🔊 اسمع para escuchar cómo se pronuncia.`,
         emotion: 'happy',
         mode: 'translate',
       };
     }
   }
 
-  // 1c. Si escribió una palabra en árabe que no está en los diccionarios locales, traducirla al español
+  // 1c. Si escribió una palabra en árabe que no está en los diccionarios locales, traducirla al idioma elegido
   if (/[\u0600-\u06FF]/.test(raw)) {
-    const arToEs = await fetchArabicToSpanishFallback(raw);
-    if (arToEs) {
-      const pron = arToEs.tr ? ` (${arToEs.tr})` : '';
+    const arToTarget = await fetchArabicToSpanishFallback(raw, studyLanguage);
+    if (arToTarget) {
+      const pron = arToTarget.tr ? ` (${arToTarget.tr})` : '';
       return {
-        arabic: arToEs.ar,
-        explanation: `🌐 "${arToEs.ar}"${pron} significa: ${arToEs.es}`,
+        arabic: arToTarget.ar,
+        explanation: isEn
+          ? `🌐 "${arToTarget.ar}"${pron} means: ${arToTarget.es}`
+          : `🌐 "${arToTarget.ar}"${pron} significa: ${arToTarget.es}`,
         emotion: 'happy',
         mode: 'translate',
       };
@@ -874,6 +880,7 @@ export async function sendChatMessage({ userMessage, history = [], gameState }) 
     petGender: gameState.petGender,
     userGender: gameState.userGender,
     level: gameState.level,
+    studyLanguage: gameState.settings?.studyLanguage || 'es',
   };
 
   if (!apiKey) {
