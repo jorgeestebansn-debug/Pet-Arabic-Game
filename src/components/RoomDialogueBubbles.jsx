@@ -21,6 +21,7 @@ export default function RoomDialogueBubbles({
   const [turn, setTurn] = useState(1); // 1: Pet speaks, 2: Player asks, 3: Pet explains
   const [showExplanation, setShowExplanation] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [usingRoomOverride, setUsingRoomOverride] = useState(Boolean(activeRoomDialogue?.arabic));
 
   useEffect(() => {
@@ -95,8 +96,41 @@ export default function RoomDialogueBubbles({
 
   const firstWord = currentPhrase.arabic.split(' ')[0];
 
+  if (!visible) {
+    return (
+      <div className="dialogue-container relative w-full pointer-events-none flex justify-start">
+        <button
+          type="button"
+          onClick={() => {
+            sfx.click();
+            setVisible(true);
+          }}
+          className="pointer-events-auto w-9 h-9 rounded-full cozy-btn cozy-btn-yellow flex items-center justify-center text-base shadow-md"
+          title="إظهار الكلمات"
+        >
+          💬
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="dialogue-container relative w-full pointer-events-none space-y-2.5">
+      {/* Botón circular para ocultar los globos flotantes */}
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => {
+            sfx.click();
+            setVisible(false);
+          }}
+          className="pointer-events-auto w-7 h-7 rounded-full cozy-btn flex items-center justify-center text-xs font-black shadow-sm"
+          title="إخفاء"
+        >
+          ✕
+        </button>
+      </div>
+
       {/* Globo de la Mascota (arriba a la izquierda) */}
       <div className="flex justify-start">
         <div
