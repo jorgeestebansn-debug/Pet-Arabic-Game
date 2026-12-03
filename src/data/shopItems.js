@@ -519,6 +519,45 @@ export const SHOP_ITEMS = [
     energyGain: 20,
     happinessGain: 20,
   },
+  // ==================== أثاث جديد (33 قطعة) ====================
+  { id: 'bed_blue_single', category: 'furnitureLeft', nameAr: 'سرير أزرق', descAr: 'سرير فردي مريح بمفرش أزرق.', price: 140, unlockLevel: 1, roomWidth: 155, image: '/assets/furniture/bed_blue_single.png' },
+  { id: 'bed_dark_single', category: 'furnitureLeft', nameAr: 'سرير أسود', descAr: 'سرير فردي مودرن بلون غامق.', price: 150, unlockLevel: 1, roomWidth: 155, image: '/assets/furniture/bed_dark_single.png' },
+  { id: 'bed_green_single', category: 'furnitureLeft', nameAr: 'سرير أخضر', descAr: 'سرير فردي مريح بمفرش أخضر.', price: 150, unlockLevel: 1, roomWidth: 155, image: '/assets/furniture/bed_green_single.png' },
+  { id: 'bed_blue_double', category: 'furnitureLeft', nameAr: 'سرير كبير أزرق', descAr: 'سرير كبير واسع ومريح.', price: 240, unlockLevel: 2, roomWidth: 205, image: '/assets/furniture/bed_blue_double.png' },
+  { id: 'bed_cream_double', category: 'furnitureLeft', nameAr: 'سرير كبير بيج', descAr: 'سرير ملكي دافي بلون بيج.', price: 260, unlockLevel: 2, roomWidth: 215, image: '/assets/furniture/bed_cream_double.png' },
+
+  { id: 'armchair_blue', category: 'furnitureLeft', nameAr: 'كرسي فوتيه أزرق', descAr: 'كرسي مريح للقعدة والراحة.', price: 95, unlockLevel: 1, roomWidth: 140, image: '/assets/furniture/armchair_blue.png' },
+  { id: 'armchair_dark', category: 'furnitureLeft', nameAr: 'كرسي فوتيه رمادي', descAr: 'فوتيه شيك بلون رمادي.', price: 95, unlockLevel: 1, roomWidth: 140, image: '/assets/furniture/armchair_dark.png' },
+  { id: 'armchair_cream', category: 'furnitureLeft', nameAr: 'كرسي فوتيه بيج', descAr: 'فوتيه ناعم بلون كريمي.', price: 100, unlockLevel: 1, roomWidth: 140, image: '/assets/furniture/armchair_cream.png' },
+  { id: 'sofa_blue', category: 'furnitureLeft', nameAr: 'كنبة زرقا', descAr: 'كنبة واسعة ليك ولضيوفك.', price: 180, unlockLevel: 2, roomWidth: 195, image: '/assets/furniture/sofa_blue.png' },
+  { id: 'sofa_dark', category: 'furnitureLeft', nameAr: 'كنبة سودة', descAr: 'كنبة مودرن مريحة جداً.', price: 190, unlockLevel: 2, roomWidth: 195, image: '/assets/furniture/sofa_dark.png' },
+  { id: 'sofa_cream', category: 'furnitureLeft', nameAr: 'كنبة بيج', descAr: 'كنبة فخمة بلون فاتح.', price: 200, unlockLevel: 2, roomWidth: 195, image: '/assets/furniture/sofa_cream.png' },
+
+  { id: 'table_square', category: 'furnitureRight', nameAr: 'ترابيزة مربعة', descAr: 'ترابيزة خشب عملية.', price: 85, unlockLevel: 1, roomWidth: 135, image: '/assets/furniture/table_square.png' },
+  { id: 'table_round', category: 'furnitureRight', nameAr: 'ترابيزة مدورة', descAr: 'ترابيزة صغيرة للشاي.', price: 85, unlockLevel: 1, roomWidth: 125, image: '/assets/furniture/table_round.png' },
+  { id: 'table_coffee', category: 'furnitureRight', nameAr: 'ترابيزة قهوة', descAr: 'ترابيزة صالة طويلة.', price: 105, unlockLevel: 1, roomWidth: 155, image: '/assets/furniture/table_coffee.png' },
+  { id: 'desk_study', category: 'furnitureRight', nameAr: 'مكتب مذاكرة', descAr: 'مكتب خشب بدرج للمذاكرة.', price: 150, unlockLevel: 2, roomWidth: 165, image: '/assets/furniture/desk_study.png' },
+  { id: 'tv_stand', category: 'furnitureLeft', nameAr: 'تليفزيون وترابيزة', descAr: 'شاشة وترابيزة صالة.', price: 230, unlockLevel: 3, roomWidth: 190, image: '/assets/furniture/tv_stand.png' },
+  { id: 'bookshelf_dark', category: 'furnitureRight', nameAr: 'مكتبة كتب', descAr: 'مكتبة مليانة كتب ملونة.', price: 165, unlockLevel: 2, roomWidth: 155, image: '/assets/furniture/bookshelf_dark.png' },
+
+  { id: 'wardrobe_wood', category: 'furnitureLeft', nameAr: 'دولاب خشب', descAr: 'دولاب كبير للهدوم.', price: 210, unlockLevel: 2, roomWidth: 165, image: '/assets/furniture/wardrobe_wood.png' },
+  { id: 'dresser_3drawer', category: 'furnitureLeft', nameAr: 'تسريحة ٣ أدراج', descAr: 'وحدة أدراج خشبية أنيقة.', price: 145, unlockLevel: 1, roomWidth: 145, image: '/assets/furniture/dresser_3drawer.png' },
+  { id: 'nightstand_small', category: 'furnitureRight', nameAr: 'كومودينو', descAr: 'كومودينو خشب جنب السرير.', price: 75, unlockLevel: 1, roomWidth: 110, image: '/assets/furniture/nightstand_small.png' },
+  { id: 'cabinet_white', category: 'furnitureRight', nameAr: 'دولاب صغير أبيض', descAr: 'خزانة صغيرة بضلفة بيضا.', price: 110, unlockLevel: 1, roomWidth: 125, image: '/assets/furniture/cabinet_white.png' },
+  { id: 'shelf_plant_books', category: 'furnitureRight', nameAr: 'رف كتب وزرع', descAr: 'رف ديكور بكتب وزرعة.', price: 125, unlockLevel: 1, roomWidth: 145, image: '/assets/furniture/shelf_plant_books.png' },
+  { id: 'lamp_floor_cream', category: 'furnitureRight', nameAr: 'أباجورة طويلة', descAr: 'أباجورة أرضية دافية.', price: 95, unlockLevel: 1, roomWidth: 105, image: '/assets/furniture/lamp_floor_cream.png' },
+  { id: 'lamp_desk_black', category: 'furnitureRight', nameAr: 'أباجورة مكتب', descAr: 'مصباح مكتب أسود.', price: 70, unlockLevel: 1, roomWidth: 95, image: '/assets/furniture/lamp_desk_black.png' },
+  { id: 'plant_fiddle', category: 'furnitureRight', nameAr: 'زرعة كبيرة', descAr: 'نبتة خضرا بتنور الأوضة.', price: 80, unlockLevel: 1, roomWidth: 110, image: '/assets/furniture/plant_fiddle.png' },
+
+  { id: 'rug_blue_rect', category: 'rug', nameAr: 'سجادة زرقا', descAr: 'سجادة مستطيلة زرقا ناعمة.', price: 110, unlockLevel: 1, roomWidth: 220, image: '/assets/furniture/rug_blue_rect.png' },
+  { id: 'rug_diamond_cream', category: 'rug', nameAr: 'سجادة بيج', descAr: 'سجادة بنقشة هندسية بيج.', price: 125, unlockLevel: 1, roomWidth: 225, image: '/assets/furniture/rug_diamond_cream.png' },
+  { id: 'rug_blue_round', category: 'rug', nameAr: 'سجادة مدورة زرقا', descAr: 'سجادة دائرية زرقا.', price: 100, unlockLevel: 1, roomWidth: 190, image: '/assets/furniture/rug_blue_round.png' },
+  { id: 'rug_green_rect', category: 'rug', nameAr: 'سجادة خضرا', descAr: 'سجادة خضرا مريحة.', price: 110, unlockLevel: 1, roomWidth: 215, image: '/assets/furniture/rug_green_rect.png' },
+
+  { id: 'art_mountain', category: 'wallDecor', nameAr: 'لوحة جبل', descAr: 'تابلوه منظر طبيعي للجبل.', price: 65, unlockLevel: 1, roomWidth: 112, image: '/assets/furniture/art_mountain.png' },
+  { id: 'art_star', category: 'wallDecor', nameAr: 'لوحة نجمة', descAr: 'برواز بنجمة ذهبية.', price: 60, unlockLevel: 1, roomWidth: 105, image: '/assets/furniture/art_star.png' },
+  { id: 'clock_modern', category: 'wallDecor', nameAr: 'ساعة حيط', descAr: 'ساعة حيط كلاسيك مدورة.', price: 75, unlockLevel: 1, roomWidth: 105, image: '/assets/furniture/clock_modern.png' },
+  { id: 'wall_shelf_books', category: 'wallDecor', nameAr: 'رف حيط بكتب', descAr: 'رف حيط صغير بكتب وزرعة.', price: 85, unlockLevel: 1, roomWidth: 125, image: '/assets/furniture/wall_shelf_books.png' },
 ];
 
 export function getItemById(itemId) {

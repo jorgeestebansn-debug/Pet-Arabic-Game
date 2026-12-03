@@ -15,6 +15,7 @@ const MAX_X = 88;
 
 function getRoomBaseWidth(item) {
   if (!item) return 120;
+  if (item.roomWidth) return item.roomWidth;
   if (item.category === 'window') return 165;
   if (item.category === 'rug') return 220;
   if (item.category === 'ceilingLamp') return 104;
