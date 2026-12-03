@@ -30,6 +30,7 @@ import NeighborhoodModal from './components/NeighborhoodModal';
 import RpgDialogueScene from './components/RpgDialogueScene';
 import LevelUpModal from './components/LevelUpModal';
 import SceneTransition from './components/SceneTransition';
+import HouseScene from './components/HouseScene';
 import {
   ChatBubbleIcon,
   ChestIcon,
@@ -421,9 +422,13 @@ export default function App() {
 
         {currentScene === 'house' && (
           <>
-            <div className="absolute inset-0 z-0">
-              <RoomBackground equippedRoom={gameState.equippedRoom} roomType={houseRoomType} />
-            </div>
+            <HouseScene
+              gameState={gameState}
+              activeRoomAnim={activeRoomAnim}
+              roomMood={roomMood}
+              debugOverrides={isDebugMode ? debugOverrides : null}
+              onPetTap={handlePetTap}
+            />
 
         <HudBar
           gameState={gameState}
