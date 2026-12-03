@@ -246,10 +246,23 @@ const REVERSE_ES_EN_TO_AR = [
   { keys: ['zorro', 'fox'], ar: 'ثعلب', tr: "Ta'lab", note: 'Zorro.' },
 ];
 
+function detectSourceLanguage(rawText = '', norm = '') {
+  // Pistas explícitas de inglés vs español
+  const englishSignals =
+    /\b(how do you say|how to say|what does|what is|in arabic|in egyptian|translate|the|you|your|my|this|that|with|from|for|and|water|coffee|tea|bread|house|home|friend|love|sorry|please|thank|thanks|where|when|why|tired|hungry|happy|sad|good|bad|butterfly|dog|cat|car|book|money|help|apple|sky|sun|moon|night|morning|day|time|work|food|eat|drink|sleep|go|come|want|need|like|know|speak)\b/i;
+  const spanishSignals =
+    /[¿¡ñáéíóúü]|\b(como se dice|que significa|que es|en arabe|en egipcio|traduce|traducir|el|la|los|las|un|una|unos|unas|de|del|para|por|con|sin|pero|porque|como|donde|cuando|quien|cuanto|agua|cafe|pan|casa|amigo|amor|perdon|gracias|hola|adios|bueno|malo|feliz|triste|cansado|hambre|quiero|necesito|ayuda|manana|ayer|hoy|ahora)\b/i;
+
+  if (spanishSignals.test(rawText) || spanishSignals.test(norm)) return 'es';
+  if (englishSignals.test(norm)) return 'en';
+  // Por defecto español si no hay pistas claras de inglés (la app es para hispanohablantes)
+  return 'es';
+}
+
 function extractTranslationQuery(rawText = '') {
   const hasArabic = /[\u0600-\u06FF]/.test(rawText);
   if (hasArabic) {
-    return { isTranslateIntent: false, query: '', isEnglishHint: false };
+    return { isTranslateIntent: false, query: '', srcLang: 'ar' };
   }
 
   const norm = normalizeLatin(rawText);
@@ -262,24 +275,21 @@ function extractTranslationQuery(rawText = '') {
   let query = norm.replace(explicitPrefix, '').replace(explicitSuffix, '').trim();
   query = query.replace(/^(la |el |los |las |un |una |a |an |the |to )\s*/i, '').trim();
 
-  const isEnglishHint =
-    /\b(how|what|translate|in arabic|in egyptian|the|water|coffee|tea|bread|house|friend|love|sorry|please|thank|where|when|why|tired|hungry|happy|sad|good|bad)\b/i.test(
-      norm
-    );
+  const srcLang = detectSourceLanguage(rawText, norm);
 
   return {
     isTranslateIntent: isExplicit || query.length >= 2,
     query: query || norm,
-    isEnglishHint,
+    srcLang,
   };
 }
 
 function findReverseTranslationMatch(query) {
   if (!query) return null;
 
-  // 1. Diccionario curado Español/Inglés -> Árabe Egipcio
+  // 1. Diccionario curado Español/Inglés -> Árabe Egipcio (coincidencia exacta, nunca subcadenas falsas)
   for (const entry of REVERSE_ES_EN_TO_AR) {
-    if (entry.keys.some((k) => query === k || (query.length >= 3 && k.includes(query)) || (k.length >= 3 && query.includes(k)))) {
+    if (entry.keys.some((k) => query === k)) {
       return {
         ar: entry.ar,
         tr: entry.tr,
@@ -288,12 +298,15 @@ function findReverseTranslationMatch(query) {
     }
   }
 
-  // 2. Buscar en el significado en español del vocabulario del PDF (228 palabras)
+  // 2. Buscar en el significado en español del vocabulario del PDF (coincidencia exacta de significado)
   for (const v of VOCAB_ITEMS) {
     const normEs = normalizeLatin(v.es);
     if (!normEs) continue;
-    const parts = normEs.split('/').map((p) => p.trim()).filter(Boolean);
-    if (parts.some((p) => p === query || (query.length >= 4 && p.includes(query)))) {
+    const parts = normEs
+      .split(/[\/,]/)
+      .map((p) => p.replace(/\(.*?\)/g, '').trim())
+      .filter(Boolean);
+    if (parts.some((p) => p === query)) {
       return {
         ar: v.ar,
         tr: v.tr,
@@ -302,35 +315,92 @@ function findReverseTranslationMatch(query) {
     }
   }
 
-  // 3. Buscar en glosario de UI
-  for (const entry of UI_GLOSSARY) {
-    const normEs = normalizeLatin(entry.es);
-    if (query.length >= 4 && normEs.includes(query)) {
-      return entry;
-    }
-  }
-
   return null;
 }
 
-async function fetchLiveTranslationFallback(query, isEnglishHint) {
-  if (!query || query.length < 2) return null;
-  const langPair = isEnglishHint ? 'en|ar' : 'es|ar';
+async function fetchGoogleTranslate(query, sl, tl) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 4000);
+  const timeout = setTimeout(() => controller.abort(), 4500);
   try {
-    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(query)}&langpair=${encodeURIComponent(langPair)}`;
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(
+      sl
+    )}&tl=${encodeURIComponent(tl)}&dt=t&dt=rm&q=${encodeURIComponent(query)}`;
     const res = await fetch(url, { signal: controller.signal });
     if (!res.ok) return null;
     const data = await res.json();
-    const translated = data?.responseData?.translatedText?.trim();
-    if (!translated || !/[\u0600-\u06FF]/.test(translated)) return null;
-    return translated;
+    const segments = Array.isArray(data?.[0]) ? data[0] : [];
+    const translated = segments
+      .map((s) => (Array.isArray(s) && typeof s[0] === 'string' ? s[0] : ''))
+      .join('')
+      .trim();
+    const romanization = segments
+      .map((s) => (Array.isArray(s) && typeof s[2] === 'string' ? s[2] : ''))
+      .join(' ')
+      .trim();
+    if (!translated) return null;
+    return { translated, romanization };
   } catch {
     return null;
   } finally {
     clearTimeout(timeout);
   }
+}
+
+async function fetchMyMemoryTranslate(query, sl, tl) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4500);
+  try {
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
+      query
+    )}&langpair=${encodeURIComponent(`${sl}|${tl}`)}`;
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const translated = data?.responseData?.translatedText?.trim();
+    if (!translated) return null;
+    return { translated, romanization: '' };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function fetchLiveTranslationFallback(query, srcLang) {
+  if (!query || query.length < 1) return null;
+
+  // 1. Intentar Google Translate (devuelve traducción + pronunciación romanizada)
+  const gtx = await fetchGoogleTranslate(query, srcLang, 'ar');
+  if (gtx?.translated && /[\u0600-\u06FF]/.test(gtx.translated)) {
+    return gtx;
+  }
+
+  // 2. Respaldo con MyMemory
+  const mm = await fetchMyMemoryTranslate(query, srcLang, 'ar');
+  if (mm?.translated && /[\u0600-\u06FF]/.test(mm.translated)) {
+    return mm;
+  }
+
+  return null;
+}
+
+async function fetchArabicToSpanishFallback(arabicText) {
+  const cleanAr = arabicText
+    .replace(/^(؟|\?|يعني إيه|معناها إيه|ايه معنى)\s*/i, '')
+    .trim();
+  if (!cleanAr || !/[\u0600-\u06FF]/.test(cleanAr)) return null;
+
+  const gtx = await fetchGoogleTranslate(cleanAr, 'ar', 'es');
+  if (gtx?.translated) {
+    return { ar: cleanAr, es: gtx.translated, tr: gtx.romanization || '' };
+  }
+
+  const mm = await fetchMyMemoryTranslate(cleanAr, 'ar', 'es');
+  if (mm?.translated) {
+    return { ar: cleanAr, es: mm.translated, tr: '' };
+  }
+
+  return null;
 }
 
 function findDictionaryMatch(userText) {
@@ -490,8 +560,8 @@ async function generateOfflineTutorReply(userText, context) {
     };
   }
 
-  // 1b. Traducción Español / Inglés -> Árabe Egipcio (diccionario local + respaldo online)
-  const { isTranslateIntent, query, isEnglishHint } = extractTranslationQuery(raw);
+  // 1b. Traducción Español / Inglés -> Árabe (diccionario egipcio local + traductor en vivo para cualquier palabra)
+  const { isTranslateIntent, query, srcLang } = extractTranslationQuery(raw);
   if (isTranslateIntent && query) {
     const reverseHit = findReverseTranslationMatch(query);
     if (reverseHit) {
@@ -503,11 +573,26 @@ async function generateOfflineTutorReply(userText, context) {
       };
     }
 
-    const liveTranslated = await fetchLiveTranslationFallback(query, isEnglishHint);
-    if (liveTranslated) {
+    const liveResult = await fetchLiveTranslationFallback(query, srcLang);
+    if (liveResult) {
+      const pron = liveResult.romanization ? ` (${liveResult.romanization})` : '';
       return {
-        arabic: liveTranslated,
-        explanation: `🌐 "${query}" en árabe: ${liveTranslated} (toca 🔊 اسمع arriba para escuchar la pronunciación).`,
+        arabic: liveResult.translated,
+        explanation: `🌐 "${query}" en árabe: ${liveResult.translated}${pron} — Toca 🔊 اسمع para escuchar cómo se pronuncia.`,
+        emotion: 'happy',
+        mode: 'translate',
+      };
+    }
+  }
+
+  // 1c. Si escribió una palabra en árabe que no está en los diccionarios locales, traducirla al español
+  if (/[\u0600-\u06FF]/.test(raw)) {
+    const arToEs = await fetchArabicToSpanishFallback(raw);
+    if (arToEs) {
+      const pron = arToEs.tr ? ` (${arToEs.tr})` : '';
+      return {
+        arabic: arToEs.ar,
+        explanation: `🌐 "${arToEs.ar}"${pron} significa: ${arToEs.es}`,
         emotion: 'happy',
         mode: 'translate',
       };
