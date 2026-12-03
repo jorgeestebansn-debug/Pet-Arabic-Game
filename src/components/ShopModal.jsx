@@ -6,6 +6,7 @@ import {
   SHOP_ITEMS,
   isRoomDecorCategory,
 } from '../data/shopItems';
+import { ROOM_BACKGROUNDS } from '../data/backgrounds';
 import ItemPixelIcon from './ItemPixelIcon';
 import PetAvatar from './PetAvatar';
 import RoomBackground from './RoomBackground';
@@ -15,6 +16,8 @@ import { sfx } from '../services/sfxService';
 export default function ShopModal({
   gameState,
   onBuyItem,
+  onBuyBackground,
+  onApplyBackground,
   onEquipItem,
   onClose,
   initialCategory = 'window',
@@ -71,6 +74,96 @@ export default function ShopModal({
       </div>
 
       {!lockToFurniture && (
+        <div className="grid grid-cols-3 gap-1.5 px-3 py-2 bg-[#faecd5] border-b border-[#dfc19a] shrink-0" dir="rtl">
+          <button
+            type="button"
+            onClick={() => handleSwitchMode('pet')}
+            className={`py-1.5 rounded-xl text-xs font-black font-arabic border-2 ${
+              storeMode === 'pet'
+                ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
+                : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
+            }`}
+          >
+            👕 هدوم وأكل
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchMode('furniture')}
+            className={`py-1.5 rounded-xl text-xs font-black font-arabic border-2 ${
+              storeMode === 'furniture'
+                ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
+                : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
+            }`}
+          >
+            🪑 أثاث
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchMode('backgrounds')}
+            className={`py-1.5 rounded-xl text-xs font-black font-arabic border-2 ${
+              storeMode === 'backgrounds'
+                ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
+                : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
+            }`}
+          >
+            🎨 خلفيات
+          </button>
+        </div>
+      )}
+
+      {storeMode === 'backgrounds' && (
+        <div className="flex-1 min-h-0 overflow-y-auto p-2.5 grid grid-cols-2 gap-2" dir="rtl">
+          {ROOM_BACKGROUNDS.map((bg) => {
+            const owned = (gameState.ownedBackgrounds || ['bg_cozy_wood']).includes(bg.id);
+            const unlocked = gameState.level >= bg.unlockLevel;
+            const canAfford = gameState.coins >= bg.price;
+
+            return (
+              <div
+                key={bg.id}
+                className="cozy-card-soft p-2 flex flex-col justify-between gap-1.5"
+              >
+                <img
+                  src={`/assets/backgrounds/${bg.id}.png`}
+                  alt={bg.nameAr}
+                  className="w-full aspect-square object-cover rounded-xl border border-[#dfc19a] pixelated"
+                />
+                <div className="font-arabic font-black text-xs text-[#3d2314] truncate">
+                  {bg.nameAr}
+                </div>
+                {!unlocked ? (
+                  <span className="text-[10px] font-arabic font-bold text-[#991b1b]">
+                    🔒 مستوى {bg.unlockLevel}
+                  </span>
+                ) : owned ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.correct();
+                      onApplyBackground?.(bg.id);
+                    }}
+                    className="cozy-btn cozy-btn-green py-1 text-[11px] font-black font-arabic rounded-xl"
+                  >
+                    مملوك ✓ (استخدمها)
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={!canAfford}
+                    onClick={() => {
+                      sfx.coin();
+                      onBuyBackground?.(bg);
+                    }}
+                    className="cozy-btn cozy-btn-yellow py-1 text-[11px] font-black font-arabic rounded-xl disabled:opacity-50"
+                  >
+                    اشتري ({bg.price} جنيه)
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
         <div className="grid grid-cols-2 gap-1.5 px-2.5 py-1.5 bg-[#faecd6] border-b border-[#e5c9a4] shrink-0" dir="rtl">
           <button
             type="button"

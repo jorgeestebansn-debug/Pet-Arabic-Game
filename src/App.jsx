@@ -572,6 +572,28 @@ export default function App() {
                 gameState={gameState}
                 initialCategory={shopInitialCategory}
                 onBuyItem={handleBuyItem}
+                onBuyBackground={(bg) => {
+                  if (gameState.coins < bg.price) return;
+                  setGameState((prev) => ({
+                    ...prev,
+                    coins: prev.coins - bg.price,
+                    ownedBackgrounds: Array.from(
+                      new Set([...(prev.ownedBackgrounds || ['bg_cozy_wood']), bg.id])
+                    ),
+                  }));
+                }}
+                onApplyBackground={(bgId) => {
+                  setGameState((prev) => {
+                    const rooms = prev.houseRooms?.length
+                      ? prev.houseRooms
+                      : [{ id: 'room_1', nameAr: 'الصالة', unlocked: true, backgroundId: 'bg_cozy_wood', placedItems: [] }];
+                    const updated = rooms.map((r, idx) =>
+                      idx === 0 ? { ...r, backgroundId: bgId } : r
+                    );
+                    return { ...prev, houseRooms: updated };
+                  });
+                  setActiveTab('home');
+                }}
                 onEquipItem={handleEquipItem}
                 onClose={() => setActiveTab('home')}
               />
