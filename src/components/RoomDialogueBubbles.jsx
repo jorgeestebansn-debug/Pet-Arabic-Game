@@ -1,43 +1,28 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { VOCAB_ITEMS } from '../data/vocab';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
 
-const ROOM_PHRASES = [
-  {
-    arabic: 'يلا!',
-    translit: 'Yalla!',
-    explanation: 'Significa "¡Vamos!" o "¡Dale!" en árabe egipcio.',
-  },
-  {
-    arabic: 'إزيك النهاردة؟',
-    translit: 'Ezayyak el-naharda?',
-    explanation: 'Significa "¿Cómo estás hoy?" en árabe egipcio.',
-  },
-  {
-    arabic: 'أنا مبسوط أوي!',
-    translit: 'Ana mabsout awi!',
-    explanation: 'Significa "¡Estoy muy feliz!" en árabe egipcio.',
-  },
-  {
-    arabic: 'تيجي نشرب شاي؟',
-    translit: 'Tigi neshrab shay?',
-    explanation: 'Significa "¿Vamos a tomar té?" en árabe egipcio.',
-  },
-  {
-    arabic: 'تمام يا صاحبي!',
-    translit: 'Tamam ya sahbi!',
-    explanation: 'Significa "¡Todo bien, mi amigo!" en árabe egipcio.',
-  },
-];
+function shuffleVocab(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 export default function RoomDialogueBubbles({
   activeRoomDialogue,
   onAskAboutText,
 }) {
+  const vocabDeck = useMemo(() => shuffleVocab(VOCAB_ITEMS), []);
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [turn, setTurn] = useState(1); // 1: Pet speaks, 2: Player asks, 3: Pet explains
   const [showExplanation, setShowExplanation] = useState(false);
   const [isListening, setIsListening] = useState(false);
+
+  const vocabItem = vocabDeck[phraseIdx % vocabDeck.length];
 
   const currentPhrase = activeRoomDialogue?.arabic
     ? {
@@ -47,7 +32,13 @@ export default function RoomDialogueBubbles({
           activeRoomDialogue.spanish ||
           'Toca "معناها إيه؟" para ver la explicación completa.',
       }
-    : ROOM_PHRASES[phraseIdx % ROOM_PHRASES.length];
+    : {
+        arabic: vocabItem.ar,
+        translit: vocabItem.tr,
+        explanation: vocabItem.example
+          ? `${vocabItem.es} — مثال: "${vocabItem.example}"`
+          : vocabItem.es,
+      };
 
   const handlePlay = (rate) => {
     sfx.click();
@@ -66,7 +57,7 @@ export default function RoomDialogueBubbles({
     } else {
       setShowExplanation(false);
       setTurn(1);
-      setPhraseIdx((prev) => (prev + 1) % ROOM_PHRASES.length);
+      setPhraseIdx((prev) => (prev + 1) % vocabDeck.length);
     }
   };
 
