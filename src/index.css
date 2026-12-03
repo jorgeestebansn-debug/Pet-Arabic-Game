@@ -95,6 +95,25 @@
   color: #3d2314;
 }
 
+@keyframes fadeInBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-bounce {
+  animation: fadeInBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
 /* Píldoras superiores del HUD */
 .cozy-pill {
   background: linear-gradient(180deg, #fff8eb 0%, #f5e2c2 100%);

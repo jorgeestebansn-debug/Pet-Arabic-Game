@@ -25,6 +25,7 @@ import MissionsModal from './components/MissionsModal';
 import FreeChatModal from './components/FreeChatModal';
 import SettingsModal from './components/SettingsModal';
 import DebugCalibrationPanel from './components/DebugCalibrationPanel';
+import RoomDialogueBubbles from './components/RoomDialogueBubbles';
 import {
   ChatBubbleIcon,
   ChestIcon,
@@ -384,67 +385,12 @@ export default function App() {
 
         {activeTab === 'home' && (
           <main className="relative z-10 flex-1 flex flex-col justify-between pt-[76px] pb-[98px] px-3 pointer-events-none">
-            {/* اللافتة العلوية أو كلام الصاحب */}
-            <div className="pointer-events-auto flex flex-col items-center">
-              {!showRoomBubble ? (
-                <div className="relative w-full max-w-[330px]">
-                  <svg
-                    viewBox="0 0 32 32"
-                    className="w-7 h-7 absolute -top-3.5 -left-3 pointer-events-none"
-                  >
-                    <line x1="22" y1="6" x2="25" y2="14" stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />
-                    <line x1="10" y1="12" x2="18" y2="18" stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />
-                    <line x1="6" y1="24" x2="15" y2="25" stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />
-                  </svg>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sfx.click();
-                      setActiveTab('decor');
-                    }}
-                    dir="rtl"
-                    className="w-full cozy-card px-3.5 py-2.5 flex items-center gap-3 text-right cursor-pointer hover:brightness-[1.02] active:translate-y-0.5 transition"
-                  >
-                    <HouseIcon className="w-11 h-11 shrink-0" />
-                    <div className="flex-1 min-w-0">
-                      <h2 className="font-arabic font-extrabold text-base text-[#3d2314] leading-tight">
-                        {hasAnyDecor ? 'كمّل تظبيط بيتك' : 'ظبّط بيتك'}
-                      </h2>
-                      <p className="font-arabic text-xs text-[#6e492e] font-bold truncate">
-                        اشتري أثاث وخلّي الأوضة على مزاجك!
-                      </p>
-                    </div>
-                    <span className="font-display font-bold text-xl text-[#5a3319] pl-1">‹</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="w-full cozy-card p-3 space-y-2 relative" dir="rtl">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-arabic text-base font-extrabold text-[#3d2314] leading-snug flex-1">
-                      {activeRoomDialogue.arabic}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setShowRoomBubble(false)}
-                      className="text-xs font-bold text-[#8c5d38] px-1.5 py-0.5 cursor-pointer shrink-0"
-                    >
-                      ✕
-                    </button>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-[#e2c6a0]">
-                    <VoicePracticeBar arabic={activeRoomDialogue.arabic} compact />
-                    <button
-                      type="button"
-                      onClick={() => openTutorChatWith(activeRoomDialogue.arabic)}
-                      className="cozy-btn cozy-btn-sky font-arabic px-2.5 py-0.5 text-[11px] rounded-full"
-                    >
-                      ❓ معناها إيه؟
-                    </button>
-                  </div>
-                </div>
-              )}
+            {/* Globos flotantes de diálogo RPG en la habitación */}
+            <div className="pointer-events-auto w-full">
+              <RoomDialogueBubbles
+                activeRoomDialogue={showRoomBubble ? activeRoomDialogue : null}
+                onAskAboutText={(txt) => openTutorChatWith(txt)}
+              />
             </div>
 
             {/* أزرار الجنب + الصاحب في النص */}
