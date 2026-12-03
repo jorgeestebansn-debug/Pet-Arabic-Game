@@ -13,6 +13,18 @@ const DEFAULT_ROOMS = [
 const MIN_X = 12;
 const MAX_X = 88;
 
+function getRoomBaseWidth(item) {
+  if (!item) return 120;
+  if (item.category === 'window') return 165;
+  if (item.category === 'rug') return 220;
+  if (item.category === 'ceilingLamp') return 104;
+  if (item.category === 'wallDecor') return 118;
+  if (item.id === 'deco_plant' || item.id === 'deco_lamp' || item.id === 'deco_fanous') {
+    return 108;
+  }
+  return 175; // furnitureLeft / furnitureRight
+}
+
 export default function HouseScene({
   gameState,
   activeRoomAnim,
@@ -305,7 +317,19 @@ export default function HouseScene({
           const item = SHOP_ITEMS.find((i) => i.id === inst.itemId);
           if (!item) return null;
           const isSelected = isEditMode && selectedInstanceId === inst.instanceId;
-          const zIdx = inst.layer === 'front' ? 22 : item.category === 'rug' ? 8 : 12;
+          const zIdx = isSelected
+            ? 50
+            : isEditMode
+              ? 25
+              : inst.layer === 'front'
+                ? 22
+                : item.category === 'rug'
+                  ? 8
+                  : 12;
+          const baseW = getRoomBaseWidth(item);
+          const itemScale = inst.scale ?? 1;
+          const renderSize = Math.round(baseW * itemScale);
+          const barBelow = inst.y < 26;
 
           return (
             <div
@@ -328,31 +352,73 @@ export default function HouseScene({
               style={{
                 left: `${inst.x}%`,
                 top: `${inst.y}%`,
+                width: `${renderSize}px`,
+                height: `${renderSize}px`,
                 transform: 'translate(-50%, -50%)',
                 zIndex: zIdx,
+                pointerEvents: 'auto',
                 touchAction: isEditMode ? 'none' : 'auto',
+                userSelect: 'none',
               }}
-              className={`absolute select-none ${
+              className={`absolute ${
                 isEditMode ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
-              } ${isSelected ? 'ring-2 ring-dashed ring-[#ffd04d] rounded-xl p-0.5 bg-[#ffd04d]/10' : ''}`}
+              } ${isSelected ? 'ring-2 ring-dashed ring-[#ffd04d] rounded-xl bg-[#ffd04d]/10' : ''}`}
             >
               {isSelected && (
                 <div
                   onPointerDown={(e) => e.stopPropagation()}
-                  className="absolute -top-8 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-[#2B1B12]/90 border border-[#ffd04d] rounded-full px-1.5 py-0.5 shadow-md z-30"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ zIndex: 60 }}
+                  className={`absolute left-1/2 -translate-x-1/2 flex items-center gap-1 bg-[#2B1B12]/95 border-2 border-[#ffd04d] rounded-full px-1.5 py-1 shadow-lg ${
+                    barBelow ? '-bottom-11' : '-top-11'
+                  }`}
                 >
                   <button
                     type="button"
                     onClick={() => {
                       sfx.click();
+                      const nextScale = Math.max(0.7, Number((itemScale - 0.15).toFixed(2)));
                       onUpdatePlacedItems?.(
-                        activeRoomId,
+                        activeRoom.id,
+                        placedItems.map((p) =>
+                          p.instanceId === inst.instanceId ? { ...p, scale: nextScale } : p
+                        )
+                      );
+                    }}
+                    className="w-8 h-8 rounded-full bg-[#FFF8EB] text-[#3d2314] font-black text-sm flex items-center justify-center"
+                    title="تصغير"
+                  >
+                    ➖
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      const nextScale = Math.min(1.6, Number((itemScale + 0.15).toFixed(2)));
+                      onUpdatePlacedItems?.(
+                        activeRoom.id,
+                        placedItems.map((p) =>
+                          p.instanceId === inst.instanceId ? { ...p, scale: nextScale } : p
+                        )
+                      );
+                    }}
+                    className="w-8 h-8 rounded-full bg-[#FFF8EB] text-[#3d2314] font-black text-sm flex items-center justify-center"
+                    title="تكبير"
+                  >
+                    ➕
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      onUpdatePlacedItems?.(
+                        activeRoom.id,
                         placedItems.map((p) =>
                           p.instanceId === inst.instanceId ? { ...p, flipped: !p.flipped } : p
                         )
                       );
                     }}
-                    className="text-xs px-1"
+                    className="w-8 h-8 rounded-full bg-[#FFF8EB] text-[#3d2314] font-black text-sm flex items-center justify-center"
                     title="لف"
                   >
                     🔄
@@ -362,30 +428,12 @@ export default function HouseScene({
                     onClick={() => {
                       sfx.click();
                       onUpdatePlacedItems?.(
-                        activeRoomId,
-                        placedItems.map((p) =>
-                          p.instanceId === inst.instanceId
-                            ? { ...p, layer: p.layer === 'front' ? 'back' : 'front' }
-                            : p
-                        )
-                      );
-                    }}
-                    className="text-xs px-1"
-                    title="قدام / ورا"
-                  >
-                    {inst.layer === 'front' ? '⬇️' : '⬆️'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sfx.click();
-                      onUpdatePlacedItems?.(
-                        activeRoomId,
+                        activeRoom.id,
                         placedItems.filter((p) => p.instanceId !== inst.instanceId)
                       );
                       setSelectedInstanceId(null);
                     }}
-                    className="text-xs px-1"
+                    className="w-8 h-8 rounded-full bg-[#fee2e2] text-[#991b1b] font-black text-sm flex items-center justify-center"
                     title="شيل في الصندوق"
                   >
                     📦
@@ -393,8 +441,11 @@ export default function HouseScene({
                 </div>
               )}
 
-              <div style={{ transform: inst.flipped ? 'scaleX(-1)' : undefined }}>
-                <ItemPixelIcon itemId={item.id} className="w-16 h-16" />
+              <div
+                className="w-full h-full pointer-events-none"
+                style={{ transform: inst.flipped ? 'scaleX(-1)' : undefined }}
+              >
+                <ItemPixelIcon itemId={item.id} className="w-full h-full" />
               </div>
             </div>
           );
