@@ -2,143 +2,224 @@ import React, { useState } from 'react';
 import { HOUSE_SLOTS } from '../data/houseExpansion';
 import { sfx } from '../services/sfxService';
 
+const FLOORS_TOP_TO_BOTTOM = [3, 2, 1];
+
 export default function HouseMiniMap({
   gameState,
   activeRoomId,
   onSelectRoom,
   onRequestBuildRoom,
 }) {
-  const [expanded, setExpanded] = useState(false);
+  const [showExpandedModal, setShowExpandedModal] = useState(false);
   const [lockedToast, setLockedToast] = useState('');
 
   const builtRooms = gameState.houseRooms || [];
   const builtMap = new Map(builtRooms.map((r) => [r.id, r]));
 
-  // Mostrar cuartos construidos + el siguiente cuadro disponible (+ o 🔒)
-  const nextSlot = HOUSE_SLOTS.find((s) => !builtMap.has(s.id));
-  const visibleSlots = HOUSE_SLOTS.filter(
-    (s) => builtMap.has(s.id) || (nextSlot && s.id === nextSlot.id)
+  const hasAvailableSlot = HOUSE_SLOTS.some(
+    (s) => !builtMap.has(s.id) && gameState.level >= s.requiredLevel
   );
-  const hasReadyToBuy =
-    nextSlot &&
-    gameState.level >= nextSlot.requiredLevel &&
-    gameState.coins >= nextSlot.cost;
 
-  const maxFloor = visibleSlots.reduce((m, s) => Math.max(m, s.floor), 1);
-  const floors = [];
-  for (let f = maxFloor; f >= 1; f -= 1) {
-    floors.push(f);
-  }
-
-  const showLockedToast = (lvl) => {
-    setLockedToast(`الأوضة دي هتتفتح في مستوى ${lvl}!`);
-    setTimeout(() => setLockedToast(''), 2000);
+  const showLockedNotice = (slot) => {
+    setLockedToast(
+      `الأوضة دي في ${slot.floorNameAr} — هتتفتح في مستوى ${slot.requiredLevel}! (السعر: ${slot.cost} جنيه)`
+    );
+    setTimeout(() => setLockedToast(''), 2600);
   };
 
-  const cellSize = expanded ? 'w-10 h-10 text-base' : 'w-7 h-7 text-xs';
-
   return (
-    <div
-      onClick={(e) => e.stopPropagation()}
-      className="pointer-events-auto relative flex flex-col items-center select-none"
-    >
-      {/* Techo pixel art fiel a la referencia (con chimenea derecha y 2 chispitas doradas) */}
-      <button
-        type="button"
-        onClick={() => {
-          sfx.click();
-          setExpanded((v) => !v);
-        }}
-        className="relative cursor-pointer group focus:outline-none"
-        title="أوض البيت"
+    <>
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="pointer-events-auto relative flex flex-col items-center select-none"
       >
-        <svg
-          viewBox="0 0 120 44"
-          className={`${expanded ? 'w-36' : 'w-28'} h-auto block`}
-          style={{ imageRendering: 'pixelated' }}
+        {/* Techo triangular pixel art */}
+        <button
+          type="button"
+          onClick={() => {
+            sfx.click();
+            setShowExpandedModal(true);
+          }}
+          className="relative cursor-pointer focus:outline-none"
+          title="خريطة البيت"
         >
-          {/* 2 chispitas amarillas doradas arriba a la izquierda */}
-          <g className={hasReadyToBuy ? 'animate-pulse' : ''}>
-            <rect x="14" y="12" width="5" height="9" rx="2" fill="#FBBF24" stroke="#78350F" strokeWidth="1.5" transform="rotate(-18 16 16)" />
-            <rect x="23" y="6" width="5" height="10" rx="2" fill="#FBBF24" stroke="#78350F" strokeWidth="1.5" transform="rotate(-8 25 11)" />
-          </g>
+          <svg
+            viewBox="0 0 112 36"
+            className="w-[108px] h-auto block"
+            style={{ imageRendering: 'pixelated' }}
+          >
+            {hasAvailableSlot && (
+              <g className="animate-pulse">
+                <rect x="10" y="9" width="4" height="8" rx="1.5" fill="#FBBF24" stroke="#78350F" strokeWidth="1.5" transform="rotate(-18 12 13)" />
+                <rect x="18" y="4" width="4" height="9" rx="1.5" fill="#FBBF24" stroke="#78350F" strokeWidth="1.5" transform="rotate(-8 20 8)" />
+              </g>
+            )}
 
-          {/* Chimenea de ladrillo gris/blanco a la derecha */}
-          <rect x="82" y="8" width="14" height="20" fill="#E5E7EB" stroke="#3D2314" strokeWidth="2" />
-          <rect x="80" y="6" width="18" height="4" fill="#9CA3AF" stroke="#3D2314" strokeWidth="2" />
-          <line x1="82" y1="15" x2="96" y2="15" stroke="#9CA3AF" strokeWidth="1.5" />
-          <line x1="82" y1="21" x2="96" y2="21" stroke="#9CA3AF" strokeWidth="1.5" />
+            {/* Chimenea gris a la derecha */}
+            <rect x="78" y="5" width="12" height="18" fill="#E5E7EB" stroke="#3B1E0E" strokeWidth="2" />
+            <rect x="76" y="3" width="16" height="4" fill="#9CA3AF" stroke="#3B1E0E" strokeWidth="2" />
 
-          {/* Techo triangular marrón oscuro con borde interior crema */}
-          <polygon points="10,40 60,8 110,40" fill="#5C2E16" stroke="#3D2314" strokeWidth="3" strokeLinejoin="round" />
-          <polyline points="16,38 60,12 104,38" fill="none" stroke="#FFFDF9" strokeWidth="3.5" strokeLinejoin="round" />
-        </svg>
-      </button>
+            {/* Techo triangular marrón */}
+            <polygon points="6,34 56,5 106,34" fill="#6B3A1E" stroke="#3B1E0E" strokeWidth="3" strokeLinejoin="round" />
+            <polyline points="12,32 56,9 100,32" fill="none" stroke="#FFF6E5" strokeWidth="3" strokeLinejoin="round" />
+          </svg>
+        </button>
 
-      {/* Cuerpo dinámico marrón cálido con las filas de cuartos */}
-      <div className="-mt-1 bg-[#6B4226] border-2 border-[#3D2314] rounded-b-xl px-2 py-1.5 space-y-1 shadow-lg">
-        {floors.map((floorNum) => {
-          const rowSlots = visibleSlots.filter((s) => s.floor === floorNum);
-          if (rowSlots.length === 0) return null;
-          return (
-            <div key={floorNum} className="flex items-center justify-center gap-1">
-              {rowSlots.map((slot) => {
-                const built = builtMap.get(slot.id);
-                const isCurrent = activeRoomId === slot.id;
-                const isUnlocked = gameState.level >= slot.requiredLevel;
-                const canAfford = gameState.coins >= slot.cost;
+        {/* Cuerpo de la casa: 3 pisos x 3 cuartos = 9 slots siempre visibles */}
+        <div
+          style={{ border: '3px solid #3B1E0E', padding: '6px' }}
+          className="-mt-1 bg-[#5A321A] rounded-b-lg shadow-lg space-y-1"
+        >
+          {FLOORS_TOP_TO_BOTTOM.map((floorNum, fIdx) => {
+            const rowSlots = HOUSE_SLOTS.filter((s) => s.floor === floorNum);
+            return (
+              <div
+                key={floorNum}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(3, 28px)',
+                  gap: '4px',
+                }}
+                className={fIdx < 2 ? 'pb-1 border-b border-[#3B1E0E]' : ''}
+              >
+                {rowSlots.map((slot) => {
+                  const built = builtMap.get(slot.id);
+                  const isCurrent = activeRoomId === slot.id;
+                  const isUnlocked = gameState.level >= slot.requiredLevel;
+                  const canAfford = gameState.coins >= slot.cost;
 
-                let cellStyle = 'bg-[#4A2511] border-[#2B1B12] text-[#FFF8EB]';
-                let label = '🔒';
+                  let cellStyle = 'bg-[#3E2211] border-[#261308] text-[#D6C2A8]';
+                  let label = '🔒';
 
-                if (isCurrent) {
-                  cellStyle = 'bg-[#88D16B] border-[#2E5A1E] text-white';
-                  label = built?.icon || '🌱';
-                } else if (built) {
-                  cellStyle = 'bg-[#FFF6E5] border-[#4A2511] text-[#6B4226]';
-                  label = built?.icon || '🏠';
-                } else if (isUnlocked) {
-                  cellStyle = `bg-[#E5E7EB] border-[#4B5563] text-[#16A34A] ${
-                    canAfford ? 'ring-2 ring-[#FBBF24]/80' : ''
-                  }`;
-                  label = '+';
-                }
+                  if (isCurrent) {
+                    cellStyle = 'bg-[#7ED957] border-[#FFF8EB] text-white ring-1 ring-[#ffd04d]';
+                    label = built?.icon || '🌱';
+                  } else if (built) {
+                    cellStyle = 'bg-[#FFF8EB] border-[#3B1E0E] text-[#5A321A]';
+                    label = built?.icon || '🏠';
+                  } else if (isUnlocked) {
+                    cellStyle = `bg-[#E8E2D5] border-[#5A321A] text-[#16A34A] ${
+                      canAfford ? 'ring-2 ring-[#FBBF24] animate-pulse' : ''
+                    }`;
+                    label = '+';
+                  }
 
+                  return (
+                    <button
+                      key={slot.id}
+                      type="button"
+                      onClick={() => {
+                        sfx.click();
+                        if (isCurrent) return;
+                        if (built) {
+                          onSelectRoom?.(slot.id);
+                        } else if (isUnlocked) {
+                          onRequestBuildRoom?.(slot);
+                        } else {
+                          showLockedNotice(slot);
+                        }
+                      }}
+                      className={`w-[28px] h-[28px] rounded border-2 flex items-center justify-center text-xs font-black cursor-pointer transition hover:scale-105 ${cellStyle}`}
+                      title={`${slot.floorNameAr} - ${built?.nameAr || slot.defaultNameAr}`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </div>
+
+        {lockedToast && (
+          <div
+            className="absolute top-full mt-1.5 right-0 px-2.5 py-1 rounded-xl bg-[#2B1B12]/95 border border-[#ffd04d] text-[#ffd04d] text-[10px] font-arabic font-bold whitespace-nowrap shadow-lg z-40"
+            dir="rtl"
+          >
+            {lockedToast}
+          </div>
+        )}
+      </div>
+
+      {/* Vista ampliada en modal (خريطة البيت) */}
+      {showExpandedModal && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="cozy-card w-full max-w-[340px] p-4 space-y-3 animate-fade-in-bounce" dir="rtl">
+            <div className="flex items-center justify-between">
+              <h3 className="font-arabic font-black text-base text-[#3d2314]">
+                🏠 خريطة البيت (٣ أدوار)
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  setShowExpandedModal(false);
+                }}
+                className="cozy-btn px-2 py-0.5 text-xs font-bold rounded-lg"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {FLOORS_TOP_TO_BOTTOM.map((floorNum) => {
+                const rowSlots = HOUSE_SLOTS.filter((s) => s.floor === floorNum);
                 return (
-                  <button
-                    key={slot.id}
-                    type="button"
-                    onClick={() => {
-                      sfx.click();
-                      if (isCurrent) return;
-                      if (built) {
-                        onSelectRoom?.(slot.id);
-                      } else if (isUnlocked) {
-                        onRequestBuildRoom?.(slot);
-                      } else {
-                        showLockedToast(slot.requiredLevel);
-                      }
-                    }}
-                    className={`${cellSize} rounded-md border-2 flex items-center justify-center font-black cursor-pointer transition hover:scale-105`}
-                    title={built?.nameAr || slot.defaultNameAr}
-                  >
-                    {label}
-                  </button>
+                  <div key={floorNum} className="cozy-card-soft p-2 space-y-1.5">
+                    <div className="text-[11px] font-arabic font-black text-[#7B4B28]">
+                      {rowSlots[0].floorNameAr}
+                    </div>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {rowSlots.map((slot) => {
+                        const built = builtMap.get(slot.id);
+                        const isCurrent = activeRoomId === slot.id;
+                        const isUnlocked = gameState.level >= slot.requiredLevel;
+                        return (
+                          <button
+                            key={slot.id}
+                            type="button"
+                            onClick={() => {
+                              sfx.click();
+                              if (built) {
+                                onSelectRoom?.(slot.id);
+                                setShowExpandedModal(false);
+                              } else if (isUnlocked) {
+                                setShowExpandedModal(false);
+                                onRequestBuildRoom?.(slot);
+                              } else {
+                                showLockedNotice(slot);
+                              }
+                            }}
+                            className={`p-1.5 rounded-xl border-2 text-center font-arabic text-[10px] font-bold flex flex-col items-center gap-0.5 ${
+                              isCurrent
+                                ? 'bg-[#7ED957] border-[#2E5A1E] text-white'
+                                : built
+                                  ? 'bg-[#FFF8EB] border-[#5C2E16] text-[#3d2314]'
+                                  : isUnlocked
+                                    ? 'bg-[#E8E2D5] border-[#5A321A] text-[#16A34A]'
+                                    : 'bg-[#3E2211] border-[#261308] text-[#D6C2A8]'
+                            }`}
+                          >
+                            <span className="text-sm">
+                              {built ? built.icon || '🏠' : isUnlocked ? '➕' : '🔒'}
+                            </span>
+                            <span className="truncate w-full">
+                              {built ? built.nameAr : isUnlocked ? `${slot.cost} جنيه` : `Lv ${slot.requiredLevel}`}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 );
               })}
             </div>
-          );
-        })}
-      </div>
-
-      {lockedToast && (
-        <div
-          className="absolute -top-8 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-[#2B1B12]/95 border border-[#ffd04d] text-[#ffd04d] text-[10px] font-arabic font-bold whitespace-nowrap shadow z-30"
-          dir="rtl"
-        >
-          {lockedToast}
+          </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

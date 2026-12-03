@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { sfx } from '../services/sfxService';
 
-const ROOM_ICONS = ['🏠', '🌱', '🛏️', '🍳', '📚', '🎮'];
+const ROOM_ICONS = ['🏠', '🌱', '🛏️', '☕', '📚', '⭐', '🎨', '🍳', '🎮'];
 
 export default function BuildRoomModal({
   slot,
@@ -14,6 +14,7 @@ export default function BuildRoomModal({
 
   if (!slot) return null;
   const canAfford = coins >= slot.cost;
+  const missingCoins = Math.max(0, slot.cost - coins);
 
   return (
     <div
@@ -22,9 +23,14 @@ export default function BuildRoomModal({
     >
       <div className="cozy-card w-full max-w-[320px] p-4 space-y-3 animate-fade-in-bounce" dir="rtl">
         <div className="flex items-center justify-between">
-          <h3 className="font-arabic font-black text-base text-[#3d2314]">
-            🏗️ تبني أوضة جديدة؟
-          </h3>
+          <div>
+            <h3 className="font-arabic font-black text-base text-[#3d2314]">
+              🏗️ تشتري أوضة جديدة؟
+            </h3>
+            <p className="font-arabic text-[11px] font-bold text-[#7B4B28]">
+              {slot.floorNameAr} - {slot.defaultNameAr}
+            </p>
+          </div>
           <button
             type="button"
             onClick={() => {
@@ -54,7 +60,7 @@ export default function BuildRoomModal({
           <label className="block font-arabic font-bold text-xs text-[#5E402D]">
             أيقونة الأوضة:
           </label>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {ROOM_ICONS.map((ic) => (
               <button
                 key={ic}
@@ -63,7 +69,7 @@ export default function BuildRoomModal({
                   sfx.click();
                   setRoomIcon(ic);
                 }}
-                className={`w-9 h-9 rounded-xl border-2 text-base flex items-center justify-center cursor-pointer ${
+                className={`w-8 h-8 rounded-xl border-2 text-sm flex items-center justify-center cursor-pointer ${
                   roomIcon === ic
                     ? 'bg-[#ffd04d] border-[#5C2E16]'
                     : 'bg-[#FFF9ED] border-[#dfc19a]'
@@ -76,11 +82,17 @@ export default function BuildRoomModal({
         </div>
 
         <div className="cozy-card-soft p-2.5 flex items-center justify-between text-xs font-arabic">
-          <span className="font-bold text-[#5E402D]">التكلفة: {slot.cost} جنيه 🪙</span>
+          <span className="font-bold text-[#5E402D]">السعر: {slot.cost} جنيه 🪙</span>
           <span className={`font-black ${canAfford ? 'text-[#2E7D32]' : 'text-[#991b1b]'}`}>
-            رصيدك: {coins} جنيه
+            معاك: {coins} جنيه
           </span>
         </div>
+
+        {!canAfford && (
+          <p className="text-center text-xs font-arabic font-black text-[#991b1b]">
+            محتاج {missingCoins} جنيه كمان!
+          </p>
+        )}
 
         <div className="flex gap-2">
           <button
@@ -92,7 +104,7 @@ export default function BuildRoomModal({
             }}
             className="cozy-btn cozy-btn-green flex-1 py-2 text-xs font-black font-arabic disabled:opacity-50"
           >
-            ✓ ابني الأوضة
+            اشتري وابني الأوضة
           </button>
           <button
             type="button"

@@ -274,8 +274,11 @@ export default function HouseScene({
         </div>
       </div>
 
-      {/* Mini-mapa casita pixel art descansando encima de la barra inferior */}
-      <div className="absolute bottom-[86px] left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+      {/* Mini-mapa casita pixel art fijo en esquina superior derecha */}
+      <div
+        style={{ position: 'absolute', top: '76px', right: '10px', zIndex: 30 }}
+        className="pointer-events-none"
+      >
         <HouseMiniMap
           gameState={gameState}
           activeRoomId={activeRoomId}
