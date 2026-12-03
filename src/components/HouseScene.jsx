@@ -1,16 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PetAvatar from './PetAvatar';
-import RoomBackground from './RoomBackground';
 import { sfx } from '../services/sfxService';
 
-const ROOMS = [
-  { id: 'custom', labelAr: 'أوضة الزينة' },
-  { id: 'living', labelAr: 'الصالة' },
-  { id: 'kitchen', labelAr: 'المطبخ' },
+const DEFAULT_ROOMS = [
+  { id: 'room_1', nameAr: 'الصالة', backgroundId: 'bg_cozy_wood' },
+  { id: 'room_2', nameAr: 'أوضة النوم', backgroundId: 'bg_pastel_rug' },
+  { id: 'room_3', nameAr: 'أوضة المذاكرة', backgroundId: 'bg_explorer' },
 ];
 
-const MIN_X = 14;
-const MAX_X = 86;
+const MIN_X = 12;
+const MAX_X = 88;
 
 export default function HouseScene({
   gameState,
@@ -19,17 +18,47 @@ export default function HouseScene({
   debugOverrides,
   onPetTap,
 }) {
-  const containerRef = useRef(null);
-  const [roomIndex, setRoomIndex] = useState(1); // 0: custom, 1: living, 2: kitchen
-  const [petX, setPetX] = useState(50); // % dentro del cuarto actual [14..86]
+  const viewportRef = useRef(null);
+  const stageRef = useRef(null);
+
+  const rooms = gameState.houseRooms?.length ? gameState.houseRooms : DEFAULT_ROOMS;
+  const [roomIndex, setRoomIndex] = useState(0);
+  const [petX, setPetX] = useState(50); // % dentro de room-stage [12..88]
   const [targetX, setTargetX] = useState(null);
-  const [facing, setFacing] = useState('right'); // 'left' | 'right'
+  const [facing, setFacing] = useState('right');
   const [isWalking, setIsWalking] = useState(false);
   const [dustPuffs, setDustPuffs] = useState([]);
+  const [cameraX, setCameraX] = useState(0);
 
   const keysRef = useRef({});
   const petXRef = useRef(petX);
   petXRef.current = petX;
+
+  const activeRoom = rooms[roomIndex] || rooms[0];
+  const bgSrc = `/assets/backgrounds/${activeRoom.backgroundId || 'bg_cozy_wood'}.png`;
+
+  // Calcular cámara suave para centrar a la mascota dentro de [0, maxScrollX]
+  const updateCameraForPet = (xPct) => {
+    const vp = viewportRef.current;
+    const st = stageRef.current;
+    if (!vp || !st) return;
+    const vpW = vp.clientWidth;
+    const stW = st.clientWidth;
+    const maxScroll = Math.max(0, stW - vpW);
+    const petPx = (xPct / 100) * stW;
+    const desired = Math.max(0, Math.min(maxScroll, petPx - vpW / 2));
+    setCameraX(desired);
+  };
+
+  useEffect(() => {
+    updateCameraForPet(petX);
+  }, [petX, roomIndex]);
+
+  useEffect(() => {
+    const onResize = () => updateCameraForPet(petXRef.current);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   // Movimiento horizontal continuo (Tap-to-Walk + Teclado A/D o Flechas)
   useEffect(() => {
@@ -49,7 +78,7 @@ export default function HouseScene({
 
       if (kx !== 0) {
         setTargetX(null);
-        const speed = 38; // % del cuarto por segundo
+        const speed = 32;
         const nx = Math.max(MIN_X, Math.min(MAX_X, curX + kx * speed * dt));
         setFacing(kx < 0 ? 'left' : 'right');
         setIsWalking(true);
@@ -62,7 +91,7 @@ export default function HouseScene({
           setTargetX(null);
           setIsWalking(false);
         } else {
-          const speed = 42;
+          const speed = 36;
           const step = Math.min(dist, speed * dt);
           const dir = dx > 0 ? 1 : -1;
           setFacing(dir < 0 ? 'left' : 'right');
@@ -85,16 +114,13 @@ export default function HouseScene({
     if (!isWalking) return undefined;
     const interval = setInterval(() => {
       const id = `${Date.now()}_${Math.random()}`;
-      setDustPuffs((prev) => [
-        ...prev.slice(-4),
-        { id, x: petXRef.current, dir: facing },
-      ]);
+      setDustPuffs((prev) => [...prev.slice(-4), { id, x: petXRef.current }]);
       setTimeout(() => {
         setDustPuffs((prev) => prev.filter((p) => p.id !== id));
       }, 450);
     }, 240);
     return () => clearInterval(interval);
-  }, [isWalking, facing]);
+  }, [isWalking]);
 
   // Teclado horizontal únicamente
   useEffect(() => {
@@ -114,127 +140,125 @@ export default function HouseScene({
     };
   }, []);
 
-  const handleRoomClick = (e) => {
-    const el = containerRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
+  const handleStageClick = (e) => {
+    const st = stageRef.current;
+    if (!st) return;
+    const rect = st.getBoundingClientRect();
     const clickXPct = ((e.clientX - rect.left) / rect.width) * 100;
     const clampedX = Math.max(MIN_X, Math.min(MAX_X, clickXPct));
     setTargetX(clampedX);
   };
 
   const switchRoom = (nextIdx, enterFrom) => {
-    if (nextIdx < 0 || nextIdx >= ROOMS.length) return;
+    if (nextIdx < 0 || nextIdx >= rooms.length) return;
     sfx.click();
     setTargetX(null);
     setIsWalking(false);
     setRoomIndex(nextIdx);
-    setPetX(enterFrom === 'left' ? 20 : 80);
+    setPetX(enterFrom === 'left' ? 22 : 78);
     setFacing(enterFrom === 'left' ? 'right' : 'left');
   };
 
-  const prevRoom = roomIndex > 0 ? ROOMS[roomIndex - 1] : null;
-  const nextRoom = roomIndex < ROOMS.length - 1 ? ROOMS[roomIndex + 1] : null;
+  const prevRoom = roomIndex > 0 ? rooms[roomIndex - 1] : null;
+  const nextRoom = roomIndex < rooms.length - 1 ? rooms[roomIndex + 1] : null;
 
   return (
     <div
-      ref={containerRef}
-      onClick={handleRoomClick}
-      className="absolute inset-0 z-0 overflow-hidden select-none cursor-pointer"
+      ref={viewportRef}
+      className="absolute inset-0 z-0 overflow-hidden select-none bg-[#2B1B12]"
     >
-      {/* 3 cuartos con transición deslizante estilo Pet Society */}
+      {/* Contenedor único de escena: 100% alto, proporción 1:1, sin cortes */}
       <div
+        ref={stageRef}
+        onClick={handleStageClick}
         style={{
-          width: '300%',
           height: '100%',
-          transform: `translateX(-${(roomIndex * 100) / 3}%)`,
-          transition: 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
+          aspectRatio: '1 / 1',
+          width: 'auto',
+          transform: `translateX(-${cameraX}px)`,
+          transition: isWalking ? 'transform 0.12s linear' : 'transform 0.35s ease-out',
         }}
-        className="flex h-full"
+        className="room-stage relative cursor-pointer"
       >
-        {/* Cuarto 0: أوضة الزينة */}
-        <div className="relative w-1/3 h-full flex flex-col bg-[#4A2613] border-r-4 border-[#3a1d0d]">
-          <div className="h-[74px] shrink-0 bg-gradient-to-b from-[#4A2613] to-[#6E3B1E] border-b-4 border-[#3a1d0d]" />
-          <div className="flex-1 bg-[#f5e6cf]" />
-          <div className="h-[42%] bg-gradient-to-b from-[#c77946] to-[#a95f32] border-t-4 border-[#864b2b]" />
-        </div>
-
-        {/* Cuarto 1: الصالة */}
-        <div className="relative w-1/3 h-full border-r-4 border-[#3a1d0d]">
-          <RoomBackground equippedRoom={gameState.equippedRoom} roomType="home" />
-        </div>
-
-        {/* Cuarto 2: المطبخ */}
-        <div className="relative w-1/3 h-full">
-          <RoomBackground equippedRoom={gameState.equippedRoom} roomType="kitchen" />
-        </div>
-      </div>
-
-      {/* Indicador de destino en la línea fija del suelo */}
-      {targetX !== null && (
-        <div
+        <img
+          src={bgSrc}
+          alt={activeRoom.nameAr}
+          onLoad={() => updateCameraForPet(petX)}
+          draggable={false}
           style={{
-            left: `${targetX}%`,
-            bottom: '16%',
-            transform: 'translate(-50%, 50%)',
+            height: '100%',
+            width: '100%',
+            imageRendering: 'pixelated',
           }}
-          className="absolute z-10 w-6 h-2.5 rounded-full border-2 border-[#ffd04d] bg-[#ffd04d]/35 animate-ping pointer-events-none"
+          className="block select-none pointer-events-none"
         />
-      )}
 
-      {/* Partículas pixel art de polvo detrás de los pies */}
-      {dustPuffs.map((p) => (
-        <div
-          key={p.id}
-          style={{
-            left: `${p.x}%`,
-            bottom: '16%',
-          }}
-          className="absolute z-10 w-2.5 h-2.5 rounded-sm bg-[#f5e6cf] border border-[#cfa87b] anim-dust-puff pointer-events-none"
-        />
-      ))}
-
-      {/* Sombra ovalada separada en el piso */}
-      <div
-        style={{
-          left: `${petX}%`,
-          bottom: '15.5%',
-          transform: 'translateX(-50%)',
-        }}
-        className={`absolute z-10 w-16 h-3.5 rounded-full bg-[#3a1d0d]/30 pointer-events-none ${
-          isWalking ? 'anim-shadow-hop' : ''
-        }`}
-      />
-
-      {/* Contenedor único de mascota + ropa en línea horizontal fija */}
-      <div
-        style={{
-          left: `${petX}%`,
-          bottom: '16%',
-          transform: `translateX(-50%) scaleX(${facing === 'left' ? -1 : 1})`,
-          zIndex: 15,
-        }}
-        onClick={(e) => {
-          e.stopPropagation();
-          onPetTap?.();
-        }}
-        className="pet-wrapper absolute cursor-pointer"
-      >
-        <div className={isWalking ? 'anim-hop-walk' : 'anim-idle-breathe'}>
-          <PetAvatar
-            petId={gameState.petId}
-            equipped={gameState.equipped}
-            animation={activeRoomAnim}
-            thoughtIcon={
-              roomMood === 'hungry' ? '🥙' : roomMood === 'sleepy' ? '💤' : null
-            }
-            sizeClass="w-36 h-36 sm:w-44 sm:h-44"
-            debugOverrides={debugOverrides}
+        {/* Indicador de destino */}
+        {targetX !== null && (
+          <div
+            style={{
+              left: `${targetX}%`,
+              bottom: '16%',
+              transform: 'translate(-50%, 50%)',
+            }}
+            className="absolute z-10 w-6 h-2.5 rounded-full border-2 border-[#ffd04d] bg-[#ffd04d]/35 animate-ping pointer-events-none"
           />
+        )}
+
+        {/* Partículas de polvo */}
+        {dustPuffs.map((p) => (
+          <div
+            key={p.id}
+            style={{
+              left: `${p.x}%`,
+              bottom: '16%',
+            }}
+            className="absolute z-10 w-2.5 h-2.5 rounded-sm bg-[#f5e6cf] border border-[#cfa87b] anim-dust-puff pointer-events-none"
+          />
+        ))}
+
+        {/* Sombra ovalada */}
+        <div
+          style={{
+            left: `${petX}%`,
+            bottom: '15.5%',
+            transform: 'translateX(-50%)',
+          }}
+          className={`absolute z-10 w-16 h-3.5 rounded-full bg-[#3a1d0d]/30 pointer-events-none ${
+            isWalking ? 'anim-shadow-hop' : ''
+          }`}
+        />
+
+        {/* Mascota + ropa sincronizada */}
+        <div
+          style={{
+            left: `${petX}%`,
+            bottom: '16%',
+            transform: `translateX(-50%) scaleX(${facing === 'left' ? -1 : 1})`,
+            zIndex: 15,
+          }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onPetTap?.();
+          }}
+          className="pet-wrapper absolute cursor-pointer"
+        >
+          <div className={isWalking ? 'anim-hop-walk' : 'anim-idle-breathe'}>
+            <PetAvatar
+              petId={gameState.petId}
+              equipped={gameState.equipped}
+              animation={activeRoomAnim}
+              thoughtIcon={
+                roomMood === 'hungry' ? '🥙' : roomMood === 'sleepy' ? '💤' : null
+              }
+              sizeClass="w-36 h-36 sm:w-44 sm:h-44"
+              debugOverrides={debugOverrides}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Flechas circulares flotantes medio-izquierda y medio-derecha (Estilo Pet Society) */}
+      {/* Flechas laterales para cambiar entre habitaciones independientes */}
       {prevRoom && (
         <button
           type="button"
@@ -248,7 +272,7 @@ export default function HouseScene({
             ⬅️
           </span>
           <span className="px-1.5 py-0.5 rounded-md bg-[#2B1B12]/80 text-[#FFF8EB] font-arabic font-bold text-[9px] whitespace-nowrap">
-            {prevRoom.labelAr}
+            {prevRoom.nameAr}
           </span>
         </button>
       )}
@@ -266,7 +290,7 @@ export default function HouseScene({
             ➡️
           </span>
           <span className="px-1.5 py-0.5 rounded-md bg-[#2B1B12]/80 text-[#FFF8EB] font-arabic font-bold text-[9px] whitespace-nowrap">
-            {nextRoom.labelAr}
+            {nextRoom.nameAr}
           </span>
         </button>
       )}
