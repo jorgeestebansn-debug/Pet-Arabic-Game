@@ -75,6 +75,9 @@ export const DEFAULT_GAME_STATE = {
   equippedRoom: { ...DEFAULT_EQUIPPED_ROOM },
   completedMissions: [],
   learnedVocab: [],
+  neighborFriendship: {},
+  neighborMemory: {},
+  completedChapters: [],
   visualAids: {
     showArabic: true,
     showTranslit: true,

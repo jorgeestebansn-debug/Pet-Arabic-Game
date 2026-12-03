@@ -26,6 +26,9 @@ import FreeChatModal from './components/FreeChatModal';
 import SettingsModal from './components/SettingsModal';
 import DebugCalibrationPanel from './components/DebugCalibrationPanel';
 import RoomDialogueBubbles from './components/RoomDialogueBubbles';
+import NeighborhoodModal from './components/NeighborhoodModal';
+import RpgDialogueScene from './components/RpgDialogueScene';
+import LevelUpModal from './components/LevelUpModal';
 import {
   ChatBubbleIcon,
   ChestIcon,
@@ -50,6 +53,7 @@ export default function App() {
   const [roomOverrideLine, setRoomOverrideLine] = useState(null);
   const [roomTempAnim, setRoomTempAnim] = useState(null);
   const [levelUpBanner, setLevelUpBanner] = useState(null);
+  const [activeStory, setActiveStory] = useState(null); // { neighbor, chapter }
   const [debugOverrides, setDebugOverrides] = useState({});
   const isDebugMode =
     typeof window !== 'undefined' && window.location.search.includes('debug=true');
@@ -376,11 +380,11 @@ export default function App() {
         />
 
         {levelUpBanner && (
-          <div className="absolute top-20 inset-x-4 z-50 cozy-card bg-[#ffe270] px-4 py-2.5 flex items-center justify-between animate-bounce" dir="rtl">
-            <span className="font-arabic font-extrabold text-sm text-[#4a2810]">
-              🎉 مبروك! وصلت لمستوى {levelUpBanner}!
-            </span>
-          </div>
+          <LevelUpModal
+            level={levelUpBanner}
+            userGender={gameState.userGender}
+            onClose={() => setLevelUpBanner(null)}
+          />
         )}
 
         {activeTab === 'home' && (
@@ -397,6 +401,20 @@ export default function App() {
             <div className="relative flex items-end justify-center pb-5 pointer-events-auto">
               {/* العمود الشمال: دردشة "اسألني" فوق "مهمات" */}
               <div className="absolute left-0 bottom-12 flex flex-col gap-2.5 items-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setActiveTab('neighborhood');
+                  }}
+                  className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
+                >
+                  <span className="text-2xl leading-none">🏘️</span>
+                  <span className="font-arabic font-extrabold text-xs text-[#3d2314]">
+                    الحي
+                  </span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => openTutorChatWith('')}
@@ -616,6 +634,51 @@ export default function App() {
                   setActiveTab('pet');
                 }}
                 onClose={() => setActiveTab('home')}
+              />
+            )}
+
+            {activeTab === 'neighborhood' && !activeStory && (
+              <NeighborhoodModal
+                gameState={gameState}
+                onStartStory={(neighbor, chapter) =>
+                  setActiveStory({ neighbor, chapter })
+                }
+                onClose={() => setActiveTab('home')}
+              />
+            )}
+
+            {activeTab === 'neighborhood' && activeStory && (
+              <RpgDialogueScene
+                gameState={gameState}
+                neighbor={activeStory.neighbor}
+                chapter={activeStory.chapter}
+                onCompleteChapter={({
+                  neighborId,
+                  chapterId,
+                  friendshipGain,
+                  xpGain,
+                  coinsGain,
+                  memoryUpdates,
+                }) => {
+                  setGameState((prev) => {
+                    const prevPts = prev.neighborFriendship?.[neighborId]?.points || 0;
+                    return applyXpAndCoins(prev, coinsGain, xpGain, {
+                      completedChapters: Array.from(
+                        new Set([...(prev.completedChapters || []), chapterId])
+                      ),
+                      neighborFriendship: {
+                        ...(prev.neighborFriendship || {}),
+                        [neighborId]: { points: prevPts + friendshipGain },
+                      },
+                      neighborMemory: {
+                        ...(prev.neighborMemory || {}),
+                        ...(memoryUpdates || {}),
+                      },
+                    });
+                  });
+                  setActiveStory(null);
+                }}
+                onClose={() => setActiveStory(null)}
               />
             )}
 
