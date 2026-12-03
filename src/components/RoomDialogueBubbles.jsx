@@ -21,7 +21,7 @@ export default function RoomDialogueBubbles({
   const [turn, setTurn] = useState(1); // 1: Pet speaks, 2: Player asks, 3: Pet explains
   const [showExplanation, setShowExplanation] = useState(false);
   const [isListening, setIsListening] = useState(false);
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   const [usingRoomOverride, setUsingRoomOverride] = useState(Boolean(activeRoomDialogue?.arabic));
 
   useEffect(() => {
