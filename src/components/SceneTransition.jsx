@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { getPetById } from '../data/pets';
 
-export default function SceneTransition({ targetScene, petId = 'fox' }) {
+export default function SceneTransition({ targetScene, petId = 'fox', customText = '' }) {
   const pet = getPetById(petId);
 
   useEffect(() => {
@@ -14,9 +14,10 @@ export default function SceneTransition({ targetScene, petId = 'fox' }) {
   if (!targetScene) return null;
 
   const text =
-    targetScene === 'neighborhood'
+    customText ||
+    (targetScene === 'neighborhood'
       ? 'طالعين نتمشى في الحي...'
-      : 'راجعين البيت...';
+      : 'راجعين البيت...');
 
   return (
     <div

@@ -11,7 +11,7 @@ import { sfx } from '../services/sfxService';
 const MAP_HOTSPOTS = [
   { id: 'home', labelAr: 'البيت', left: 50, top: 75, unlockLevel: 1, isHome: true },
   { id: 'ahwa', labelAr: 'القهوة', left: 79, top: 44, unlockLevel: 1, defaultNeighborId: 'cat' },
-  { id: 'florist', labelAr: 'بيت الورد', left: 21, top: 74, unlockLevel: 1, defaultNeighborId: 'rabbit' },
+  { id: 'florist', labelAr: 'العيادة', left: 21, top: 74, unlockLevel: 1, defaultNeighborId: 'rabbit' },
   { id: 'clothes', labelAr: 'محل الهدوم', left: 21, top: 44, unlockLevel: 2, defaultNeighborId: 'raccoon' },
   { id: 'souq', labelAr: 'السوق', left: 50, top: 17, unlockLevel: 2, defaultNeighborId: 'panda' },
   { id: 'midan', labelAr: 'الميدان', left: 50, top: 44, unlockLevel: 3, defaultNeighborId: 'penguin' },

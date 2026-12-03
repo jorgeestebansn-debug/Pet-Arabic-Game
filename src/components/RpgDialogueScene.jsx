@@ -4,15 +4,18 @@ import PetAvatar from './PetAvatar';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
 
-const LOCATION_BACKDROPS = {
-  ahwa: 'from-[#3b2314] via-[#5c361e] to-[#26160c]',
-  florist: 'from-[#2e4730] via-[#486e4a] to-[#1e2f20]',
-  souq: 'from-[#5a3218] via-[#844d25] to-[#341c0d]',
-  bakery: 'from-[#5c381c] via-[#7c4d26] to-[#331e0f]',
-  park: 'from-[#264653] via-[#2a6f5b] to-[#1a2f2a]',
-  post: 'from-[#2b3a55] via-[#415a77] to-[#1b263b]',
-  midan: 'from-[#4a3525] via-[#6d4c33] to-[#291d14]',
-  library: 'from-[#3d2c2e] via-[#5c4033] to-[#24191a]',
+const LOCATION_ROOM_IMAGES = {
+  ahwa: '/assets/rooms/room_cafe.png',
+  florist: '/assets/rooms/room_clinic.png',
+  clinic: '/assets/rooms/room_clinic.png',
+  souq: '/assets/rooms/room_market.png',
+  clothes: '/assets/rooms/room_clothes.png',
+  bakery: '/assets/rooms/room_market.png',
+  travel: '/assets/rooms/room_bedroom.png',
+  post: '/assets/rooms/room_stars.png',
+  library: '/assets/rooms/room_library.png',
+  midan: null,
+  park: null,
 };
 
 const EMOTION_ICON = {
@@ -91,35 +94,53 @@ export default function RpgDialogueScene({
     });
   };
 
-  const backdropClass =
-    LOCATION_BACKDROPS[chapter.location] || LOCATION_BACKDROPS.ahwa;
+  const roomImage =
+    LOCATION_ROOM_IMAGES[chapter.location] ??
+    LOCATION_ROOM_IMAGES[neighbor.locationId] ??
+    null;
 
   return (
-    <div
-      className={`flex-1 min-h-0 relative flex flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-b ${backdropClass}`}
-    >
-      {/* Top bar */}
+    <div className="flex-1 min-h-0 relative flex flex-col justify-between overflow-hidden bg-[#4A2613]">
+      {/* Franja superior: Techo de madera + botón volver al barrio */}
       <div
-        className="relative z-20 flex items-center justify-between px-3 py-2 bg-black/35 backdrop-blur-sm"
+        className="relative z-20 flex items-center justify-between px-3 py-2.5 bg-gradient-to-b from-[#4A2613] to-[#6E3B1E] border-b-2 border-[#3a1d0d] shrink-0"
         dir="rtl"
       >
-        <span className="font-arabic font-black text-xs text-[#FFF8EB]">
-          {neighbor.locationIcon} {chapter.titleAr}
-        </span>
         <button
           type="button"
           onClick={() => {
             sfx.click();
             onClose();
           }}
-          className="px-2.5 py-0.5 rounded-full bg-[#2B1B12]/90 border border-[#E6C79C] text-[#FFF8EB] text-xs font-arabic"
+          className="cozy-btn cozy-btn-yellow px-3 py-1 rounded-full text-xs font-black font-arabic"
         >
-          ✕ خروج
+          🗺️ ارجع الحي
         </button>
+        <span className="font-arabic font-black text-xs text-[#FFF8EB]">
+          {neighbor.locationIcon} {chapter.titleAr}
+        </span>
       </div>
 
-      {/* Portraits face to face */}
-      <div className="relative z-10 flex items-end justify-between px-3 pt-2">
+      {/* Franja central: Interior 1:1 completo al 100% de ancho + retratos sobre el piso */}
+      <div className="relative w-full shrink-0">
+        {roomImage ? (
+          <img
+            src={roomImage}
+            alt=""
+            style={{
+              width: '100%',
+              height: 'auto',
+              aspectRatio: '1 / 1',
+              imageRendering: 'pixelated',
+            }}
+            className="block select-none pointer-events-none"
+          />
+        ) : (
+          <div className="w-full aspect-square bg-gradient-to-b from-[#7dd3fc] via-[#86efac] to-[#4ade80]" />
+        )}
+
+        {/* Portraits face to face */}
+        <div className="absolute inset-x-0 bottom-2 z-10 flex items-end justify-between px-3">
         {/* Player Pet (Left) */}
         <div
           className={`relative transition-all duration-300 ${
@@ -157,10 +178,11 @@ export default function RpgDialogueScene({
             className="w-32 h-32 sm:w-36 sm:h-36 object-contain pixelated"
           />
         </div>
+        </div>
       </div>
 
-      {/* Stacked RPG Dialogue Box */}
-      <div className="relative z-20 p-3 space-y-2 bg-gradient-to-t from-black/75 via-black/45 to-transparent">
+      {/* Franja inferior: Panel oscuro cálido con diálogos y opciones */}
+      <div className="relative z-20 flex-1 min-h-0 overflow-y-auto p-3 space-y-2 bg-[#2B1B12] border-t-4 border-[#5C2E16]">
         <div
           className="bg-[#2B1B12]/90 border-2 border-[#E6C79C] rounded-2xl p-3 space-y-2 text-[#FFF8EB]"
           dir="rtl"

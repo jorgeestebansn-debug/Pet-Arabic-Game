@@ -56,11 +56,14 @@ export default function App() {
   const [levelUpBanner, setLevelUpBanner] = useState(null);
   const [currentScene, setCurrentScene] = useState('house'); // 'house' | 'neighborhood' | 'dialogue'
   const [transitionTarget, setTransitionTarget] = useState(null);
+  const [transitionText, setTransitionText] = useState('');
+  const [houseRoomType, setHouseRoomType] = useState('home'); // 'home' | 'kitchen'
   const [activeStory, setActiveStory] = useState(null); // { neighbor, chapter }
   const [debugOverrides, setDebugOverrides] = useState({});
 
-  const switchSceneWithTransition = (target) => {
+  const switchSceneWithTransition = (target, customText = '') => {
     if (transitionTarget) return;
+    setTransitionText(customText);
     setTransitionTarget(target);
     setTimeout(() => {
       setCurrentScene(target);
@@ -68,6 +71,7 @@ export default function App() {
         setActiveTab('home');
       }
       setTransitionTarget(null);
+      setTransitionText('');
     }, 900);
   };
   const isDebugMode =
@@ -363,14 +367,14 @@ export default function App() {
   return (
     <div className="phone-shell-outer">
       <div className="phone-frame">
-        <SceneTransition targetScene={transitionTarget} petId={gameState.petId} />
+        <SceneTransition targetScene={transitionTarget} petId={gameState.petId} customText={transitionText} />
 
         {currentScene === 'neighborhood' && (
           <NeighborhoodModal
             gameState={gameState}
             onStartStory={(neighbor, chapter) => {
               setActiveStory({ neighbor, chapter });
-              setCurrentScene('dialogue');
+              switchSceneWithTransition('dialogue', `داخلين ${neighbor.locationNameAr}...`);
             }}
             onClose={() => switchSceneWithTransition('house')}
           />
@@ -418,7 +422,7 @@ export default function App() {
         {currentScene === 'house' && (
           <>
             <div className="absolute inset-0 z-0">
-              <RoomBackground equippedRoom={gameState.equippedRoom} />
+              <RoomBackground equippedRoom={gameState.equippedRoom} roomType={houseRoomType} />
             </div>
 
         <HudBar
@@ -470,6 +474,20 @@ export default function App() {
             <div className="relative flex items-end justify-center pb-5 pointer-events-auto">
               {/* العمود الشمال: دردشة "اسألني" فوق "مهمات" */}
               <div className="absolute left-0 bottom-12 flex flex-col gap-2.5 items-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setHouseRoomType((r) => (r === 'home' ? 'kitchen' : 'home'));
+                  }}
+                  className="relative cozy-card w-[74px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
+                >
+                  <span className="text-xl leading-none">{houseRoomType === 'home' ? '🍳' : '🛋️'}</span>
+                  <span className="font-arabic font-extrabold text-[11px] text-[#3d2314]">
+                    {houseRoomType === 'home' ? 'المطبخ' : 'الصالة'}
+                  </span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => {
