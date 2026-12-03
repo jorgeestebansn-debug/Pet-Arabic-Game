@@ -7,6 +7,7 @@ import {
 } from './data/pets';
 import {
   calculateLevelFromXp,
+  getTodayDateStr,
   loadGameState,
   resetGameState,
   saveGameState,
@@ -32,6 +33,7 @@ import LevelUpModal from './components/LevelUpModal';
 import SceneTransition from './components/SceneTransition';
 import HouseScene from './components/HouseScene';
 import BuildRoomModal from './components/BuildRoomModal';
+import FocusTimerOverlay from './components/FocusTimerOverlay';
 import {
   ChatBubbleIcon,
   ChestIcon,
@@ -302,6 +304,29 @@ export default function App() {
     );
   };
 
+  const handleCompleteHabit = (habit, ratio = 1.0) => {
+    const xpGain = Math.max(5, Math.round((habit.xpReward || 15) * ratio));
+    const coinGain = Math.max(3, Math.round((habit.coinReward || 8) * ratio));
+    const energyGain = Math.max(5, Math.round((habit.energyReward || 10) * ratio));
+
+    setGameState((prev) => {
+      const updatedHabits = (prev.habits || []).map((h) =>
+        h.id === habit.id
+          ? { ...h, completedToday: true, streak: (h.streak || 0) + 1 }
+          : h
+      );
+      return applyXpAndCoins(prev, coinGain, xpGain, {
+        habits: updatedHabits,
+        dailyEnergy: (prev.dailyEnergy || 0) + energyGain,
+        activeTimer: null,
+        stats: {
+          ...prev.stats,
+          happiness: Math.min(100, (prev.stats?.happiness ?? 80) + 8),
+        },
+      });
+    });
+  };
+
   const handleLearnVocabWords = (wordIds = [], bonusCoins = 0, bonusXp = 0) => {
     setGameState((prev) =>
       applyXpAndCoins(prev, bonusCoins, bonusXp, {
@@ -498,6 +523,20 @@ export default function App() {
             level={levelUpBanner}
             userGender={gameState.userGender}
             onClose={() => setLevelUpBanner(null)}
+          />
+        )}
+
+        {gameState.activeTimer && (
+          <FocusTimerOverlay
+            gameState={gameState}
+            activeTimer={gameState.activeTimer}
+            onUpdateTimer={(nextTimer) =>
+              setGameState((prev) => ({ ...prev, activeTimer: nextTimer }))
+            }
+            onCompleteTimer={(habit, ratio) => handleCompleteHabit(habit, ratio)}
+            onCancelTimer={() =>
+              setGameState((prev) => ({ ...prev, activeTimer: null }))
+            }
           />
         )}
 
@@ -812,6 +851,39 @@ export default function App() {
                 onUpdateVisualAids={handleUpdateVisualAids}
                 onMissionComplete={handleMissionComplete}
                 onLearnVocab={handleLearnVocabWords}
+                onCompleteHabit={(habit) => handleCompleteHabit(habit, 1.0)}
+                onStartTimer={(habit) => {
+                  const durationMs = (habit.durationMinutes || 25) * 60 * 1000;
+                  setGameState((prev) => ({
+                    ...prev,
+                    activeTimer: {
+                      habit,
+                      targetEndTime: Date.now() + durationMs,
+                      paused: false,
+                      remainingMs: durationMs,
+                    },
+                  }));
+                }}
+                onAddHabit={(newHabit) => {
+                  setGameState((prev) => ({
+                    ...prev,
+                    habits: [newHabit, ...(prev.habits || [])],
+                  }));
+                }}
+                onDeleteHabit={(habitId) => {
+                  setGameState((prev) => ({
+                    ...prev,
+                    habits: (prev.habits || []).filter((h) => h.id !== habitId),
+                  }));
+                }}
+                onClaimDailyBonus={() => {
+                  const todayStr = getTodayDateStr();
+                  setGameState((prev) =>
+                    applyXpAndCoins(prev, 25, 35, {
+                      dailyBonusClaimedDate: todayStr,
+                    })
+                  );
+                }}
                 onAskAboutText={(txt) => openTutorChatWith(txt)}
                 onClose={() => setActiveTab('home')}
               />

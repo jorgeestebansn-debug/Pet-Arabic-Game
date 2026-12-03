@@ -1,15 +1,29 @@
+import { DEFAULT_INITIAL_HABITS } from '../data/suggestedHabits';
+
 const STORAGE_KEY = 'masripets_save_v1';
 
-export const XP_PER_LEVEL = [0, 100, 240, 420, 650]; // Nivel 1..5+
+export const XP_PER_LEVEL = [0, 100, 240, 420, 650]; // Nivel 1..5 base, luego +200 XP por nivel hasta 40
+
+export function getTodayDateStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function getXpThresholdForLevel(level = 1) {
+  if (level <= 1) return 0;
+  if (level <= XP_PER_LEVEL.length) return XP_PER_LEVEL[level - 1];
+  return XP_PER_LEVEL[XP_PER_LEVEL.length - 1] + (level - XP_PER_LEVEL.length) * 200;
+}
 
 export function calculateLevelFromXp(xp = 0) {
   let lvl = 1;
-  for (let i = 0; i < XP_PER_LEVEL.length; i++) {
-    if (xp >= XP_PER_LEVEL[i]) {
-      lvl = i + 1;
+  for (let i = 1; i <= 40; i += 1) {
+    if (xp >= getXpThresholdForLevel(i)) {
+      lvl = i;
+    } else {
+      break;
     }
   }
-  return Math.min(5, lvl);
+  return Math.min(40, lvl);
 }
 
 export function getLevelProgress(xp = 0) {
@@ -83,6 +97,12 @@ export const DEFAULT_GAME_STATE = {
   houseRooms: [
     { id: 'p1_1', floor: 1, col: 1, nameAr: 'الصالة', backgroundId: 'bg_cozy_wood', placedItems: [] },
   ],
+  habits: DEFAULT_INITIAL_HABITS,
+  dailyEnergy: 0,
+  dailyEnergyGoal: 60,
+  lastHabitResetDate: getTodayDateStr(),
+  dailyBonusClaimedDate: null,
+  activeTimer: null,
   visualAids: {
     showArabic: true,
     showTranslit: true,
@@ -135,6 +155,18 @@ export function loadGameState() {
       };
     }
 
+    const todayStr = getTodayDateStr();
+    const rawHabits = Array.isArray(migrated.habits) && migrated.habits.length > 0
+      ? migrated.habits
+      : DEFAULT_INITIAL_HABITS;
+    const needsDailyReset = (migrated.lastHabitResetDate || todayStr) !== todayStr;
+    const normalizedHabits = needsDailyReset
+      ? rawHabits.map((h) => ({
+          ...h,
+          completedToday: h.isDaily === false ? h.completedToday : false,
+        }))
+      : rawHabits;
+
     return {
       ...DEFAULT_GAME_STATE,
       ...migrated,
@@ -152,6 +184,10 @@ export function loadGameState() {
         ...(migrated.foodInventory || DEFAULT_GAME_STATE.foodInventory),
       },
       learnedVocab: Array.isArray(migrated.learnedVocab) ? migrated.learnedVocab : [],
+      habits: normalizedHabits,
+      dailyEnergy: needsDailyReset ? 0 : (migrated.dailyEnergy ?? 0),
+      lastHabitResetDate: todayStr,
+      activeTimer: migrated.activeTimer || null,
       visualAids: {
         ...DEFAULT_GAME_STATE.visualAids,
         ...(migrated.visualAids || {}),

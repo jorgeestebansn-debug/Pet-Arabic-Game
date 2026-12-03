@@ -5,6 +5,7 @@ import { getVariantKey } from '../data/pets';
 import PetAvatar from './PetAvatar';
 import VoicePracticeBar from './VoicePracticeBar';
 import { VocabPanel } from './VocabPanel';
+import HabitsPanel from './HabitsPanel';
 import { CoinIcon } from './CozyIcons';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
@@ -31,10 +32,15 @@ export default function MissionsModal({
   onUpdateVisualAids,
   onMissionComplete,
   onLearnVocab,
+  onCompleteHabit,
+  onStartTimer,
+  onAddHabit,
+  onDeleteHabit,
+  onClaimDailyBonus,
   onAskAboutText,
   onClose,
 }) {
-  const [missionSubTab, setMissionSubTab] = useState('missions'); // 'missions' | 'vocab'
+  const [missionSubTab, setMissionSubTab] = useState('habits'); // 'habits' | 'missions' | 'vocab'
   const [selectedMission, setSelectedMission] = useState(null);
   const [stepIdx, setStepIdx] = useState(0);
   const [petEmotion, setPetEmotion] = useState('idle');
@@ -459,20 +465,34 @@ export default function MissionsModal({
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-1.5 px-3 py-2 bg-[#faecd5] border-b border-[#dfc19a] shrink-0" dir="rtl">
+      <div className="grid grid-cols-3 gap-1.5 px-3 py-2 bg-[#faecd5] border-b border-[#dfc19a] shrink-0" dir="rtl">
+        <button
+          type="button"
+          onClick={() => {
+            sfx.click();
+            setMissionSubTab('habits');
+          }}
+          className={`py-1.5 px-1.5 rounded-xl text-[11px] font-black font-arabic border-2 transition ${
+            missionSubTab === 'habits'
+              ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
+              : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
+          }`}
+        >
+          🌟 عادات اليوم
+        </button>
         <button
           type="button"
           onClick={() => {
             sfx.click();
             setMissionSubTab('missions');
           }}
-          className={`py-1.5 px-2 rounded-xl text-xs font-black font-arabic border-2 transition ${
+          className={`py-1.5 px-1.5 rounded-xl text-[11px] font-black font-arabic border-2 transition ${
             missionSubTab === 'missions'
               ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
               : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
           }`}
         >
-          📋 المحادثات
+          📋 مهمات الحي
         </button>
         <button
           type="button"
@@ -480,7 +500,7 @@ export default function MissionsModal({
             sfx.click();
             setMissionSubTab('vocab');
           }}
-          className={`py-1.5 px-2 rounded-xl text-xs font-black font-arabic border-2 transition ${
+          className={`py-1.5 px-1.5 rounded-xl text-[11px] font-black font-arabic border-2 transition ${
             missionSubTab === 'vocab'
               ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
               : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
@@ -491,7 +511,16 @@ export default function MissionsModal({
       </div>
 
       <div className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-2.5" dir="rtl">
-        {missionSubTab === 'vocab' ? (
+        {missionSubTab === 'habits' ? (
+          <HabitsPanel
+            gameState={gameState}
+            onCompleteHabit={onCompleteHabit}
+            onStartTimer={onStartTimer}
+            onAddHabit={onAddHabit}
+            onDeleteHabit={onDeleteHabit}
+            onClaimDailyBonus={onClaimDailyBonus}
+          />
+        ) : missionSubTab === 'vocab' ? (
           <VocabPanel
             gameState={gameState}
             onLearnVocab={onLearnVocab}
