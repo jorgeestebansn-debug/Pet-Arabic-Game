@@ -310,7 +310,7 @@ function detectSourceLanguage(rawText = '', norm = '') {
 function extractTranslationQuery(rawText = '') {
   const hasArabic = /[\u0600-\u06FF]/.test(rawText);
   if (hasArabic) {
-    return { isTranslateIntent: false, query: '', srcLang: 'ar' };
+    return { isTranslateIntent: false, query: '', rawQuery: '', srcLang: 'ar' };
   }
 
   const norm = normalizeLatin(rawText);
@@ -319,15 +319,28 @@ function extractTranslationQuery(rawText = '') {
   const explicitSuffix =
     /\s+(en arabe egipcio|en arabe|en egipcio|in egyptian arabic|in arabic|in egyptian|mean)$/i;
 
+  const rawPrefix =
+    /^(?:¿\s*)?(?:c[oó]mo se dice|how do you say|how to say|how do u say|traduce|traducir|translate|qu[eé] significa|what does|what is|qu[eé] es|say)\s+/i;
+  const rawSuffix =
+    /\s+(?:en [aá]rabe egipcio|en [aá]rabe|en egipcio|in egyptian arabic|in arabic|in egyptian|mean)\s*[?؟!.]*$/i;
+
   const isExplicit = explicitPrefix.test(norm) || explicitSuffix.test(norm);
   let query = norm.replace(explicitPrefix, '').replace(explicitSuffix, '').trim();
   query = query.replace(/^(la |el |los |las |un |una |a |an |the |to )\s*/i, '').trim();
+
+  let rawQuery = rawText
+    .trim()
+    .replace(rawPrefix, '')
+    .replace(rawSuffix, '')
+    .replace(/^[¿¡]+/, '')
+    .trim();
 
   const srcLang = detectSourceLanguage(rawText, norm);
 
   return {
     isTranslateIntent: isExplicit || query.length >= 2,
     query: query || norm,
+    rawQuery: rawQuery || rawText.trim(),
     srcLang,
   };
 }
@@ -368,7 +381,7 @@ function findReverseTranslationMatch(query) {
 
 async function fetchGoogleTranslate(query, sl, tl) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 4500);
+  const timeout = setTimeout(() => controller.abort(), 8000);
   try {
     const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(
       sl
@@ -396,7 +409,7 @@ async function fetchGoogleTranslate(query, sl, tl) {
 
 async function fetchMyMemoryTranslate(query, sl, tl) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 4500);
+  const timeout = setTimeout(() => controller.abort(), 8000);
   try {
     const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(
       query
@@ -417,6 +430,27 @@ async function fetchMyMemoryTranslate(query, sl, tl) {
 function toEgyptianColloquial(arText = '') {
   if (!arText) return '';
   const replacements = [
+    [/لا أريد أن/g, 'مش عايز'],
+    [/لا أريد/g, 'مش عايز'],
+    [/أريد أن/g, 'عايز'],
+    [/لا أعرف/g, 'مش عارف'],
+    [/لا أفهم/g, 'مش فاهم'],
+    [/لا أحب/g, 'مش بحب'],
+    [/لا أستطيع/g, 'مش قادر'],
+    [/كيف حالك/g, 'إزيك'],
+    [/ما اسمك/g, 'اسمك إيه'],
+    [/كم ثمن|كم سعر/g, 'بكام'],
+    [/من فضلك/g, 'لو سمحت'],
+    [/شكراً لك|شكراً جزيلاً|شكرا لك|شكرا جزيلا/g, 'شكراً أوي'],
+    [/سوف أذهب/g, 'هروح'],
+    [/أذهب إلى/g, 'أروح'],
+    [/لأنني/g, 'عشاني'],
+    [/لأن/g, 'عشان'],
+    [/\bلكن\b/g, 'بس'],
+    [/\bأيضاً\b|\bايضا\b/g, 'كمان'],
+    [/\bأستطيع\b/g, 'أقدر'],
+    [/\bمعي\b/g, 'معايا'],
+    [/\bمعك\b/g, 'معاك'],
     [/\bماذا\b/g, 'إيه'],
     [/\bأين\b/g, 'فين'],
     [/\bلماذا\b/g, 'ليه'],
@@ -511,10 +545,15 @@ async function fetchArabicToSpanishFallback(arabicText) {
 
 function findDictionaryMatch(userText) {
   const cleanUser = stripArabicDiacritics(userText.toLowerCase());
+  const cleanWord = cleanUser
+    .replace(/^(؟|\?|que significa|qué significa|no entiendo|qué es|que es|explica|يعني إيه|معناها إيه|ايه معنى)\s*/i, '')
+    .trim();
+  const wordCount = cleanWord.split(/\s+/).filter(Boolean).length;
+  const isLongSentence = wordCount > 3;
 
   // 1. Buscar coincidencia exacta o contenida en líneas de niveles (si pegó una frase de misión)
   for (const lvl of LEVELS) {
-    if (cleanUser.includes(stripArabicDiacritics(lvl.titleAr))) {
+    if (cleanUser === stripArabicDiacritics(lvl.titleAr)) {
       return {
         ar: lvl.titleAr,
         tr: lvl.translit || '',
@@ -526,7 +565,7 @@ function findDictionaryMatch(userText) {
         const variants = Object.values(step.petLine.variants || {});
         for (const v of variants) {
           const normAr = stripArabicDiacritics(v.arabic);
-          if (normAr && (cleanUser.includes(normAr) || normAr.includes(cleanUser)) && cleanUser.length >= 4) {
+          if (normAr && (cleanWord === normAr || (!isLongSentence && normAr.includes(cleanWord) && cleanWord.length >= 4))) {
             return {
               ar: v.arabic,
               tr: v.translit || '',
@@ -538,12 +577,18 @@ function findDictionaryMatch(userText) {
     }
   }
 
+  // Si es una frase larga (>3 palabras), no interceptarla con palabras sueltas del diccionario:
+  // dejar que pase al traductor completo de oraciones.
+  if (isLongSentence) {
+    return null;
+  }
+
   // 2. Buscar en glosario de UI y palabras clave egipcias
-  // Ordenar por longitud descendente para capturar frases compuestas antes que palabras sueltas
   const sortedUi = [...UI_GLOSSARY].sort((a, b) => b.ar.length - a.ar.length);
   for (const entry of sortedUi) {
     const normEntry = stripArabicDiacritics(entry.ar);
-    if (cleanUser.includes(normEntry) || cleanUser.includes(entry.tr.toLowerCase().split(' ')[0])) {
+    const firstTr = entry.tr.toLowerCase().split(' ')[0];
+    if (cleanWord === normEntry || (firstTr.length >= 3 && cleanWord === firstTr)) {
       return entry;
     }
   }
@@ -552,10 +597,10 @@ function findDictionaryMatch(userText) {
   const sortedVocab = [...VOCAB_ITEMS].sort((a, b) => b.ar.length - a.ar.length);
   for (const v of sortedVocab) {
     const normV = stripArabicDiacritics(v.ar);
-    const cleanWord = cleanUser.replace(/^(؟|\?|que significa|qué significa|no entiendo|qué es|que es|explica)\s*/i, '').trim();
+    const firstTr = v.tr ? v.tr.toLowerCase().split('/')[0].trim() : '';
     if (
-      (normV && (cleanUser.includes(normV) || (cleanWord.length >= 2 && normV.includes(cleanWord)))) ||
-      (v.tr && cleanUser.includes(v.tr.toLowerCase().split('/')[0].trim()))
+      (normV && (cleanWord === normV || (cleanWord.length >= 3 && normV.includes(cleanWord)))) ||
+      (firstTr.length >= 3 && cleanWord === firstTr)
     ) {
       return {
         ar: v.ar,
@@ -666,25 +711,25 @@ async function generateOfflineTutorReply(userText, context) {
     };
   }
 
-  // 1b. Traducción Español / Inglés -> Árabe (diccionario egipcio local + traductor en vivo para cualquier palabra)
-  const { isTranslateIntent, query, srcLang } = extractTranslationQuery(raw);
+  // 1b. Traducción Español / Inglés -> Árabe (diccionario egipcio local + traductor en vivo para palabras y frases largas)
+  const { isTranslateIntent, query, rawQuery, srcLang } = extractTranslationQuery(raw);
   if (isTranslateIntent && query) {
     const reverseHit = findReverseTranslationMatch(query);
     if (reverseHit) {
       return {
         arabic: reverseHit.ar,
-        explanation: `🔄 "${query}" en árabe egipcio: "${reverseHit.ar}"${reverseHit.tr ? ` (${reverseHit.tr})` : ''} — ${reverseHit.es}`,
+        explanation: `🔄 "${rawQuery}" en árabe egipcio: "${reverseHit.ar}"${reverseHit.tr ? ` (${reverseHit.tr})` : ''} — ${reverseHit.es}`,
         emotion: 'happy',
         mode: 'offline',
       };
     }
 
-    const liveResult = await fetchLiveTranslationFallback(query, srcLang);
+    const liveResult = await fetchLiveTranslationFallback(rawQuery || query, srcLang);
     if (liveResult) {
       const pron = liveResult.romanization ? ` (${liveResult.romanization})` : '';
       return {
         arabic: liveResult.translated,
-        explanation: `🇪🇬 "${query}" en árabe egipcio: ${liveResult.translated}${pron} — Toca 🔊 اسمع para escuchar cómo se pronuncia.`,
+        explanation: `🇪🇬 "${rawQuery}" en árabe egipcio: ${liveResult.translated}${pron} — Toca 🔊 اسمع para escuchar cómo se pronuncia.`,
         emotion: 'happy',
         mode: 'translate',
       };
