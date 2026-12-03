@@ -78,11 +78,10 @@ export const DEFAULT_GAME_STATE = {
   neighborFriendship: {},
   neighborMemory: {},
   completedChapters: [],
-  ownedBackgrounds: ['bg_cozy_wood', 'bg_pastel_rug', 'bg_explorer'],
+  activeRoomId: 'p1_1',
+  ownedBackgrounds: ['bg_blank_white', 'bg_cozy_wood'],
   houseRooms: [
-    { id: 'room_1', nameAr: 'الصالة', unlocked: true, backgroundId: 'bg_cozy_wood', placedItems: [] },
-    { id: 'room_2', nameAr: 'أوضة النوم', unlocked: true, backgroundId: 'bg_pastel_rug', placedItems: [] },
-    { id: 'room_3', nameAr: 'أوضة المذاكرة', unlocked: true, backgroundId: 'bg_explorer', placedItems: [] },
+    { id: 'p1_1', floor: 1, col: 1, nameAr: 'الصالة', backgroundId: 'bg_cozy_wood', placedItems: [] },
   ],
   visualAids: {
     showArabic: true,

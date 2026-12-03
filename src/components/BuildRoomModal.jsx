@@ -1,0 +1,83 @@
+import React, { useState } from 'react';
+import { sfx } from '../services/sfxService';
+
+export default function BuildRoomModal({
+  slot,
+  coins,
+  onConfirm,
+  onClose,
+}) {
+  const [roomName, setRoomName] = useState(slot?.defaultNameAr || 'أوضة جديدة');
+
+  if (!slot) return null;
+  const canAfford = coins >= slot.cost;
+
+  return (
+    <div
+      onClick={(e) => e.stopPropagation()}
+      className="absolute inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
+    >
+      <div className="cozy-card w-full max-w-[320px] p-4 space-y-3 animate-fade-in-bounce" dir="rtl">
+        <div className="flex items-center justify-between">
+          <h3 className="font-arabic font-black text-base text-[#3d2314]">
+            🏗️ توسّع بيتك وتبني أوضة جديدة؟
+          </h3>
+          <button
+            type="button"
+            onClick={() => {
+              sfx.click();
+              onClose?.();
+            }}
+            className="text-xs font-bold text-[#7B4B28] px-1.5"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="space-y-1">
+          <label className="block font-arabic font-bold text-xs text-[#5E402D]">
+            اسم الأوضة (اختياري):
+          </label>
+          <input
+            type="text"
+            value={roomName}
+            onChange={(e) => setRoomName(e.target.value)}
+            maxLength={18}
+            className="w-full bg-[#FFF9ED] border-2 border-[#C8A176] rounded-xl px-3 py-1.5 text-xs font-bold text-[#3d2314] font-arabic focus:outline-none focus:border-[#7B4B28]"
+          />
+        </div>
+
+        <div className="cozy-card-soft p-2.5 flex items-center justify-between text-xs font-arabic">
+          <span className="font-bold text-[#5E402D]">التكلفة: {slot.cost} جنيه 🪙</span>
+          <span className={`font-black ${canAfford ? 'text-[#2E7D32]' : 'text-[#991b1b]'}`}>
+            رصيدك: {coins} جنيه
+          </span>
+        </div>
+
+        <div className="flex gap-2">
+          <button
+            type="button"
+            disabled={!canAfford}
+            onClick={() => {
+              sfx.levelUp();
+              onConfirm?.(slot, roomName.trim() || slot.defaultNameAr);
+            }}
+            className="cozy-btn cozy-btn-green flex-1 py-2 text-xs font-black font-arabic disabled:opacity-50"
+          >
+            ✓ ابني الأوضة
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              sfx.click();
+              onClose?.();
+            }}
+            className="cozy-btn flex-1 py-2 text-xs font-black font-arabic"
+          >
+            إلغاء
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

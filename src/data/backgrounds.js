@@ -1,4 +1,5 @@
 export const ROOM_BACKGROUNDS = [
+  { id: 'bg_blank_white', nameAr: 'أوضة بيضا فاضية', descEs: 'Pared blanca lisa', price: 0, unlockLevel: 1 },
   { id: 'bg_cozy_wood', nameAr: 'خشب دافي', descEs: 'Sala madera clásica', price: 0, unlockLevel: 1 },
   { id: 'bg_green_rug', nameAr: 'أوضة بسجادة خضرا', descEs: 'Madera cálida con alfombra verde', price: 60, unlockLevel: 1 },
   { id: 'bg_pastel_rug', nameAr: 'أوضة باستيل', descEs: 'Piso pastel lila-rosa', price: 70, unlockLevel: 1 },

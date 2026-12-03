@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PetAvatar from './PetAvatar';
+import HouseNavigator from './HouseNavigator';
 import { sfx } from '../services/sfxService';
 
 const DEFAULT_ROOMS = [
-  { id: 'room_1', nameAr: 'الصالة', backgroundId: 'bg_cozy_wood' },
-  { id: 'room_2', nameAr: 'أوضة النوم', backgroundId: 'bg_pastel_rug' },
-  { id: 'room_3', nameAr: 'أوضة المذاكرة', backgroundId: 'bg_explorer' },
+  { id: 'p1_1', floor: 1, col: 1, nameAr: 'الصالة', backgroundId: 'bg_cozy_wood', placedItems: [] },
 ];
 
 const MIN_X = 12;
@@ -17,13 +16,18 @@ export default function HouseScene({
   roomMood,
   debugOverrides,
   onPetTap,
+  onSelectRoom,
+  onRequestBuildRoom,
+  onOpenBackgroundShop,
 }) {
   const viewportRef = useRef(null);
   const stageRef = useRef(null);
 
   const rooms = gameState.houseRooms?.length ? gameState.houseRooms : DEFAULT_ROOMS;
-  const [roomIndex, setRoomIndex] = useState(0);
-  const [petX, setPetX] = useState(50); // % dentro de room-stage [12..88]
+  const activeRoomId = gameState.activeRoomId || rooms[0].id;
+  const activeRoom = rooms.find((r) => r.id === activeRoomId) || rooms[0];
+
+  const [petX, setPetX] = useState(50);
   const [targetX, setTargetX] = useState(null);
   const [facing, setFacing] = useState('right');
   const [isWalking, setIsWalking] = useState(false);
@@ -34,10 +38,11 @@ export default function HouseScene({
   const petXRef = useRef(petX);
   petXRef.current = petX;
 
-  const activeRoom = rooms[roomIndex] || rooms[0];
-  const bgSrc = `/assets/backgrounds/${activeRoom.backgroundId || 'bg_cozy_wood'}.png`;
+  const isBlankRoom = activeRoom.backgroundId === 'bg_blank_white';
+  const bgSrc = isBlankRoom
+    ? null
+    : `/assets/backgrounds/${activeRoom.backgroundId || 'bg_cozy_wood'}.png`;
 
-  // Calcular cámara suave para centrar a la mascota dentro de [0, maxScrollX]
   const updateCameraForPet = (xPct) => {
     const vp = viewportRef.current;
     const st = stageRef.current;
@@ -52,7 +57,7 @@ export default function HouseScene({
 
   useEffect(() => {
     updateCameraForPet(petX);
-  }, [petX, roomIndex]);
+  }, [petX, activeRoomId]);
 
   useEffect(() => {
     const onResize = () => updateCameraForPet(petXRef.current);
@@ -60,7 +65,6 @@ export default function HouseScene({
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Movimiento horizontal continuo (Tap-to-Walk + Teclado A/D o Flechas)
   useEffect(() => {
     let rafId;
     let lastTime = performance.now();
@@ -109,7 +113,6 @@ export default function HouseScene({
     return () => cancelAnimationFrame(rafId);
   }, [targetX]);
 
-  // Partículas de polvo pixel art mientras camina
   useEffect(() => {
     if (!isWalking) return undefined;
     const interval = setInterval(() => {
@@ -122,7 +125,6 @@ export default function HouseScene({
     return () => clearInterval(interval);
   }, [isWalking]);
 
-  // Teclado horizontal únicamente
   useEffect(() => {
     const onKeyDown = (e) => {
       if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD'].includes(e.code)) {
@@ -149,18 +151,25 @@ export default function HouseScene({
     setTargetX(clampedX);
   };
 
-  const switchRoom = (nextIdx, enterFrom) => {
-    if (nextIdx < 0 || nextIdx >= rooms.length) return;
+  // Flechas laterales inteligentes: solo si existe otro cuarto construido en el mismo piso
+  const currentFloor = activeRoom.floor || 1;
+  const currentCol = activeRoom.col || 1;
+  const leftNeighbor = rooms.find(
+    (r) => (r.floor || 1) === currentFloor && (r.col || 1) === currentCol - 1
+  );
+  const rightNeighbor = rooms.find(
+    (r) => (r.floor || 1) === currentFloor && (r.col || 1) === currentCol + 1
+  );
+
+  const jumpToRoom = (room, enterFrom) => {
+    if (!room) return;
     sfx.click();
     setTargetX(null);
     setIsWalking(false);
-    setRoomIndex(nextIdx);
+    onSelectRoom?.(room.id);
     setPetX(enterFrom === 'left' ? 22 : 78);
     setFacing(enterFrom === 'left' ? 'right' : 'left');
   };
-
-  const prevRoom = roomIndex > 0 ? rooms[roomIndex - 1] : null;
-  const nextRoom = roomIndex < rooms.length - 1 ? rooms[roomIndex + 1] : null;
 
   return (
     <div
@@ -180,18 +189,25 @@ export default function HouseScene({
         }}
         className="room-stage relative cursor-pointer"
       >
-        <img
-          src={bgSrc}
-          alt={activeRoom.nameAr}
-          onLoad={() => updateCameraForPet(petX)}
-          draggable={false}
-          style={{
-            height: '100%',
-            width: '100%',
-            imageRendering: 'pixelated',
-          }}
-          className="block select-none pointer-events-none"
-        />
+        {isBlankRoom ? (
+          <div className="w-full h-full flex flex-col">
+            <div className="h-[58%] bg-[#FAF7F2] border-b-4 border-[#D6CFC4]" />
+            <div className="flex-1 bg-gradient-to-b from-[#EDE9E3] to-[#DDD7CE]" />
+          </div>
+        ) : (
+          <img
+            src={bgSrc}
+            alt={activeRoom.nameAr}
+            onLoad={() => updateCameraForPet(petX)}
+            draggable={false}
+            style={{
+              height: '100%',
+              width: '100%',
+              imageRendering: 'pixelated',
+            }}
+            className="block select-none pointer-events-none"
+          />
+        )}
 
         {/* Indicador de destino */}
         {targetX !== null && (
@@ -258,13 +274,38 @@ export default function HouseScene({
         </div>
       </div>
 
-      {/* Flechas laterales para cambiar entre habitaciones independientes */}
-      {prevRoom && (
+      {/* Navegador de pisos estilo Pet Society */}
+      <div className="absolute top-[74px] right-2.5 z-20 pointer-events-none">
+        <HouseNavigator
+          gameState={gameState}
+          activeRoomId={activeRoomId}
+          onSelectRoom={(id) => onSelectRoom?.(id)}
+          onRequestBuildRoom={onRequestBuildRoom}
+        />
+      </div>
+
+      {/* Botón discreto si la habitación está en blanco */}
+      {isBlankRoom && (
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            switchRoom(roomIndex - 1, 'right');
+            sfx.click();
+            onOpenBackgroundShop?.();
+          }}
+          className="absolute top-[74px] left-2.5 z-20 cozy-btn cozy-btn-yellow px-2.5 py-1 rounded-full text-[11px] font-arabic font-black shadow-md"
+        >
+          🎨 اشتري خلفية للأوضة
+        </button>
+      )}
+
+      {/* Flechas laterales inteligentes (solo si hay cuarto vecino construido en el mismo piso) */}
+      {leftNeighbor && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            jumpToRoom(leftNeighbor, 'right');
           }}
           className="absolute left-2 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-0.5 cursor-pointer"
         >
@@ -272,17 +313,17 @@ export default function HouseScene({
             ⬅️
           </span>
           <span className="px-1.5 py-0.5 rounded-md bg-[#2B1B12]/80 text-[#FFF8EB] font-arabic font-bold text-[9px] whitespace-nowrap">
-            {prevRoom.nameAr}
+            {leftNeighbor.nameAr}
           </span>
         </button>
       )}
 
-      {nextRoom && (
+      {rightNeighbor && (
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            switchRoom(roomIndex + 1, 'left');
+            jumpToRoom(rightNeighbor, 'left');
           }}
           className="absolute right-2 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-0.5 cursor-pointer"
         >
@@ -290,7 +331,7 @@ export default function HouseScene({
             ➡️
           </span>
           <span className="px-1.5 py-0.5 rounded-md bg-[#2B1B12]/80 text-[#FFF8EB] font-arabic font-bold text-[9px] whitespace-nowrap">
-            {nextRoom.nameAr}
+            {rightNeighbor.nameAr}
           </span>
         </button>
       )}
