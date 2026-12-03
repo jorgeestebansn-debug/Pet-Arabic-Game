@@ -167,6 +167,172 @@ function stripArabicDiacritics(str = '') {
     .trim();
 }
 
+function normalizeLatin(str = '') {
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[¿?¡!.,:;"'()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const REVERSE_ES_EN_TO_AR = [
+  { keys: ['agua', 'water'], ar: 'مية', tr: 'Mayya', note: 'Agua (en Egipto siempre se dice mayya).' },
+  { keys: ['cafe', 'coffee'], ar: 'قهوة', tr: 'Ahwa', note: 'Café o cafetería tradicional.' },
+  { keys: ['te', 'tea'], ar: 'شاي', tr: 'Shay', note: 'Té (muy común: شاي بالنعناع = té con menta).' },
+  { keys: ['pan', 'bread'], ar: 'عيش', tr: '3eish', note: 'Pan (en Egipto عيش también significa "vida").' },
+  { keys: ['comida', 'food', 'comer', 'eat'], ar: 'أكل', tr: 'Akl', note: 'Comida (verb: ياكل = comer).' },
+  { keys: ['leche', 'milk'], ar: 'لبن', tr: 'Laban', note: 'Leche (en Egipto لبن es leche; el yogur es زبادي).' },
+  { keys: ['hola', 'hello', 'hi'], ar: 'أهلاً', tr: 'Ahlan', note: '¡Hola! / ¡Bienvenido!' },
+  { keys: ['como estas', 'how are you', 'que tal'], ar: 'إزيك؟', tr: 'Ezayyak (m) / Ezayyek (f)', note: '¿Cómo estás?' },
+  { keys: ['buenos dias', 'good morning'], ar: 'صباح الخير', tr: 'Sabah el-kheir', note: 'Buenos días (respuesta: صباح النور).' },
+  { keys: ['buenas tardes', 'buenas noches', 'good evening', 'good night'], ar: 'مساء الخير', tr: 'Masa el-kheir', note: 'Buenas tardes/noches (para despedirse al dormir: تصبح على خير).' },
+  { keys: ['adios', 'bye', 'goodbye', 'chao', 'nos vemos'], ar: 'مع السلامة', tr: "Ma'a es-salama", note: 'Adiós / Ve con bien (también se dice سلام).' },
+  { keys: ['gracias', 'thank you', 'thanks'], ar: 'شكراً', tr: 'Shokran', note: 'Gracias.' },
+  { keys: ['de nada', 'you are welcome', 'welcome'], ar: 'العفو', tr: 'El-3afw', note: 'De nada.' },
+  { keys: ['por favor', 'please', 'disculpa', 'excuse me'], ar: 'لو سمحت', tr: 'Law samaht (m) / Law samahti (f)', note: 'Por favor / Disculpa.' },
+  { keys: ['perdon', 'lo siento', 'sorry'], ar: 'معلش / آسف', tr: "Ma'lesh / Asef", note: 'No pasa nada / Lo siento (آسف m, آسفة f).' },
+  { keys: ['si', 'yes', 'claro', 'sure'], ar: 'أيوة', tr: 'Aywa', note: 'Sí (en egipcio coloquial).' },
+  { keys: ['no'], ar: 'لأ', tr: "La'", note: 'No.' },
+  { keys: ['te quiero', 'te amo', 'i love you', 'amor', 'love'], ar: 'بحبك', tr: 'Bahebbak (m) / Bahebbek (f)', note: 'Te quiero / Te amo (el sustantivo "amor" es حُبّ).' },
+  { keys: ['te extrano', 'i miss you', 'extrano'], ar: 'واحشتني', tr: 'Waheshteni (m) / Waheshtini (f)', note: 'Te extraño mucho.' },
+  { keys: ['amigo', 'amiga', 'friend'], ar: 'صاحبي / صاحبتي', tr: 'Sahbi (m) / Sahbeti (f)', note: 'Mi amigo / Mi amiga.' },
+  { keys: ['casa', 'hogar', 'house', 'home'], ar: 'بيت', tr: 'Beit', note: 'Casa / Hogar.' },
+  { keys: ['cuarto', 'habitacion', 'room'], ar: 'أوضة', tr: 'Oda', note: 'Cuarto / Habitación.' },
+  { keys: ['dinero', 'plata', 'money'], ar: 'فلوس', tr: 'Felous', note: 'Dinero (la moneda de Egipto es جنيه = libra egipcia).' },
+  { keys: ['coche', 'carro', 'auto', 'car'], ar: 'عربية', tr: '3arabeyya', note: 'Carro / Coche.' },
+  { keys: ['tren', 'train'], ar: 'قطر', tr: 'Atr', note: 'Tren.' },
+  { keys: ['aeropuerto', 'airport'], ar: 'مطار', tr: 'Matar', note: 'Aeropuerto.' },
+  { keys: ['hotel'], ar: 'فندق', tr: 'Fondo2', note: 'Hotel.' },
+  { keys: ['mercado', 'tienda', 'market', 'shop', 'store'], ar: 'سوق / محل', tr: 'Souq / Mahall', note: 'Mercado / Tienda.' },
+  { keys: ['libro', 'book'], ar: 'كتاب', tr: 'Ketab', note: 'Libro.' },
+  { keys: ['llave', 'key'], ar: 'مفتاح', tr: 'Moftah', note: 'Llave.' },
+  { keys: ['bolso', 'mochila', 'bag', 'backpack'], ar: 'شنطة', tr: 'Shanta', note: 'Bolso / Mochila / Maleta.' },
+  { keys: ['trabajo', 'work', 'job'], ar: 'شغل', tr: 'Shoghl', note: 'Trabajo.' },
+  { keys: ['feliz', 'contento', 'happy'], ar: 'مبسوط', tr: 'Mabsout (m) / Mabsouta (f)', note: 'Feliz / Contento.' },
+  { keys: ['triste', 'sad'], ar: 'زعلان', tr: "Za'lan (m) / Za'lana (f)", note: 'Triste / Molesto.' },
+  { keys: ['cansado', 'cansada', 'tired'], ar: 'تعبان', tr: "Ta'ban (m) / Ta'bana (f)", note: 'Cansado / Enfermo.' },
+  { keys: ['hambre', 'hambriento', 'hungry'], ar: 'جعان', tr: "Ga'an (m) / Ga'ana (f)", note: 'Tengo hambre / Hambriento.' },
+  { keys: ['sueno', 'sleepy', 'dormir', 'sleep'], ar: 'نعسان / ينام', tr: "Na'san / Yenam", note: 'Con sueño (نعسان) / Dormir (ينام).' },
+  { keys: ['quiero', 'want'], ar: 'عايز', tr: '3ayez (m) / 3ayza (f)', note: 'Quiero.' },
+  { keys: ['necesito', 'need'], ar: 'محتاج', tr: 'Mehtag (m) / Mehtaga (f)', note: 'Necesito.' },
+  { keys: ['entiendo', 'entender', 'understand'], ar: 'فاهم', tr: 'Fahem (m) / Fahma (f)', note: 'Entiendo (مش فاهم = no entiendo).' },
+  { keys: ['ayuda', 'ayudame', 'help'], ar: 'ساعدني', tr: "Sa'edni (m) / Sa'edini (f)", note: 'Ayúdame (مساعدة = ayuda).' },
+  { keys: ['donde', 'where'], ar: 'فين؟', tr: 'Fein?', note: '¿Dónde?' },
+  { keys: ['cuando', 'when'], ar: 'إمتى؟', tr: 'Emta?', note: '¿Cuándo?' },
+  { keys: ['por que', 'porque', 'why'], ar: 'ليه؟', tr: 'Leih?', note: '¿Por qué?' },
+  { keys: ['como', 'how'], ar: 'إزاي؟', tr: 'Ezzay?', note: '¿Cómo?' },
+  { keys: ['cuanto', 'cuanto cuesta', 'how much'], ar: 'بكام؟', tr: 'Bekam?', note: '¿Cuánto cuesta?' },
+  { keys: ['que', 'what'], ar: 'إيه؟', tr: 'Eih?', note: '¿Qué?' },
+  { keys: ['quien', 'who'], ar: 'مين؟', tr: 'Meen?', note: '¿Quién?' },
+  { keys: ['ahora', 'now'], ar: 'دلوقتي', tr: "Delwa'ti", note: 'Ahora mismo.' },
+  { keys: ['hoy', 'today'], ar: 'النهاردة', tr: 'El-naharda', note: 'Hoy.' },
+  { keys: ['manana', 'tomorrow'], ar: 'بكرة', tr: 'Bokra', note: 'Mañana.' },
+  { keys: ['ayer', 'yesterday'], ar: 'إمبارح', tr: 'Embareh', note: 'Ayer.' },
+  { keys: ['bueno', 'bien', 'good', 'fine'], ar: 'كويس', tr: 'Kowayyes', note: 'Bueno / Bien.' },
+  { keys: ['malo', 'feo', 'bad'], ar: 'وحش', tr: 'Wehesh', note: 'Malo / Feo.' },
+  { keys: ['bonito', 'hermoso', 'lindo', 'beautiful', 'nice'], ar: 'جميل / حلو', tr: 'Gameel / Helw', note: 'Bonito / Hermoso.' },
+  { keys: ['grande', 'big', 'large'], ar: 'كبير', tr: 'Kebeer', note: 'Grande.' },
+  { keys: ['pequeno', 'chico', 'small', 'little'], ar: 'صغير', tr: 'Soghayyar', note: 'Pequeño.' },
+  { keys: ['caro', 'expensive'], ar: 'غالي', tr: 'Ghali', note: 'Caro.' },
+  { keys: ['barato', 'cheap'], ar: 'رخيص', tr: 'Rekhees', note: 'Barato.' },
+  { keys: ['caliente', 'hot'], ar: 'سخن', tr: 'Sokhn', note: 'Caliente (comida/bebida) o حر (clima).' },
+  { keys: ['frio', 'cold'], ar: 'ساقع / برد', tr: "Sa'e3 / Bard", note: 'Frío (ساقع para cosas, برد para el clima).' },
+  { keys: ['ventana', 'window'], ar: 'شباك', tr: 'Shebbak', note: 'Ventana (plural: شبابيك).' },
+  { keys: ['alfombra', 'tapete', 'rug', 'carpet'], ar: 'سجادة', tr: 'Saggada', note: 'Alfombra (plural: سجاجيد).' },
+  { keys: ['perro', 'dog'], ar: 'كلب', tr: 'Kalb', note: 'Perro.' },
+  { keys: ['gato', 'cat'], ar: 'قطة', tr: 'Otta', note: 'Gato / Gata.' },
+  { keys: ['zorro', 'fox'], ar: 'ثعلب', tr: "Ta'lab", note: 'Zorro.' },
+];
+
+function extractTranslationQuery(rawText = '') {
+  const hasArabic = /[\u0600-\u06FF]/.test(rawText);
+  if (hasArabic) {
+    return { isTranslateIntent: false, query: '', isEnglishHint: false };
+  }
+
+  const norm = normalizeLatin(rawText);
+  const explicitPrefix =
+    /^(como se dice|how do you say|how to say|how do u say|traduce|traducir|translate|que significa|what does|what is|que es|say)\s+/i;
+  const explicitSuffix =
+    /\s+(en arabe egipcio|en arabe|en egipcio|in egyptian arabic|in arabic|in egyptian|mean)$/i;
+
+  const isExplicit = explicitPrefix.test(norm) || explicitSuffix.test(norm);
+  let query = norm.replace(explicitPrefix, '').replace(explicitSuffix, '').trim();
+  query = query.replace(/^(la |el |los |las |un |una |a |an |the |to )\s*/i, '').trim();
+
+  const isEnglishHint =
+    /\b(how|what|translate|in arabic|in egyptian|the|water|coffee|tea|bread|house|friend|love|sorry|please|thank|where|when|why|tired|hungry|happy|sad|good|bad)\b/i.test(
+      norm
+    );
+
+  return {
+    isTranslateIntent: isExplicit || query.length >= 2,
+    query: query || norm,
+    isEnglishHint,
+  };
+}
+
+function findReverseTranslationMatch(query) {
+  if (!query) return null;
+
+  // 1. Diccionario curado Español/Inglés -> Árabe Egipcio
+  for (const entry of REVERSE_ES_EN_TO_AR) {
+    if (entry.keys.some((k) => query === k || (query.length >= 3 && k.includes(query)) || (k.length >= 3 && query.includes(k)))) {
+      return {
+        ar: entry.ar,
+        tr: entry.tr,
+        es: entry.note,
+      };
+    }
+  }
+
+  // 2. Buscar en el significado en español del vocabulario del PDF (228 palabras)
+  for (const v of VOCAB_ITEMS) {
+    const normEs = normalizeLatin(v.es);
+    if (!normEs) continue;
+    const parts = normEs.split('/').map((p) => p.trim()).filter(Boolean);
+    if (parts.some((p) => p === query || (query.length >= 4 && p.includes(query)))) {
+      return {
+        ar: v.ar,
+        tr: v.tr,
+        es: v.example ? `${v.es} — Ejemplo: "${v.example}"` : v.es,
+      };
+    }
+  }
+
+  // 3. Buscar en glosario de UI
+  for (const entry of UI_GLOSSARY) {
+    const normEs = normalizeLatin(entry.es);
+    if (query.length >= 4 && normEs.includes(query)) {
+      return entry;
+    }
+  }
+
+  return null;
+}
+
+async function fetchLiveTranslationFallback(query, isEnglishHint) {
+  if (!query || query.length < 2) return null;
+  const langPair = isEnglishHint ? 'en|ar' : 'es|ar';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  try {
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(query)}&langpair=${encodeURIComponent(langPair)}`;
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const translated = data?.responseData?.translatedText?.trim();
+    if (!translated || !/[\u0600-\u06FF]/.test(translated)) return null;
+    return translated;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 function findDictionaryMatch(userText) {
   const cleanUser = stripArabicDiacritics(userText.toLowerCase());
 
@@ -277,13 +443,14 @@ export function buildEgyptianSystemPrompt({ petName, petId, petGender, userGende
 
   return `Eres "${petName}", una mascota virtual (${pet.nameArM}) tutora de ÁRABE EGIPCIO COLOQUIAL (العامية المصرية) en El Cairo.
 La interfaz entera del juego está en árabe egipcio sin español visible, así que este chat es el lugar donde el jugador puede:
-A) Conversar contigo en árabe egipcio cotidiano, o
-B) Preguntarte qué significa cualquier palabra, botón o frase que no entienda.
+A) Conversar contigo en árabe egipcio cotidiano,
+B) Preguntarte qué significa cualquier palabra, botón o frase en árabe que no entienda, o
+C) Pedirte la traducción de palabras o frases del ESPAÑOL o INGLÉS al árabe egipcio.
 
 REGLAS:
-1. Tu respuesta principal en "arabic" debe estar SIEMPRE en árabe egipcio coloquial natural (nunca Fusha).
+1. Tu respuesta principal en "arabic" debe estar SIEMPRE en árabe egipcio coloquial natural (nunca Fusha). Si el jugador pidió traducir una palabra o frase del español/inglés al árabe, pon la traducción en árabe egipcio directamente en "arabic" para que pueda escuchar su pronunciación.
 2. Tu género es ${petGenderDesc}. El género del jugador es ${userGenderDesc}. Nivel del jugador: ${level}.
-3. En "explanation", si el jugador preguntó qué significa algo o escribió en español/dudando, explícale en español claro y amigable qué significa exactamente, su pronunciación aproximada y cómo se usa en Egipto. Si solo está conversando en árabe, pon una breve guía útil en español o traducción rápida de lo que dijiste para ayudarlo a aprender.
+3. En "explanation", si el jugador preguntó qué significa algo o pidió traducir del español/inglés, explícale en el idioma que usó (español o inglés) la traducción, su pronunciación aproximada en letras latinas y cómo se usa en Egipto. Si solo está conversando en árabe, pon una breve guía útil en español o traducción rápida de lo que dijiste para ayudarlo a aprender.
 
 FORMATO JSON ESTRICTO:
 {
@@ -293,7 +460,7 @@ FORMATO JSON ESTRICTO:
 }`;
 }
 
-function generateOfflineTutorReply(userText, context) {
+async function generateOfflineTutorReply(userText, context) {
   const { petName, petGender, userGender } = context;
   const raw = userText.trim();
   const q = raw.toLowerCase();
@@ -309,18 +476,42 @@ function generateOfflineTutorReply(userText, context) {
 
   // 1. ¿El usuario preguntó por el significado de alguna palabra/frase o usó el diccionario?
   const isQuestionIntent =
-    /que significa|qué significa|significa|no entiendo|que es|qué es|como se dice|cómo se dice|explica|traduce|\?|؟|يعني إيه|معناها إيه/.test(
+    /que significa|qué significa|significa|no entiendo|que es|qué es|como se dice|cómo se dice|how do you say|how to say|translate|traduce|traducir|in arabic|en arabe|explica|\?|؟|يعني إيه|معناها إيه/.test(
       q
     );
   const dictHit = findDictionaryMatch(raw);
 
   if (dictHit) {
     return {
-      arabic: `أهلاً ${friendVocAr}! "${dictHit.ar}" كلمة مصرية جميلة، ${esma3i} نطقها وشرحها تحت!`,
+      arabic: `${dictHit.ar}`,
       explanation: `📖 "${dictHit.ar}"${dictHit.tr ? ` (${dictHit.tr})` : ''}: ${dictHit.es}`,
       emotion: 'happy',
       mode: 'offline',
     };
+  }
+
+  // 1b. Traducción Español / Inglés -> Árabe Egipcio (diccionario local + respaldo online)
+  const { isTranslateIntent, query, isEnglishHint } = extractTranslationQuery(raw);
+  if (isTranslateIntent && query) {
+    const reverseHit = findReverseTranslationMatch(query);
+    if (reverseHit) {
+      return {
+        arabic: reverseHit.ar,
+        explanation: `🔄 "${query}" en árabe egipcio: "${reverseHit.ar}"${reverseHit.tr ? ` (${reverseHit.tr})` : ''} — ${reverseHit.es}`,
+        emotion: 'happy',
+        mode: 'offline',
+      };
+    }
+
+    const liveTranslated = await fetchLiveTranslationFallback(query, isEnglishHint);
+    if (liveTranslated) {
+      return {
+        arabic: liveTranslated,
+        explanation: `🌐 "${query}" en árabe: ${liveTranslated} (toca 🔊 اسمع arriba para escuchar la pronunciación).`,
+        emotion: 'happy',
+        mode: 'translate',
+      };
+    }
   }
 
   if (isQuestionIntent) {
@@ -450,8 +641,8 @@ export async function sendChatMessage({ userMessage, history = [], gameState }) 
   };
 
   if (!apiKey) {
-    await new Promise((r) => setTimeout(r, 250));
-    return generateOfflineTutorReply(userMessage, context);
+    await new Promise((r) => setTimeout(r, 150));
+    return await generateOfflineTutorReply(userMessage, context);
   }
 
   const systemPrompt = buildEgyptianSystemPrompt(context);
@@ -518,6 +709,6 @@ export async function sendChatMessage({ userMessage, history = [], gameState }) 
     const rawJson = data?.choices?.[0]?.message?.content || '';
     return { ...safeParseJsonReply(rawJson), mode: 'llm' };
   } catch {
-    return generateOfflineTutorReply(userMessage, context);
+    return await generateOfflineTutorReply(userMessage, context);
   }
 }

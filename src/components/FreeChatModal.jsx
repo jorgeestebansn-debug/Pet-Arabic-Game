@@ -38,7 +38,7 @@ export default function FreeChatModal({
         ? `أهلاً يا قمر! لو فيه أي كلمة في اللعبة مش فاهماها اسأليني هنا وأنا أشرحلك معناها!`
         : `أهلاً يا صاحبي! لو فيه أي كلمة في اللعبة مش فاهمها اسألني هنا وأنا أشرحلك معناها!`,
       explanation:
-        '💬 Aquí puedes preguntarme qué significa cualquier palabra o botón en árabe egipcio (escribe tu duda o toca una palabra de arriba).',
+        '💬 Pregúntame qué significa cualquier palabra en árabe, o escribe cualquier palabra en español o inglés (ej. "¿cómo se dice agua?" / "how do you say coffee?") y te la traduzco al árabe.',
       emotion: 'happy',
     },
   };
@@ -303,7 +303,7 @@ export default function FreeChatModal({
             dir="auto"
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
-            placeholder="اسألني: إيه معنى...؟ / ¿Qué significa...?"
+            placeholder="اسألني أو ترجم: ¿Cómo se dice...? / How do you say...?"
             className="flex-1 min-w-0 bg-[#fffdf9] border-2 border-[#c89f70] focus:border-[#d48817] rounded-xl outline-none px-3 py-1.5 text-xs text-[#3d2314] font-semibold"
           />
 
