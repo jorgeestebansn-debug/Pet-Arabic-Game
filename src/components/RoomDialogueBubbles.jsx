@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { VOCAB_ITEMS } from '../data/vocab';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
@@ -21,24 +21,34 @@ export default function RoomDialogueBubbles({
   const [turn, setTurn] = useState(1); // 1: Pet speaks, 2: Player asks, 3: Pet explains
   const [showExplanation, setShowExplanation] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [usingRoomOverride, setUsingRoomOverride] = useState(Boolean(activeRoomDialogue?.arabic));
+
+  useEffect(() => {
+    if (activeRoomDialogue?.arabic) {
+      setUsingRoomOverride(true);
+      setShowExplanation(false);
+      setTurn(1);
+    }
+  }, [activeRoomDialogue?.arabic]);
 
   const vocabItem = vocabDeck[phraseIdx % vocabDeck.length];
 
-  const currentPhrase = activeRoomDialogue?.arabic
-    ? {
-        arabic: activeRoomDialogue.arabic,
-        translit: activeRoomDialogue.translit || '',
-        explanation:
-          activeRoomDialogue.spanish ||
-          'Toca "معناها إيه؟" para ver la explicación completa.',
-      }
-    : {
-        arabic: vocabItem.ar,
-        translit: vocabItem.tr,
-        explanation: vocabItem.example
-          ? `${vocabItem.es} — مثال: "${vocabItem.example}"`
-          : vocabItem.es,
-      };
+  const currentPhrase =
+    usingRoomOverride && activeRoomDialogue?.arabic
+      ? {
+          arabic: activeRoomDialogue.arabic,
+          translit: activeRoomDialogue.translit || '',
+          explanation:
+            activeRoomDialogue.spanish ||
+            'Toca "معناها إيه؟" para ver la explicación completa.',
+        }
+      : {
+          arabic: vocabItem.ar,
+          translit: vocabItem.tr,
+          explanation: vocabItem.example
+            ? `${vocabItem.es} — مثال: "${vocabItem.example}"`
+            : vocabItem.es,
+        };
 
   const handlePlay = (rate) => {
     sfx.click();
@@ -55,6 +65,7 @@ export default function RoomDialogueBubbles({
       setShowExplanation(true);
       setTurn(3);
     } else {
+      setUsingRoomOverride(false);
       setShowExplanation(false);
       setTurn(1);
       setPhraseIdx((prev) => (prev + 1) % vocabDeck.length);
