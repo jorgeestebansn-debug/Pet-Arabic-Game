@@ -1,0 +1,273 @@
+{
+  "_doc": "ref: parte del cuerpo (head|eyes|neck|torso|legs|feet|back). w/h: factores del ancho/alto de esa parte (h omitido = escala uniforme). anchor: bottom|top|center. at: brow|top (solo head). dx: fracción del ancho. dy: píxeles. behind: se dibuja detrás de la mascota.",
+  "cap_red": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.74,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 4,
+    "dx": 0.04
+  },
+  "beanie_blue": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.76,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 5
+  },
+  "hood_duck": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.94,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 7
+  },
+  "hood_frog": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.94,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 7
+  },
+  "hood_cat": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.92,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 8
+  },
+  "hat_sun": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.94,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 4,
+    "dx": 0.04
+  },
+  "hat_wizard": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.82,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 5
+  },
+  "hat_santa": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.82,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 4
+  },
+  "headband_antlers": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.92,
+    "anchor": "bottom",
+    "at": "top",
+    "dy": 10
+  },
+  "headphones_blue": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.94,
+    "anchor": "center",
+    "at": "brow",
+    "dy": 2,
+    "dx": -0.18
+  },
+  "tarboush": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.68,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 5
+  },
+  "crown": {
+    "slot": "head",
+    "ref": "head",
+    "w": 0.66,
+    "anchor": "bottom",
+    "at": "brow",
+    "dy": 5
+  },
+  "glasses_round": {
+    "slot": "eyes",
+    "ref": "eyes",
+    "w": 0.96,
+    "anchor": "center",
+    "dy": 0
+  },
+  "sunglasses": {
+    "slot": "eyes",
+    "ref": "eyes",
+    "w": 0.96,
+    "anchor": "center",
+    "dy": 0
+  },
+  "scarf_red": {
+    "slot": "neck",
+    "ref": "neck",
+    "w": 0.98,
+    "anchor": "top",
+    "dy": -3
+  },
+  "scarf_blue": {
+    "slot": "neck",
+    "ref": "neck",
+    "w": 0.98,
+    "anchor": "top",
+    "dy": -3
+  },
+  "scarf_green": {
+    "slot": "neck",
+    "ref": "neck",
+    "w": 0.98,
+    "anchor": "top",
+    "dy": -3
+  },
+  "scarf_pink": {
+    "slot": "neck",
+    "ref": "neck",
+    "w": 0.98,
+    "anchor": "top",
+    "dy": -3
+  },
+  "scarf_yellow": {
+    "slot": "neck",
+    "ref": "neck",
+    "w": 0.98,
+    "anchor": "top",
+    "dy": -3
+  },
+  "hoodie_red": {
+    "slot": "torso",
+    "ref": "torso",
+    "w": 1.12,
+    "h": 1.1,
+    "anchor": "top",
+    "dy": -1
+  },
+  "hoodie_blue": {
+    "slot": "torso",
+    "ref": "torso",
+    "w": 1.12,
+    "h": 1.1,
+    "anchor": "top",
+    "dy": -1
+  },
+  "sweater_green": {
+    "slot": "torso",
+    "ref": "torso",
+    "w": 1.12,
+    "h": 1.1,
+    "anchor": "top",
+    "dy": -1
+  },
+  "sweater_pink": {
+    "slot": "torso",
+    "ref": "torso",
+    "w": 1.12,
+    "h": 1.1,
+    "anchor": "top",
+    "dy": -1
+  },
+  "overalls_denim": {
+    "slot": "torso",
+    "ref": "torso",
+    "w": 1.1,
+    "h": 1.14,
+    "anchor": "top",
+    "dy": -1
+  },
+  "vest_baladi": {
+    "slot": "torso",
+    "ref": "torso",
+    "w": 1.08,
+    "h": 0.98,
+    "anchor": "top",
+    "dy": -1
+  },
+  "shorts_blue": {
+    "slot": "legs",
+    "ref": "legs",
+    "w": 0.96,
+    "h": 0.92,
+    "anchor": "top",
+    "dy": -1
+  },
+  "skirt_dark": {
+    "slot": "legs",
+    "ref": "legs",
+    "w": 1.04,
+    "h": 0.94,
+    "anchor": "top",
+    "dy": -1
+  },
+  "shorts_brown": {
+    "slot": "legs",
+    "ref": "legs",
+    "w": 0.96,
+    "h": 0.92,
+    "anchor": "top",
+    "dy": -1
+  },
+  "shoes_red": {
+    "slot": "feet",
+    "ref": "feet",
+    "w": 0.9,
+    "h": 0.84,
+    "anchor": "bottom",
+    "dy": 0
+  },
+  "shoes_blue": {
+    "slot": "feet",
+    "ref": "feet",
+    "w": 0.9,
+    "h": 0.84,
+    "anchor": "bottom",
+    "dy": 0
+  },
+  "backpack_green": {
+    "slot": "back",
+    "ref": "back",
+    "w": 0.95,
+    "anchor": "center",
+    "dy": 0,
+    "behind": true
+  },
+  "wings_angel": {
+    "slot": "back",
+    "ref": "back",
+    "w": 2.2,
+    "anchor": "center",
+    "dy": -11,
+    "dx": 0.22,
+    "behind": true
+  },
+  "bag_brown": {
+    "slot": "extra",
+    "ref": "torso",
+    "w": 0.5,
+    "anchor": "center",
+    "dx": -0.26,
+    "dy": 18
+  },
+  "clip_star": {
+    "slot": "extra",
+    "ref": "head",
+    "w": 0.28,
+    "anchor": "center",
+    "at": "top",
+    "dy": 11,
+    "dx": 0.2
+  }
+}

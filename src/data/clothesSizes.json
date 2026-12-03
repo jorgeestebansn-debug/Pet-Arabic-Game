@@ -1,0 +1,138 @@
+{
+ "backpack_green": [
+  50,
+  39
+ ],
+ "bag_brown": [
+  48,
+  39
+ ],
+ "beanie_blue": [
+  51,
+  45
+ ],
+ "cap_red": [
+  53,
+  36
+ ],
+ "clip_star": [
+  51,
+  38
+ ],
+ "crown": [
+  44,
+  34
+ ],
+ "glasses_round": [
+  58,
+  26
+ ],
+ "hat_santa": [
+  58,
+  43
+ ],
+ "hat_sun": [
+  59,
+  42
+ ],
+ "hat_wizard": [
+  59,
+  45
+ ],
+ "headband_antlers": [
+  56,
+  42
+ ],
+ "headphones_blue": [
+  56,
+  46
+ ],
+ "hood_cat": [
+  52,
+  41
+ ],
+ "hood_duck": [
+  57,
+  44
+ ],
+ "hood_frog": [
+  56,
+  42
+ ],
+ "hoodie_blue": [
+  59,
+  46
+ ],
+ "hoodie_red": [
+  59,
+  46
+ ],
+ "overalls_denim": [
+  58,
+  47
+ ],
+ "scarf_blue": [
+  50,
+  46
+ ],
+ "scarf_green": [
+  49,
+  46
+ ],
+ "scarf_pink": [
+  54,
+  46
+ ],
+ "scarf_red": [
+  54,
+  46
+ ],
+ "scarf_yellow": [
+  53,
+  46
+ ],
+ "shoes_blue": [
+  56,
+  32
+ ],
+ "shoes_red": [
+  57,
+  36
+ ],
+ "shorts_blue": [
+  52,
+  38
+ ],
+ "shorts_brown": [
+  49,
+  37
+ ],
+ "skirt_dark": [
+  56,
+  34
+ ],
+ "sunglasses": [
+  46,
+  20
+ ],
+ "sweater_green": [
+  58,
+  46
+ ],
+ "sweater_pink": [
+  58,
+  47
+ ],
+ "tarboush": [
+  40,
+  40
+ ],
+ "vest_baladi": [
+  52,
+  42
+ ],
+ "wings_angel": [
+  59,
+  30
+ ]
+}

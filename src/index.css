@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+    --font-ui: 'Nunito', system-ui, sans-serif;
+    --font-arabic: 'Cairo', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-ui);
+    background-color: #2b1a10;
+    background-image:
+      radial-gradient(circle at 25% 15%, rgba(247, 183, 84, 0.22) 0%, transparent 50%),
+      radial-gradient(circle at 75% 85%, rgba(196, 116, 67, 0.22) 0%, transparent 50%);
+    color: #3d2314;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.font-display,
+.font-pixel,
+.font-retro {
+  font-family: var(--font-display);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  line-height: 1.6;
+}
+
+/* Carcasa formato teléfono vertical */
+.phone-shell-outer {
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.phone-frame {
+  width: 100%;
+  height: 100dvh;
+  max-width: 430px;
+  background-color: #f6dfc4;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 500px) {
+  .phone-shell-outer {
+    padding: 12px;
+  }
+
+  .phone-frame {
+    height: min(868px, calc(100dvh - 24px));
+    border-radius: 34px;
+    border: 7px solid #3a2012;
+    box-shadow:
+      0 0 0 3px #6b3d22,
+      0 24px 60px rgba(18, 9, 4, 0.72);
+  }
+}
+
+/* ==================== SISTEMA DE DISEÑO CÁLIDO COZY ==================== */
+
+/* Tarjeta crema acolchada con borde cálido y labio inferior 3D */
+.cozy-card {
+  background: linear-gradient(180deg, #fffaf0 0%, #f8e8ce 100%);
+  border: 2.5px solid #c89f70;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    0 4px 0 #b38756,
+    0 8px 16px rgba(61, 35, 20, 0.18);
+  color: #3d2314;
+}
+
+.cozy-card-soft {
+  background-color: #fdf3e1;
+  border: 2px solid #dfc19a;
+  border-radius: 16px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.75);
+  color: #3d2314;
+}
+
+/* Píldoras superiores del HUD */
+.cozy-pill {
+  background: linear-gradient(180deg, #fff8eb 0%, #f5e2c2 100%);
+  border: 2.5px solid #c69c6d;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    0 3px 0 #a97d4f,
+    0 5px 10px rgba(50, 26, 12, 0.22);
+  color: #3d2314;
+}
+
+/* Botones redondeados táctiles estilo Cozy */
+.cozy-btn {
+  background: linear-gradient(180deg, #fff8eb 0%, #f4dfc0 100%);
+  border: 2.5px solid #bd9162;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    0 3.5px 0 #a37648,
+    0 6px 10px rgba(61, 35, 20, 0.16);
+  color: #3d2314;
+  font-family: var(--font-display);
+  font-weight: 600;
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 100ms ease;
+  cursor: pointer;
+}
+
+.cozy-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.cozy-btn:active:not(:disabled) {
+  transform: translateY(2.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 0 #a37648;
+}
+
+.cozy-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cozy-btn-yellow {
+  background: linear-gradient(180deg, #ffe27a 0%, #ffc83d 100%);
+  border: 2.5px solid #d48817;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.78),
+    0 3.5px 0 #b56f0c,
+    0 6px 12px rgba(80, 42, 8, 0.22);
+  color: #4a2810;
+}
+
+.cozy-btn-green {
+  background: linear-gradient(180deg, #8ce577 0%, #58c447 100%);
+  border: 2.5px solid #398e2b;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.65),
+    0 3.5px 0 #2c7420,
+    0 6px 12px rgba(32, 70, 20, 0.2);
+  color: #173b10;
+}
+
+.cozy-btn-coral {
+  background: linear-gradient(180deg, #ff9a8b 0%, #f46b5b 100%);
+  border: 2.5px solid #bf4335;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 3.5px 0 #993125;
+  color: #4a120c;
+}
+
+.cozy-btn-sky {
+  background: linear-gradient(180deg, #9be2ff 0%, #5bc2f4 100%);
+  border: 2.5px solid #2b89ba;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.68),
+    0 3.5px 0 #1f6d96;
+  color: #10354a;
+}
+
+/* Paneles de hojas modales sobre la habitación */
+.cozy-sheet {
+  background: linear-gradient(180deg, #fff9ee 0%, #f5e3c6 100%);
+  border-top: 3px solid #c59867;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -10px 30px rgba(45, 22, 8, 0.32);
+  color: #3d2314;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animaciones suaves para mascota y partículas */
+@keyframes pet-idle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes pet-happy {
+  0%, 100% { transform: translateY(0px); }
+  25% { transform: translateY(-14px); }
+  50% { transform: translateY(0px); }
+  75% { transform: translateY(-10px); }
+}
+
+@keyframes pet-eating {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(3deg); }
+  50% { transform: translateY(2px) rotate(-2deg); }
+  75% { transform: translateY(-4px) rotate(3deg); }
+}
+
+@keyframes pet-sad {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes pet-confused {
+  0%, 100% { transform: translateX(0px); }
+  25% { transform: translateX(-5px) rotate(-3deg); }
+  75% { transform: translateX(5px) rotate(3deg); }
+}
+
+@keyframes float-particle {
+  0% { opacity: 1; transform: translateY(0px) scale(0.9); }
+  100% { opacity: 0; transform: translateY(-38px) scale(1.15); }
+}
+
+@keyframes thought-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.anim-pet-idle { animation: pet-idle 1.5s steps(2, end) infinite; }
+.anim-pet-happy { animation: pet-happy 0.85s steps(4, end) infinite; }
+.anim-pet-eating { animation: pet-eating 0.6s steps(2, end) infinite; }
+.anim-pet-sad { animation: pet-sad 2.4s steps(2, end) infinite; }
+.anim-pet-confused { animation: pet-confused 0.55s steps(2, end) 2; }
+.anim-particle { animation: float-particle 1.1s ease-out forwards; }
+.anim-thought { animation: thought-bob 1.6s ease-in-out infinite; }
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(198, 156, 109, 0.18);
+}
+::-webkit-scrollbar-thumb {
+  background: #c59867;
+  border-radius: 9999px;
+}
