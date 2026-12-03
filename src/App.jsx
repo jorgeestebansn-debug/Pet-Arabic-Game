@@ -29,6 +29,7 @@ import RoomDialogueBubbles from './components/RoomDialogueBubbles';
 import NeighborhoodModal from './components/NeighborhoodModal';
 import RpgDialogueScene from './components/RpgDialogueScene';
 import LevelUpModal from './components/LevelUpModal';
+import SceneTransition from './components/SceneTransition';
 import {
   ChatBubbleIcon,
   ChestIcon,
@@ -53,8 +54,22 @@ export default function App() {
   const [roomOverrideLine, setRoomOverrideLine] = useState(null);
   const [roomTempAnim, setRoomTempAnim] = useState(null);
   const [levelUpBanner, setLevelUpBanner] = useState(null);
+  const [currentScene, setCurrentScene] = useState('house'); // 'house' | 'neighborhood' | 'dialogue'
+  const [transitionTarget, setTransitionTarget] = useState(null);
   const [activeStory, setActiveStory] = useState(null); // { neighbor, chapter }
   const [debugOverrides, setDebugOverrides] = useState({});
+
+  const switchSceneWithTransition = (target) => {
+    if (transitionTarget) return;
+    setTransitionTarget(target);
+    setTimeout(() => {
+      setCurrentScene(target);
+      if (target === 'house') {
+        setActiveTab('home');
+      }
+      setTransitionTarget(null);
+    }, 900);
+  };
   const isDebugMode =
     typeof window !== 'undefined' && window.location.search.includes('debug=true');
 
@@ -348,9 +363,63 @@ export default function App() {
   return (
     <div className="phone-shell-outer">
       <div className="phone-frame">
-        <div className="absolute inset-0 z-0">
-          <RoomBackground equippedRoom={gameState.equippedRoom} />
-        </div>
+        <SceneTransition targetScene={transitionTarget} petId={gameState.petId} />
+
+        {currentScene === 'neighborhood' && (
+          <NeighborhoodModal
+            gameState={gameState}
+            onStartStory={(neighbor, chapter) => {
+              setActiveStory({ neighbor, chapter });
+              setCurrentScene('dialogue');
+            }}
+            onClose={() => switchSceneWithTransition('house')}
+          />
+        )}
+
+        {currentScene === 'dialogue' && activeStory && (
+          <RpgDialogueScene
+            gameState={gameState}
+            neighbor={activeStory.neighbor}
+            chapter={activeStory.chapter}
+            onCompleteChapter={({
+              neighborId,
+              chapterId,
+              friendshipGain,
+              xpGain,
+              coinsGain,
+              memoryUpdates,
+            }) => {
+              setGameState((prev) => {
+                const prevPts = prev.neighborFriendship?.[neighborId]?.points || 0;
+                return applyXpAndCoins(prev, coinsGain, xpGain, {
+                  completedChapters: Array.from(
+                    new Set([...(prev.completedChapters || []), chapterId])
+                  ),
+                  neighborFriendship: {
+                    ...(prev.neighborFriendship || {}),
+                    [neighborId]: { points: prevPts + friendshipGain },
+                  },
+                  neighborMemory: {
+                    ...(prev.neighborMemory || {}),
+                    ...(memoryUpdates || {}),
+                  },
+                });
+              });
+              setActiveStory(null);
+              setCurrentScene('neighborhood');
+            }}
+            onClose={() => {
+              setActiveStory(null);
+              setCurrentScene('neighborhood');
+            }}
+          />
+        )}
+
+        {currentScene === 'house' && (
+          <>
+            <div className="absolute inset-0 z-0">
+              <RoomBackground equippedRoom={gameState.equippedRoom} />
+            </div>
 
         <HudBar
           gameState={gameState}
@@ -405,7 +474,7 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     sfx.click();
-                    setActiveTab('neighborhood');
+                    switchSceneWithTransition('neighborhood');
                   }}
                   className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
                 >
@@ -751,6 +820,8 @@ export default function App() {
             })}
           </div>
         </nav>
+          </>
+        )}
       </div>
       {isDebugMode && (
         <DebugCalibrationPanel

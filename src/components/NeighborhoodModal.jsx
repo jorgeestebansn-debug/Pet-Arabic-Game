@@ -61,6 +61,13 @@ export default function NeighborhoodModal({
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
   };
 
+  const handleUserScroll = () => {
+    updateScrollArrows();
+    if (showSwipeHint) {
+      setShowSwipeHint(false);
+    }
+  };
+
   const centerMap = () => {
     const el = viewportRef.current;
     if (!el) return;
@@ -220,31 +227,34 @@ export default function NeighborhoodModal({
   }
 
   return (
-    <div className="flex-1 min-h-0 relative flex flex-col cozy-card overflow-hidden">
-      {/* Encabezado compacto */}
+    <div className="relative h-full w-full overflow-hidden bg-[#2B1B12]">
+      {/* HUD flotante minimalista arriba (sin tapar las casas) */}
       <div
-        className="flex items-center justify-between gap-2 px-3 py-2 bg-[#f5dfc0] border-b-2 border-[#dfc19a] shrink-0"
+        className="absolute top-3 inset-x-3 z-30 flex items-center justify-between gap-2 pointer-events-none"
         dir="rtl"
       >
-        <h2 className="font-arabic font-extrabold text-sm text-[#3d2314]">
-          🏘️ الحي — خريطة الحارة
-        </h2>
         <button
           type="button"
           onClick={() => {
             sfx.click();
             onClose();
           }}
-          className="cozy-btn font-arabic px-2.5 py-0.5 text-xs rounded-xl"
+          className="pointer-events-auto cozy-btn cozy-btn-yellow font-arabic px-3 py-1.5 text-xs font-black rounded-full shadow-md"
         >
-          ✕ رجوع
+          🏠 ارجع البيت
         </button>
+
+        <div className="pointer-events-auto cozy-pill px-3 py-1 flex items-center gap-2 text-xs font-black text-[#3d2314] shadow-md">
+          <span className="font-arabic">مستوى {gameState.level}</span>
+          <span>•</span>
+          <span>🪙 {gameState.coins}</span>
+        </div>
       </div>
 
-      {/* Viewport panorámico deslizable */}
+      {/* Viewport panorámico deslizable a pantalla completa */}
       <div
         ref={viewportRef}
-        onScroll={updateScrollArrows}
+        onScroll={handleUserScroll}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
@@ -254,14 +264,14 @@ export default function NeighborhoodModal({
           overflowY: 'hidden',
           WebkitOverflowScrolling: 'touch',
         }}
-        className="relative flex-1 min-h-0 w-full cursor-grab active:cursor-grabbing select-none"
+        className="relative h-full w-full cursor-grab active:cursor-grabbing select-none"
       >
         <div
           onClick={handleMapClickDebug}
           style={{ position: 'relative', height: '100%', width: 'max-content' }}
         >
           <img
-            src="/assets/mapa.png"
+            src="/assets/map/neighborhood.jpg"
             alt="خريطة الحي"
             onLoad={centerMap}
             draggable={false}
@@ -373,10 +383,11 @@ export default function NeighborhoodModal({
         </button>
       )}
 
-      {/* Aviso inicial de desplazamiento */}
+      {/* Aviso inicial de desplazamiento con margen inferior seguro */}
       {showSwipeHint && (
         <div
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-[#2B1B12]/85 border border-[#E6C79C] text-[#FFF8EB] font-arabic font-bold text-xs whitespace-nowrap pointer-events-none"
+          style={{ bottom: '16px' }}
+          className="absolute left-1/2 -translate-x-1/2 z-30 px-3.5 py-1.5 rounded-full bg-[#2B1B12]/90 border border-[#E6C79C] text-[#FFF8EB] font-arabic font-bold text-xs whitespace-nowrap pointer-events-none shadow-lg"
           dir="rtl"
         >
           اسحب يمين وشمال عشان تستكشف الحي
