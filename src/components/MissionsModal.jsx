@@ -29,6 +29,7 @@ function shuffleDeterministic(arr, seedStr) {
 
 export default function MissionsModal({
   gameState,
+  initialSubTab = 'habits',
   onUpdateVisualAids,
   onMissionComplete,
   onLearnVocab,
@@ -40,7 +41,7 @@ export default function MissionsModal({
   onAskAboutText,
   onClose,
 }) {
-  const [missionSubTab, setMissionSubTab] = useState('habits'); // 'habits' | 'missions' | 'vocab'
+  const [missionSubTab, setMissionSubTab] = useState(initialSubTab); // 'habits' | 'missions' | 'vocab'
   const [selectedMission, setSelectedMission] = useState(null);
   const [stepIdx, setStepIdx] = useState(0);
   const [petEmotion, setPetEmotion] = useState('idle');

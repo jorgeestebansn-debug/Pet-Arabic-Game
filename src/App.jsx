@@ -51,6 +51,7 @@ export default function App() {
   const [gameState, setGameState] = useState(() => loadGameState());
   const [activeTab, setActiveTab] = useState('home'); // 'home' | 'decor' | 'pet' | 'inventory' | 'missions' | 'shop' | 'chat' | 'settings'
   const [shopInitialCategory, setShopInitialCategory] = useState('window');
+  const [missionsInitialSubTab, setMissionsInitialSubTab] = useState('habits');
   const [petSubTab, setPetSubTab] = useState('care'); // 'care' | 'switch' | 'chat'
   const [chatInitialQuestion, setChatInitialQuestion] = useState('');
 
@@ -613,6 +614,28 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     sfx.click();
+                    setMissionsInitialSubTab('habits');
+                    setActiveTab('missions');
+                  }}
+                  className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
+                  title="عادات اليوم والتركيز"
+                >
+                  {(gameState.habits || []).some((h) => !h.completedToday) && (
+                    <span className="min-w-4 h-4 px-1 rounded-full bg-[#4CAF50] border-2 border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute -top-1 -right-1 shadow-sm">
+                      {(gameState.habits || []).filter((h) => !h.completedToday).length}
+                    </span>
+                  )}
+                  <span className="text-2xl leading-none">🌟</span>
+                  <span className="font-arabic font-extrabold text-xs text-[#3d2314]">
+                    عادات
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setMissionsInitialSubTab('missions');
                     setActiveTab('missions');
                   }}
                   className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
@@ -848,6 +871,7 @@ export default function App() {
             {activeTab === 'missions' && (
               <MissionsModal
                 gameState={gameState}
+                initialSubTab={missionsInitialSubTab}
                 onUpdateVisualAids={handleUpdateVisualAids}
                 onMissionComplete={handleMissionComplete}
                 onLearnVocab={handleLearnVocabWords}
