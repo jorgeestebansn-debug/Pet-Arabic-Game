@@ -294,7 +294,27 @@ export function renderRoomDecorItem(itemId, forIcon = false) {
   }
 }
 
-export default function RoomBackground({ equippedRoom = {}, roomType = 'home' }) {
+export default function RoomBackground({ equippedRoom = {}, roomType = 'home', compact = false }) {
+  if (roomType === 'kitchen') {
+    return (
+      <div className="w-full h-full flex flex-col bg-[#4A2613] overflow-hidden select-none pointer-events-none">
+        <div className="h-[74px] shrink-0 bg-gradient-to-b from-[#4A2613] to-[#6E3B1E] border-b-4 border-[#3a1d0d]" />
+        <img
+          src="/assets/rooms/room_kitchen.png"
+          alt=""
+          style={{
+            width: '100%',
+            height: 'auto',
+            aspectRatio: '1 / 1',
+            imageRendering: 'pixelated',
+          }}
+          className="block select-none pointer-events-none shrink-0"
+        />
+        <div className="flex-1 w-full border-t-2 bg-gradient-to-b from-[#e6d5c3] to-[#cbb6a0] border-[#bfa68e]" />
+      </div>
+    );
+  }
+
   const {
     ceilingLamp,
     window: winId,
@@ -304,54 +324,113 @@ export default function RoomBackground({ equippedRoom = {}, roomType = 'home' })
     rug,
   } = equippedRoom || {};
 
-  const roomSrc =
-    roomType === 'kitchen'
-      ? '/assets/rooms/room_kitchen.png'
-      : '/assets/rooms/room_home.png';
+  const floorLightColor =
+    winId === 'win_sunny'
+      ? '#ffcf7d'
+      : winId === 'win_cairo'
+        ? '#f7a258'
+        : winId === 'win_mashrabiya'
+          ? '#eab364'
+          : winId === 'win_night'
+            ? '#a6bde0'
+            : null;
 
   return (
-    <div className="w-full h-full flex flex-col bg-[#4A2613] overflow-hidden select-none pointer-events-none">
-      {/* Franja superior: Techo/vigas de madera oscura cálida detrás del HUD */}
-      <div className="h-[74px] shrink-0 bg-gradient-to-b from-[#4A2613] to-[#6E3B1E] border-b-4 border-[#3a1d0d]" />
+    <svg
+      viewBox={compact ? '0 52 180 198' : '0 0 180 320'}
+      preserveAspectRatio={compact ? 'xMidYMid meet' : 'xMidYMid slice'}
+      className={`w-full h-full select-none ${compact ? 'bg-[#5c341d]' : ''}`}
+    >
+      {/* ==================== 1. TECHO A DOS AGUAS (A-FRAME CABIN) ==================== */}
+      <rect x="0" y="0" width="180" height="86" fill="#9a5936" />
+      {/* Líneas de tablones inclinados del techo */}
+      <line x1="90" y1="4" x2="0" y2="62" stroke="#753f22" strokeWidth="1.8" />
+      <line x1="90" y1="18" x2="0" y2="78" stroke="#753f22" strokeWidth="1.8" />
+      <line x1="90" y1="4" x2="180" y2="62" stroke="#753f22" strokeWidth="1.8" />
+      <line x1="90" y1="18" x2="180" y2="78" stroke="#753f22" strokeWidth="1.8" />
 
-      {/* Franja central: Interior completo 1:1 al 100% de ancho sin recortar muebles laterales */}
-      <div className="relative w-full shrink-0">
-        <img
-          src={roomSrc}
-          alt=""
-          style={{
-            width: '100%',
-            height: 'auto',
-            aspectRatio: '1 / 1',
-            imageRendering: 'pixelated',
-          }}
-          className="block select-none pointer-events-none"
-        />
+      {/* Triángulo central de ladrillos crema bajo la cumbrera */}
+      <polygon points="90,40 16,80 164,80" fill="#ebd0b3" stroke="#5a3019" strokeWidth="2" />
+      <rect x="72" y="54" width="14" height="5" rx="1" fill="#dfc09e" />
+      <rect x="96" y="60" width="14" height="5" rx="1" fill="#dfc09e" />
+      <rect x="52" y="67" width="13" height="5" rx="1" fill="#dfc09e" />
+      <rect x="112" y="69" width="13" height="5" rx="1" fill="#dfc09e" />
 
-        {roomType === 'home' && (
-          <svg
-            viewBox="0 0 180 320"
-            preserveAspectRatio="none"
-            className="absolute inset-0 w-full h-full pointer-events-none"
-          >
-            {winId && renderRoomDecorItem(winId, false)}
-            {wallDecor && renderRoomDecorItem(wallDecor, false)}
-            {rug && renderRoomDecorItem(rug, false)}
-            {furnitureLeft && renderRoomDecorItem(furnitureLeft, false)}
-            {furnitureRight && renderRoomDecorItem(furnitureRight, false)}
-            {ceilingLamp && renderRoomDecorItem(ceilingLamp, false)}
-          </svg>
-        )}
-      </div>
+      {/* Vigas maestras diagonales de la cabaña */}
+      <polygon points="90,26 0,76 0,88 90,38" fill="#a8643e" stroke="#4a2512" strokeWidth="2" />
+      <polygon points="90,26 180,76 180,88 90,38" fill="#a8643e" stroke="#4a2512" strokeWidth="2" />
 
-      {/* Franja inferior: Extensión continua del piso */}
-      <div
-        className={`flex-1 w-full border-t-2 ${
-          roomType === 'kitchen'
-            ? 'bg-gradient-to-b from-[#e6d5c3] to-[#cbb6a0] border-[#bfa68e]'
-            : 'bg-gradient-to-b from-[#c77946] to-[#a95f32] border-[#914f27]'
-        }`}
-      />
-    </div>
+      {/* Viga transversal horizontal */}
+      <rect x="8" y="77" width="164" height="7" fill="#8d4f2d" stroke="#4a2512" strokeWidth="2" />
+
+      {/* ==================== 2. PARED DE FONDO CREMA CÁLIDA (VACÍA POR DEFECTO) ==================== */}
+      <rect x="10" y="84" width="160" height="98" fill="#f7e2c8" />
+      {/* Sombra diagonal cálida de profundidad */}
+      <polygon points="10,84 82,84 130,182 10,182" fill="#efd4b5" opacity="0.45" />
+
+      {/* Ladrillos sutiles en el estuco */}
+      <rect x="24" y="92" width="13" height="5" rx="1" fill="#ead0b1" />
+      <rect x="33" y="98" width="14" height="5" rx="1" fill="#ead0b1" />
+      <rect x="94" y="90" width="13" height="5" rx="1" fill="#ead0b1" />
+      <rect x="44" y="142" width="13" height="5" rx="1" fill="#ead0b1" />
+      <rect x="36" y="148" width="13" height="5" rx="1" fill="#ead0b1" />
+      <rect x="18" y="158" width="12" height="5" rx="1" fill="#ead0b1" />
+      <rect x="136" y="162" width="13" height="5" rx="1" fill="#ead0b1" />
+      <rect x="126" y="168" width="14" height="5" rx="1" fill="#ead0b1" />
+
+      {/* ==================== 3. PAREDES LATERALES, COLUMNAS Y ZÓCALO ==================== */}
+      <polygon points="0,86 9,84 9,185 0,192" fill="#f1d5b7" />
+      <polygon points="180,86 171,84 171,185 180,192" fill="#f1d5b7" />
+
+      {/* Zócalo de madera */}
+      <rect x="10" y="177" width="160" height="7" fill="#864b2b" stroke="#4a2512" strokeWidth="1.8" />
+      <polygon points="0,184 9,177 9,184 0,191" fill="#6f3c20" />
+      <polygon points="180,184 171,177 171,184 180,191" fill="#6f3c20" />
+
+      {/* Columnas laterales de madera */}
+      <rect x="5" y="78" width="6" height="108" fill="#9c5935" stroke="#4a2512" strokeWidth="1.8" />
+      <rect x="169" y="78" width="6" height="108" fill="#9c5935" stroke="#4a2512" strokeWidth="1.8" />
+
+      {/* ==================== 4. PISO AMPLIO DE TABLONES DE MADERA ==================== */}
+      <rect x="0" y="184" width="180" height="136" fill="#c77946" />
+      <rect x="0" y="184" width="180" height="12" fill="#b76939" />
+      <rect x="0" y="210" width="180" height="16" fill="#bf703f" />
+      <rect x="0" y="244" width="180" height="20" fill="#cf804d" />
+      <rect x="0" y="284" width="180" height="36" fill="#bd6e3d" />
+
+      {/* Uniones horizontales y verticales de los tablones */}
+      {[196, 210, 226, 244, 264, 286, 308].map((fy) => (
+        <line key={fy} x1="0" y1={fy} x2="180" y2={fy} stroke="#914f27" strokeWidth="1.5" />
+      ))}
+      <line x1="42" y1="184" x2="42" y2="196" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="118" y1="184" x2="118" y2="196" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="76" y1="196" x2="76" y2="210" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="146" y1="196" x2="146" y2="210" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="28" y1="210" x2="28" y2="226" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="104" y1="210" x2="104" y2="226" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="62" y1="226" x2="62" y2="244" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="136" y1="226" x2="136" y2="244" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="36" y1="244" x2="36" y2="264" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="114" y1="244" x2="114" y2="264" stroke="#914f27" strokeWidth="1.5" />
+      <line x1="82" y1="264" x2="82" y2="286" stroke="#914f27" strokeWidth="1.5" />
+
+      {/* Reflejo de ventana proyectado en el piso cuando hay una ventana colocada */}
+      {floorLightColor && (
+        <g opacity="0.65">
+          <polygon points="116,198 135,198 140,213 120,213" fill={floorLightColor} />
+          <polygon points="138,198 157,198 163,213 143,213" fill={floorLightColor} />
+          <polygon points="121,216 141,216 147,234 126,234" fill={floorLightColor} />
+          <polygon points="144,216 164,216 171,234 150,234" fill={floorLightColor} />
+        </g>
+      )}
+
+      {/* ==================== 5. ELEMENTOS DECORATIVOS EQUIPADOS ==================== */}
+      {winId && renderRoomDecorItem(winId, false)}
+      {wallDecor && renderRoomDecorItem(wallDecor, false)}
+      {rug && renderRoomDecorItem(rug, false)}
+      {furnitureLeft && renderRoomDecorItem(furnitureLeft, false)}
+      {furnitureRight && renderRoomDecorItem(furnitureRight, false)}
+      {ceilingLamp && renderRoomDecorItem(ceilingLamp, false)}
+    </svg>
   );
 }
