@@ -172,6 +172,57 @@
   animation: dustPuff 0.45s ease-out forwards;
 }
 
+@keyframes petIdle {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.03);
+  }
+}
+
+.pet-idle {
+  animation: petIdle 2.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes petWalk {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scaleY(0.95);
+  }
+  25% {
+    transform: translateY(-7px) rotate(-3deg) scaleY(1.03);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg) scaleY(0.95);
+  }
+  75% {
+    transform: translateY(-7px) rotate(3deg) scaleY(1.03);
+  }
+}
+
+.pet-walk {
+  animation: petWalk 0.42s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes petHappy {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-14px) scale(1.04);
+  }
+  70% {
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+.pet-happy {
+  animation: petHappy 0.55s ease-out infinite;
+  transform-origin: bottom center;
+}
+
 /* Píldoras superiores del HUD */
 .cozy-pill {
   background: linear-gradient(180deg, #fff8eb 0%, #f5e2c2 100%);

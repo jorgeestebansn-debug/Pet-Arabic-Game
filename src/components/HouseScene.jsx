@@ -394,7 +394,7 @@ export default function HouseScene({
               )}
 
               <div style={{ transform: inst.flipped ? 'scaleX(-1)' : undefined }}>
-                <ItemPixelIcon item={item} size={64} />
+                <ItemPixelIcon itemId={item.id} className="w-16 h-16" />
               </div>
             </div>
           );
@@ -436,31 +436,47 @@ export default function HouseScene({
           }`}
         />
 
-        {/* Mascota + ropa sincronizada */}
+        {/* Capa 1: Posición horizontal únicamente */}
         <div
           style={{
             left: `${petX}%`,
             bottom: '16%',
-            transform: `translateX(-50%) scaleX(${facing === 'left' ? -1 : 1})`,
             zIndex: 15,
           }}
           onClick={(e) => {
             e.stopPropagation();
             onPetTap?.();
           }}
-          className="pet-wrapper absolute cursor-pointer"
+          className="pet-position-layer absolute cursor-pointer"
         >
-          <div className={isWalking ? 'anim-hop-walk' : 'anim-idle-breathe'}>
-            <PetAvatar
-              petId={gameState.petId}
-              equipped={gameState.equipped}
-              animation={activeRoomAnim}
-              thoughtIcon={
-                roomMood === 'hungry' ? '🥙' : roomMood === 'sleepy' ? '💤' : null
-              }
-              sizeClass="w-36 h-36 sm:w-44 sm:h-44"
-              debugOverrides={debugOverrides}
-            />
+          {/* Capa 2: Dirección (scaleX) únicamente */}
+          <div
+            style={{
+              transform: `translateX(-50%) scaleX(${facing === 'left' ? -1 : 1})`,
+            }}
+            className="pet-flip-layer"
+          >
+            {/* Capa 3: Animación CSS únicamente (sin inline transform) */}
+            <div
+              className={`pet-anim-layer ${
+                isWalking
+                  ? 'pet-walk'
+                  : activeRoomAnim === 'happy'
+                    ? 'pet-happy'
+                    : 'pet-idle'
+              }`}
+            >
+              <PetAvatar
+                petId={gameState.petId}
+                equipped={gameState.equipped}
+                animation={activeRoomAnim}
+                thoughtIcon={
+                  roomMood === 'hungry' ? '🥙' : roomMood === 'sleepy' ? '💤' : null
+                }
+                sizeClass="w-36 h-36 sm:w-44 sm:h-44"
+                debugOverrides={debugOverrides}
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -534,42 +550,41 @@ export default function HouseScene({
       {isEditMode && (
         <BottomChestDrawer
           gameState={gameState}
+          activeBackgroundId={activeRoom.backgroundId}
           isHoveringReturn={isHoveringReturn}
-          onStartDragFromChest={(item, clientX, clientY) =>
-            setDragGhost({ item, clientX, clientY })
-          }
+          onDropItemInRoom={(item, clientX, clientY) => {
+            if (!stageRef.current) return;
+            const rect = stageRef.current.getBoundingClientRect();
+            const x = Math.max(6, Math.min(94, ((clientX - rect.left) / rect.width) * 100));
+            const y = Math.max(10, Math.min(92, ((clientY - rect.top) / rect.height) * 100));
+            const newInst = {
+              instanceId: `inst_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              itemId: item.id,
+              x,
+              y,
+              flipped: false,
+              layer: 'back',
+            };
+            sfx.correct();
+            onUpdatePlacedItems?.(activeRoom.id, [...placedItems, newInst]);
+            setSelectedInstanceId(newInst.instanceId);
+          }}
           onQuickPlaceItem={(item) => {
             const newInst = {
               instanceId: `inst_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
               itemId: item.id,
               x: 50,
-              y: item.category === 'rug' ? 78 : item.category === 'wallDecor' || item.category === 'window' ? 35 : 70,
+              y: item.category === 'rug' ? 78 : item.category === 'wallDecor' || item.category === 'window' ? 35 : 65,
               flipped: false,
               layer: 'back',
             };
-            onUpdatePlacedItems?.(activeRoomId, [...placedItems, newInst]);
+            onUpdatePlacedItems?.(activeRoom.id, [...placedItems, newInst]);
             setSelectedInstanceId(newInst.instanceId);
           }}
-          onApplyBackground={(bgId) => onApplyBackground?.(activeRoomId, bgId)}
+          onApplyBackground={(bgId) => onApplyBackground?.(activeRoom.id, bgId)}
           onEquipClothing={onEquipClothing}
           onClose={onCloseEditMode}
         />
-      )}
-
-      {/* Ghost flotante siguiendo el dedo/cursor al arrastrar desde el baúl */}
-      {dragGhost && (
-        <div
-          style={{
-            position: 'fixed',
-            left: dragGhost.clientX,
-            top: dragGhost.clientY,
-            transform: 'translate(-50%, -50%)',
-            pointerEvents: 'none',
-            zIndex: 100,
-          }}
-        >
-          <ItemPixelIcon item={dragGhost.item} size={64} />
-        </div>
       )}
     </div>
   );
