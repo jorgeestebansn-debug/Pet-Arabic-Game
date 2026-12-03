@@ -31,7 +31,7 @@ export default function HouseMiniMap({
     <>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="pointer-events-auto relative flex flex-col items-center select-none"
+        className="pointer-events-auto relative flex flex-col items-center select-none opacity-[0.72] hover:opacity-100 focus-within:opacity-100 active:opacity-100 transition-opacity duration-200"
       >
         {/* Techo triangular pixel art */}
         <button
@@ -60,15 +60,20 @@ export default function HouseMiniMap({
             <rect x="76" y="3" width="16" height="4" fill="#9CA3AF" stroke="#3B1E0E" strokeWidth="2" />
 
             {/* Techo triangular marrón */}
-            <polygon points="6,34 56,5 106,34" fill="#6B3A1E" stroke="#3B1E0E" strokeWidth="3" strokeLinejoin="round" />
-            <polyline points="12,32 56,9 100,32" fill="none" stroke="#FFF6E5" strokeWidth="3" strokeLinejoin="round" />
+            <polygon points="6,34 56,5 106,34" fill="rgba(107, 58, 30, 0.72)" stroke="rgba(59, 30, 14, 0.65)" strokeWidth="3" strokeLinejoin="round" />
+            <polyline points="12,32 56,9 100,32" fill="none" stroke="rgba(255, 246, 229, 0.85)" strokeWidth="3" strokeLinejoin="round" />
           </svg>
         </button>
 
         {/* Cuerpo de la casa: 3 pisos x 3 cuartos = 9 slots siempre visibles */}
         <div
-          style={{ border: '3px solid #3B1E0E', padding: '6px' }}
-          className="-mt-1 bg-[#5A321A] rounded-b-lg shadow-lg space-y-1"
+          style={{
+            backgroundColor: 'rgba(90, 50, 26, 0.52)',
+            border: '3px solid rgba(59, 30, 14, 0.65)',
+            backdropFilter: 'blur(2px)',
+            padding: '6px',
+          }}
+          className="-mt-1 rounded-b-lg shadow-lg space-y-1"
         >
           {FLOORS_TOP_TO_BOTTOM.map((floorNum, fIdx) => {
             const rowSlots = HOUSE_SLOTS.filter((s) => s.floor === floorNum);
@@ -88,17 +93,17 @@ export default function HouseMiniMap({
                   const isUnlocked = gameState.level >= slot.requiredLevel;
                   const canAfford = gameState.coins >= slot.cost;
 
-                  let cellStyle = 'bg-[#3E2211] border-[#261308] text-[#D6C2A8]';
+                  let cellStyle = 'bg-[#3E2211]/45 border-[#261308]/55 text-[#D6C2A8]';
                   let label = '🔒';
 
                   if (isCurrent) {
-                    cellStyle = 'bg-[#7ED957] border-[#FFF8EB] text-white ring-1 ring-[#ffd04d]';
+                    cellStyle = 'bg-[#7ED957]/85 border-[#FFF8EB] text-white ring-1 ring-[#ffd04d]';
                     label = built?.icon || '🌱';
                   } else if (built) {
-                    cellStyle = 'bg-[#FFF8EB] border-[#3B1E0E] text-[#5A321A]';
+                    cellStyle = 'bg-[#FFF8EB]/80 border-[#3B1E0E]/70 text-[#5A321A]';
                     label = built?.icon || '🏠';
                   } else if (isUnlocked) {
-                    cellStyle = `bg-[#E8E2D5] border-[#5A321A] text-[#16A34A] ${
+                    cellStyle = `bg-[#E8E2D5]/85 border-[#5A321A]/75 text-[#16A34A] ${
                       canAfford ? 'ring-2 ring-[#FBBF24] animate-pulse' : ''
                     }`;
                     label = '+';

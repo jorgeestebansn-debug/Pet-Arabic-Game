@@ -429,6 +429,25 @@ export default function App() {
               activeRoomAnim={activeRoomAnim}
               roomMood={roomMood}
               debugOverrides={isDebugMode ? debugOverrides : null}
+              isEditMode={activeTab === 'inventory' || activeTab === 'decor'}
+              onCloseEditMode={() => setActiveTab('home')}
+              onUpdatePlacedItems={(roomId, nextPlaced) => {
+                setGameState((prev) => ({
+                  ...prev,
+                  houseRooms: (prev.houseRooms || []).map((r) =>
+                    r.id === roomId ? { ...r, placedItems: nextPlaced } : r
+                  ),
+                }));
+              }}
+              onApplyBackground={(roomId, bgId) => {
+                setGameState((prev) => ({
+                  ...prev,
+                  houseRooms: (prev.houseRooms || []).map((r) =>
+                    r.id === roomId ? { ...r, backgroundId: bgId } : r
+                  ),
+                }));
+              }}
+              onEquipClothing={(item) => handleEquipItem(item.slot, item.id)}
               onSelectRoom={(roomId) =>
                 setGameState((prev) => ({ ...prev, activeRoomId: roomId }))
               }
@@ -590,7 +609,7 @@ export default function App() {
           </main>
         )}
 
-        {activeTab !== 'home' && (
+        {activeTab !== 'home' && activeTab !== 'inventory' && activeTab !== 'decor' && (
           <div className="relative z-20 flex-1 min-h-0 flex flex-col pt-[72px] pb-[88px] px-2">
             {activeTab === 'decor' && (
               <ShopModal
@@ -815,7 +834,8 @@ export default function App() {
         )}
 
         {/* الشريط السفلي: البيت • زينة • صحبي • دولابي */}
-        <nav className="absolute bottom-2.5 inset-x-2.5 z-30 select-none">
+        {activeTab !== 'inventory' && activeTab !== 'decor' && (
+          <nav className="absolute bottom-2.5 inset-x-2.5 z-30 select-none">
           <div className="bg-gradient-to-b from-[#fff9ed] to-[#f2dec0] border-[3px] border-[#c49766] rounded-[26px] shadow-[0_5px_0_#9d7145,0_10px_22px_rgba(45,22,8,0.28)] grid grid-cols-4 px-1.5 py-1 items-end">
             {dockTabs.map(({ id, label, Icon }) => {
               const isActive = activeTab === id;
@@ -856,6 +876,7 @@ export default function App() {
             })}
           </div>
         </nav>
+        )}
           </>
         )}
       </div>

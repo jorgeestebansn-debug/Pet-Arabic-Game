@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PetAvatar from './PetAvatar';
 import HouseMiniMap from './HouseMiniMap';
+import ItemPixelIcon from './ItemPixelIcon';
+import BottomChestDrawer from './BottomChestDrawer';
+import { SHOP_ITEMS } from '../data/shopItems';
 import { sfx } from '../services/sfxService';
 
 const DEFAULT_ROOMS = [
@@ -15,6 +18,11 @@ export default function HouseScene({
   activeRoomAnim,
   roomMood,
   debugOverrides,
+  isEditMode = false,
+  onCloseEditMode,
+  onUpdatePlacedItems,
+  onApplyBackground,
+  onEquipClothing,
   onPetTap,
   onSelectRoom,
   onRequestBuildRoom,
@@ -26,6 +34,7 @@ export default function HouseScene({
   const rooms = gameState.houseRooms?.length ? gameState.houseRooms : DEFAULT_ROOMS;
   const activeRoomId = gameState.activeRoomId || rooms[0].id;
   const activeRoom = rooms.find((r) => r.id === activeRoomId) || rooms[0];
+  const placedItems = activeRoom.placedItems || [];
 
   const [petX, setPetX] = useState(50);
   const [targetX, setTargetX] = useState(null);
@@ -33,6 +42,12 @@ export default function HouseScene({
   const [isWalking, setIsWalking] = useState(false);
   const [dustPuffs, setDustPuffs] = useState([]);
   const [cameraX, setCameraX] = useState(0);
+
+  // Drag & Drop state (desde baúl o reubicando mueble)
+  const [selectedInstanceId, setSelectedInstanceId] = useState(null);
+  const [dragGhost, setDragGhost] = useState(null); // { item, clientX, clientY }
+  const [draggingPlacedId, setDraggingPlacedId] = useState(null);
+  const [isHoveringReturn, setIsHoveringReturn] = useState(false);
 
   const keysRef = useRef({});
   const petXRef = useRef(petX);
@@ -143,6 +158,10 @@ export default function HouseScene({
   }, []);
 
   const handleStageClick = (e) => {
+    if (isEditMode) {
+      setSelectedInstanceId(null);
+      return;
+    }
     const st = stageRef.current;
     if (!st) return;
     const rect = st.getBoundingClientRect();
@@ -150,6 +169,78 @@ export default function HouseScene({
     const clampedX = Math.max(MIN_X, Math.min(MAX_X, clickXPct));
     setTargetX(clampedX);
   };
+
+  // Global PointerMove / PointerUp para Drag & Drop fluido desde el baúl o sobre muebles
+  useEffect(() => {
+    if (!dragGhost && !draggingPlacedId) return undefined;
+
+    const onMove = (e) => {
+      if (dragGhost) {
+        setDragGhost((prev) => (prev ? { ...prev, clientX: e.clientX, clientY: e.clientY } : null));
+      }
+      if (draggingPlacedId) {
+        const drawerEl = document.querySelector('[data-chest-drawer="true"]');
+        const drawerRect = drawerEl?.getBoundingClientRect();
+        const overDrawer = drawerRect && e.clientY >= drawerRect.top;
+        setIsHoveringReturn(Boolean(overDrawer));
+
+        if (!overDrawer && stageRef.current) {
+          const rect = stageRef.current.getBoundingClientRect();
+          const x = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
+          const y = Math.max(8, Math.min(94, ((e.clientY - rect.top) / rect.height) * 100));
+          const updated = placedItems.map((p) =>
+            p.instanceId === draggingPlacedId ? { ...p, x, y } : p
+          );
+          onUpdatePlacedItems?.(activeRoomId, updated);
+        }
+      }
+    };
+
+    const onUp = (e) => {
+      if (dragGhost && stageRef.current) {
+        const drawerEl = document.querySelector('[data-chest-drawer="true"]');
+        const drawerRect = drawerEl?.getBoundingClientRect();
+        const droppedInDrawer = drawerRect && e.clientY >= drawerRect.top;
+        if (!droppedInDrawer) {
+          const rect = stageRef.current.getBoundingClientRect();
+          const x = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
+          const y = Math.max(8, Math.min(94, ((e.clientY - rect.top) / rect.height) * 100));
+          const newInst = {
+            instanceId: `inst_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            itemId: dragGhost.item.id,
+            x,
+            y,
+            flipped: false,
+            layer: dragGhost.item.category === 'rug' ? 'back' : 'back',
+          };
+          sfx.correct();
+          onUpdatePlacedItems?.(activeRoomId, [...placedItems, newInst]);
+          setSelectedInstanceId(newInst.instanceId);
+        }
+        setDragGhost(null);
+      }
+
+      if (draggingPlacedId) {
+        if (isHoveringReturn) {
+          sfx.click();
+          onUpdatePlacedItems?.(
+            activeRoomId,
+            placedItems.filter((p) => p.instanceId !== draggingPlacedId)
+          );
+          setSelectedInstanceId(null);
+        }
+        setDraggingPlacedId(null);
+        setIsHoveringReturn(false);
+      }
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+  }, [dragGhost, draggingPlacedId, isHoveringReturn, placedItems, activeRoomId, onUpdatePlacedItems]);
 
   // Flechas laterales inteligentes: solo si existe otro cuarto construido en el mismo piso
   const currentFloor = activeRoom.floor || 1;
@@ -208,6 +299,106 @@ export default function HouseScene({
             className="block select-none pointer-events-none"
           />
         )}
+
+        {/* Muebles y adornos colocados libremente en el cuarto */}
+        {placedItems.map((inst) => {
+          const item = SHOP_ITEMS.find((i) => i.id === inst.itemId);
+          if (!item) return null;
+          const isSelected = isEditMode && selectedInstanceId === inst.instanceId;
+          const zIdx = inst.layer === 'front' ? 22 : item.category === 'rug' ? 8 : 12;
+
+          return (
+            <div
+              key={inst.instanceId}
+              onPointerDown={(e) => {
+                if (!isEditMode) return;
+                e.stopPropagation();
+                setSelectedInstanceId(inst.instanceId);
+                setDraggingPlacedId(inst.instanceId);
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!isEditMode) {
+                  setTargetX(Math.max(MIN_X, Math.min(MAX_X, inst.x)));
+                  onPetTap?.();
+                } else {
+                  setSelectedInstanceId(inst.instanceId);
+                }
+              }}
+              style={{
+                left: `${inst.x}%`,
+                top: `${inst.y}%`,
+                transform: 'translate(-50%, -50%)',
+                zIndex: zIdx,
+                touchAction: isEditMode ? 'none' : 'auto',
+              }}
+              className={`absolute select-none ${
+                isEditMode ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
+              } ${isSelected ? 'ring-2 ring-dashed ring-[#ffd04d] rounded-xl p-0.5 bg-[#ffd04d]/10' : ''}`}
+            >
+              {isSelected && (
+                <div
+                  onPointerDown={(e) => e.stopPropagation()}
+                  className="absolute -top-8 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-[#2B1B12]/90 border border-[#ffd04d] rounded-full px-1.5 py-0.5 shadow-md z-30"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      onUpdatePlacedItems?.(
+                        activeRoomId,
+                        placedItems.map((p) =>
+                          p.instanceId === inst.instanceId ? { ...p, flipped: !p.flipped } : p
+                        )
+                      );
+                    }}
+                    className="text-xs px-1"
+                    title="لف"
+                  >
+                    🔄
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      onUpdatePlacedItems?.(
+                        activeRoomId,
+                        placedItems.map((p) =>
+                          p.instanceId === inst.instanceId
+                            ? { ...p, layer: p.layer === 'front' ? 'back' : 'front' }
+                            : p
+                        )
+                      );
+                    }}
+                    className="text-xs px-1"
+                    title="قدام / ورا"
+                  >
+                    {inst.layer === 'front' ? '⬇️' : '⬆️'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      onUpdatePlacedItems?.(
+                        activeRoomId,
+                        placedItems.filter((p) => p.instanceId !== inst.instanceId)
+                      );
+                      setSelectedInstanceId(null);
+                    }}
+                    className="text-xs px-1"
+                    title="شيل في الصندوق"
+                  >
+                    📦
+                  </button>
+                </div>
+              )}
+
+              <div style={{ transform: inst.flipped ? 'scaleX(-1)' : undefined }}>
+                <ItemPixelIcon item={item} size={64} />
+              </div>
+            </div>
+          );
+        })}
 
         {/* Indicador de destino */}
         {targetX !== null && (
@@ -321,7 +512,7 @@ export default function HouseScene({
         </button>
       )}
 
-      {rightNeighbor && (
+      {rightNeighbor && !isEditMode && (
         <button
           type="button"
           onClick={(e) => {
@@ -337,6 +528,48 @@ export default function HouseScene({
             {rightNeighbor.nameAr}
           </span>
         </button>
+      )}
+
+      {/* Bandeja inferior del baúl con Drag & Drop directo */}
+      {isEditMode && (
+        <BottomChestDrawer
+          gameState={gameState}
+          isHoveringReturn={isHoveringReturn}
+          onStartDragFromChest={(item, clientX, clientY) =>
+            setDragGhost({ item, clientX, clientY })
+          }
+          onQuickPlaceItem={(item) => {
+            const newInst = {
+              instanceId: `inst_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              itemId: item.id,
+              x: 50,
+              y: item.category === 'rug' ? 78 : item.category === 'wallDecor' || item.category === 'window' ? 35 : 70,
+              flipped: false,
+              layer: 'back',
+            };
+            onUpdatePlacedItems?.(activeRoomId, [...placedItems, newInst]);
+            setSelectedInstanceId(newInst.instanceId);
+          }}
+          onApplyBackground={(bgId) => onApplyBackground?.(activeRoomId, bgId)}
+          onEquipClothing={onEquipClothing}
+          onClose={onCloseEditMode}
+        />
+      )}
+
+      {/* Ghost flotante siguiendo el dedo/cursor al arrastrar desde el baúl */}
+      {dragGhost && (
+        <div
+          style={{
+            position: 'fixed',
+            left: dragGhost.clientX,
+            top: dragGhost.clientY,
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none',
+            zIndex: 100,
+          }}
+        >
+          <ItemPixelIcon item={dragGhost.item} size={64} />
+        </div>
       )}
     </div>
   );
