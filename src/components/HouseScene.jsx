@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import PetAvatar from './PetAvatar';
-import HouseNavigator from './HouseNavigator';
+import HouseMiniMap from './HouseMiniMap';
 import { sfx } from '../services/sfxService';
 
 const DEFAULT_ROOMS = [
@@ -274,9 +274,9 @@ export default function HouseScene({
         </div>
       </div>
 
-      {/* Navegador de pisos estilo Pet Society */}
-      <div className="absolute top-[74px] right-2.5 z-20 pointer-events-none">
-        <HouseNavigator
+      {/* Mini-mapa casita pixel art descansando encima de la barra inferior */}
+      <div className="absolute bottom-[86px] left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+        <HouseMiniMap
           gameState={gameState}
           activeRoomId={activeRoomId}
           onSelectRoom={(id) => onSelectRoom?.(id)}

@@ -486,7 +486,7 @@ export default function App() {
           <BuildRoomModal
             slot={buildRoomSlot}
             coins={gameState.coins}
-            onConfirm={(slot, customName) => {
+            onConfirm={(slot, customName, customIcon) => {
               if (gameState.coins < slot.cost) return;
               setGameState((prev) => {
                 const newRoom = {
@@ -494,6 +494,7 @@ export default function App() {
                   floor: slot.floor,
                   col: slot.col,
                   nameAr: customName,
+                  icon: customIcon || '🏠',
                   backgroundId: 'bg_blank_white',
                   placedItems: [],
                 };

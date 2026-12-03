@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { sfx } from '../services/sfxService';
 
+const ROOM_ICONS = ['🏠', '🌱', '🛏️', '🍳', '📚', '🎮'];
+
 export default function BuildRoomModal({
   slot,
   coins,
@@ -8,6 +10,7 @@ export default function BuildRoomModal({
   onClose,
 }) {
   const [roomName, setRoomName] = useState(slot?.defaultNameAr || 'أوضة جديدة');
+  const [roomIcon, setRoomIcon] = useState('🏠');
 
   if (!slot) return null;
   const canAfford = coins >= slot.cost;
@@ -20,7 +23,7 @@ export default function BuildRoomModal({
       <div className="cozy-card w-full max-w-[320px] p-4 space-y-3 animate-fade-in-bounce" dir="rtl">
         <div className="flex items-center justify-between">
           <h3 className="font-arabic font-black text-base text-[#3d2314]">
-            🏗️ توسّع بيتك وتبني أوضة جديدة؟
+            🏗️ تبني أوضة جديدة؟
           </h3>
           <button
             type="button"
@@ -47,6 +50,31 @@ export default function BuildRoomModal({
           />
         </div>
 
+        <div className="space-y-1">
+          <label className="block font-arabic font-bold text-xs text-[#5E402D]">
+            أيقونة الأوضة:
+          </label>
+          <div className="flex items-center gap-1.5">
+            {ROOM_ICONS.map((ic) => (
+              <button
+                key={ic}
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  setRoomIcon(ic);
+                }}
+                className={`w-9 h-9 rounded-xl border-2 text-base flex items-center justify-center cursor-pointer ${
+                  roomIcon === ic
+                    ? 'bg-[#ffd04d] border-[#5C2E16]'
+                    : 'bg-[#FFF9ED] border-[#dfc19a]'
+                }`}
+              >
+                {ic}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="cozy-card-soft p-2.5 flex items-center justify-between text-xs font-arabic">
           <span className="font-bold text-[#5E402D]">التكلفة: {slot.cost} جنيه 🪙</span>
           <span className={`font-black ${canAfford ? 'text-[#2E7D32]' : 'text-[#991b1b]'}`}>
@@ -60,7 +88,7 @@ export default function BuildRoomModal({
             disabled={!canAfford}
             onClick={() => {
               sfx.levelUp();
-              onConfirm?.(slot, roomName.trim() || slot.defaultNameAr);
+              onConfirm?.(slot, roomName.trim() || slot.defaultNameAr, roomIcon);
             }}
             className="cozy-btn cozy-btn-green flex-1 py-2 text-xs font-black font-arabic disabled:opacity-50"
           >
