@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PetAvatar from './PetAvatar';
+import { SUGGESTED_HABITS } from '../data/suggestedHabits';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
 
@@ -57,7 +58,10 @@ export default function FocusTimerOverlay({
 
   const isStudy = habit.category === 'study';
   const isEn = gameState.settings?.studyLanguage === 'en';
-  const habitLabel = isEn ? habit.titleEn || habit.titleEs : habit.titleEs;
+  const matchedHabit = isEn ? SUGGESTED_HABITS.find((s) => s.id === habit.id) : null;
+  const habitLabel = isEn
+    ? habit.titleEn || matchedHabit?.titleEn || habit.titleEs
+    : habit.titleEs;
   const elapsedMinutes = elapsedMs / 60000;
 
   return (

@@ -42,6 +42,12 @@ export default function HabitsPanel({
   const isUserF = gameState.userGender === 'f';
   const isEn = gameState.settings?.studyLanguage === 'en';
 
+  const getHabitTitle = (h) => {
+    if (!isEn) return h.titleEs;
+    if (h.titleEn) return h.titleEn;
+    const match = SUGGESTED_HABITS.find((s) => s.id === h.id);
+    return match?.titleEn || h.titleEs;
+  };
   // Incomplete first, completed at bottom
   const sortedHabits = useMemo(() => {
     return [...habits].sort((a, b) => Number(a.completedToday) - Number(b.completedToday));
@@ -170,7 +176,7 @@ export default function HabitsPanel({
               <span className="text-2xl shrink-0">{h.icon || '⭐'}</span>
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-black text-[#3d2314] truncate" dir="ltr">
-                  {isEn ? h.titleEn || h.titleEs : h.titleEs}
+                  {getHabitTitle(h)}
                 </div>
 
                 {h.titleAr && (
