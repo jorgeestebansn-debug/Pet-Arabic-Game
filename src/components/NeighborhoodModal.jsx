@@ -1,13 +1,24 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  getActiveNeighbors,
+  NEIGHBORS,
   getFriendshipLevelFromPoints,
   getFriendshipTitle,
 } from '../data/neighbors';
 import { getPetById } from '../data/pets';
-import { isLocationUnlocked } from '../data/progression';
 import { getAvailableChapterForNeighbor } from '../data/stories';
 import { sfx } from '../services/sfxService';
+
+const MAP_HOTSPOTS = [
+  { id: 'home', labelAr: 'البيت', left: 50, top: 75, unlockLevel: 1, isHome: true },
+  { id: 'ahwa', labelAr: 'القهوة', left: 79, top: 44, unlockLevel: 1, defaultNeighborId: 'cat' },
+  { id: 'florist', labelAr: 'بيت الورد', left: 21, top: 74, unlockLevel: 1, defaultNeighborId: 'rabbit' },
+  { id: 'clothes', labelAr: 'محل الهدوم', left: 21, top: 44, unlockLevel: 2, defaultNeighborId: 'raccoon' },
+  { id: 'souq', labelAr: 'السوق', left: 50, top: 17, unlockLevel: 2, defaultNeighborId: 'panda' },
+  { id: 'midan', labelAr: 'الميدان', left: 50, top: 44, unlockLevel: 3, defaultNeighborId: 'penguin' },
+  { id: 'travel', labelAr: 'بيت الرحلات', left: 79, top: 74, unlockLevel: 3, defaultNeighborId: 'deer' },
+  { id: 'post', labelAr: 'البوسطة', left: 79, top: 17, unlockLevel: 4, defaultNeighborId: 'bluebird' },
+  { id: 'library', labelAr: 'المكتبة', left: 21, top: 17, unlockLevel: 5, defaultNeighborId: 'squirrel' },
+];
 
 export default function NeighborhoodModal({
   gameState,
@@ -15,15 +26,97 @@ export default function NeighborhoodModal({
   onClose,
 }) {
   const [selectedNeighbor, setSelectedNeighbor] = useState(null);
-  const neighbors = getActiveNeighbors(gameState.petId);
+  const [toastMsg, setToastMsg] = useState('');
+  const [showSwipeHint, setShowSwipeHint] = useState(true);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [debugCoords, setDebugCoords] = useState(null);
+
+  const viewportRef = useRef(null);
+  const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
+  const isDebugMode =
+    typeof window !== 'undefined' && window.location.search.includes('debug=true');
+
   const completedChapters = gameState.completedChapters || [];
+
+  // Reasignar especie si el jugador eligió una de las 8 especies de vecinos
+  const neighborBySpot = useMemo(() => {
+    const map = {};
+    const fallbackNeighbor = NEIGHBORS.find((n) => n.speciesId !== gameState.petId) || NEIGHBORS[0];
+    for (const spot of MAP_HOTSPOTS) {
+      if (spot.isHome) continue;
+      let n = NEIGHBORS.find((item) => item.id === spot.defaultNeighborId);
+      if (n && n.speciesId === gameState.petId) {
+        n = fallbackNeighbor;
+      }
+      map[spot.id] = n;
+    }
+    return map;
+  }, [gameState.petId]);
+
+  const updateScrollArrows = () => {
+    const el = viewportRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 8);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  };
+
+  const centerMap = () => {
+    const el = viewportRef.current;
+    if (!el) return;
+    el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
+    updateScrollArrows();
+  };
+
+  useEffect(() => {
+    const t = setTimeout(() => setShowSwipeHint(false), 3800);
+    return () => clearTimeout(t);
+  }, []);
+
+  const showToast = (msg) => {
+    setToastMsg(msg);
+    setTimeout(() => setToastMsg(''), 2200);
+  };
+
+  const handleMouseDown = (e) => {
+    const el = viewportRef.current;
+    if (!el) return;
+    dragRef.current = {
+      active: true,
+      startX: e.pageX - el.offsetLeft,
+      scrollLeft: el.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const handleMouseMove = (e) => {
+    if (!dragRef.current.active) return;
+    const el = viewportRef.current;
+    if (!el) return;
+    const x = e.pageX - el.offsetLeft;
+    const walk = x - dragRef.current.startX;
+    if (Math.abs(walk) > 5) dragRef.current.moved = true;
+    el.scrollLeft = dragRef.current.scrollLeft - walk;
+    updateScrollArrows();
+  };
+
+  const handleMouseUp = () => {
+    dragRef.current.active = false;
+  };
+
+  const handleMapClickDebug = (e) => {
+    if (!isDebugMode || dragRef.current.moved) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const left = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+    const top = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+    setDebugCoords({ left, top });
+  };
 
   if (selectedNeighbor) {
     const fData = gameState.neighborFriendship?.[selectedNeighbor.id] || { points: 0 };
     const fLevel = getFriendshipLevelFromPoints(fData.points);
     const fTitle = getFriendshipTitle(fLevel, selectedNeighbor.gender);
     const pet = getPetById(selectedNeighbor.speciesId);
-    const unlocked = isLocationUnlocked(selectedNeighbor.locationId, gameState.level);
     const chapter = getAvailableChapterForNeighbor(
       selectedNeighbor.id,
       completedChapters,
@@ -109,7 +202,7 @@ export default function NeighborhoodModal({
             </div>
           </div>
 
-          {unlocked && chapter ? (
+          {chapter && (
             <button
               type="button"
               onClick={() => {
@@ -120,10 +213,6 @@ export default function NeighborhoodModal({
             >
               💬 اتكلم مع {selectedNeighbor.nameAr} ({chapter.titleAr})
             </button>
-          ) : (
-            <div className="cozy-card-soft p-3 text-center text-xs font-bold text-[#991b1b] font-arabic">
-              🔒 المكان ده يتفتح عند مستوى {selectedNeighbor.unlockLevel}
-            </div>
           )}
         </div>
       </div>
@@ -131,10 +220,14 @@ export default function NeighborhoodModal({
   }
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col cozy-card overflow-hidden" dir="rtl">
-      <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#f5dfc0] border-b-2 border-[#dfc19a] shrink-0">
+    <div className="flex-1 min-h-0 relative flex flex-col cozy-card overflow-hidden">
+      {/* Encabezado compacto */}
+      <div
+        className="flex items-center justify-between gap-2 px-3 py-2 bg-[#f5dfc0] border-b-2 border-[#dfc19a] shrink-0"
+        dir="rtl"
+      >
         <h2 className="font-arabic font-extrabold text-sm text-[#3d2314]">
-          🏘️ الحي — جيران الحارة
+          🏘️ الحي — خريطة الحارة
         </h2>
         <button
           type="button"
@@ -142,74 +235,170 @@ export default function NeighborhoodModal({
             sfx.click();
             onClose();
           }}
-          className="cozy-btn font-arabic px-2.5 py-1 text-xs rounded-xl"
+          className="cozy-btn font-arabic px-2.5 py-0.5 text-xs rounded-xl"
         >
           ✕ رجوع
         </button>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-2">
-        {neighbors.map((n) => {
-          const pet = getPetById(n.speciesId);
-          const unlocked = isLocationUnlocked(n.locationId, gameState.level);
-          const fData = gameState.neighborFriendship?.[n.id] || { points: 0 };
-          const fLevel = getFriendshipLevelFromPoints(fData.points);
-          const fTitle = getFriendshipTitle(fLevel, n.gender);
-          const hasNewChapter =
-            unlocked &&
-            Boolean(
-              getAvailableChapterForNeighbor(n.id, completedChapters, fLevel)
-            ) &&
-            !completedChapters.includes(`${n.id}_ch1`);
+      {/* Viewport panorámico deslizable */}
+      <div
+        ref={viewportRef}
+        onScroll={updateScrollArrows}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseUp}
+        style={{
+          overflowX: 'auto',
+          overflowY: 'hidden',
+          WebkitOverflowScrolling: 'touch',
+        }}
+        className="relative flex-1 min-h-0 w-full cursor-grab active:cursor-grabbing select-none"
+      >
+        <div
+          onClick={handleMapClickDebug}
+          style={{ position: 'relative', height: '100%', width: 'max-content' }}
+        >
+          <img
+            src="/assets/mapa.png"
+            alt="خريطة الحي"
+            onLoad={centerMap}
+            draggable={false}
+            style={{
+              height: '100%',
+              width: 'auto',
+              maxWidth: 'none',
+              display: 'block',
+            }}
+            className="pixelated pointer-events-none select-none"
+          />
 
-          return (
-            <button
-              key={n.id}
-              type="button"
-              onClick={() => {
-                sfx.click();
-                setSelectedNeighbor(n);
-              }}
-              className={`w-full text-right cozy-card-soft p-2.5 flex items-center gap-3 transition ${
-                unlocked ? 'hover:brightness-[1.02]' : 'opacity-70'
-              }`}
-            >
-              <div className="relative shrink-0">
-                <img
-                  src={pet.sprite}
-                  alt={n.nameAr}
-                  className="w-12 h-12 object-contain pixelated"
-                />
-                {hasNewChapter && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#fbbf24] border-2 border-[#5C2E16] text-[10px] font-black text-[#3d2314] flex items-center justify-center">
-                    !
-                  </span>
+          {/* 9 Hotspots en coordenadas porcentuales */}
+          {MAP_HOTSPOTS.map((spot) => {
+            const unlocked = gameState.level >= spot.unlockLevel;
+            const neighbor = spot.isHome ? null : neighborBySpot[spot.id];
+            const pet = neighbor ? getPetById(neighbor.speciesId) : null;
+            const fData = neighbor
+              ? gameState.neighborFriendship?.[neighbor.id] || { points: 0 }
+              : null;
+            const fLevel = fData ? getFriendshipLevelFromPoints(fData.points) : 0;
+            const hasNewChapter =
+              unlocked &&
+              neighbor &&
+              Boolean(
+                getAvailableChapterForNeighbor(neighbor.id, completedChapters, fLevel)
+              ) &&
+              !completedChapters.includes(`${neighbor.id}_ch1`);
+
+            return (
+              <button
+                key={spot.id}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (dragRef.current.moved) return;
+                  sfx.click();
+                  if (spot.isHome) {
+                    onClose();
+                    return;
+                  }
+                  if (!unlocked) {
+                    showToast(`🔒 هيتفتح في مستوى ${spot.unlockLevel}!`);
+                    return;
+                  }
+                  if (neighbor) {
+                    setSelectedNeighbor(neighbor);
+                  }
+                }}
+                style={{
+                  left: `${spot.left}%`,
+                  top: `${spot.top}%`,
+                  transform: 'translate(-50%, -50%)',
+                }}
+                className="absolute z-10 flex flex-col items-center cursor-pointer group"
+              >
+                {unlocked ? (
+                  <>
+                    {pet && (
+                      <div className="relative">
+                        <img
+                          src={pet.sprite}
+                          alt={neighbor.nameAr}
+                          className="w-11 h-11 object-contain pixelated anim-pet-idle drop-shadow-md"
+                        />
+                        {hasNewChapter && (
+                          <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#fbbf24] border border-[#5C2E16] text-[10px] font-black text-[#3d2314] flex items-center justify-center animate-bounce">
+                            !
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <span className="mt-0.5 px-2 py-0.5 rounded-lg bg-[#FFF8EB]/95 border border-[#5C2E16] font-arabic font-black text-[10px] text-[#3d2314] shadow-sm whitespace-nowrap">
+                      {spot.isHome ? '🏠 البيت' : spot.labelAr}
+                    </span>
+                  </>
+                ) : (
+                  <div className="px-2 py-1 rounded-xl bg-[#2B1B12]/75 border border-[#E6C79C] text-[#FFF8EB] font-arabic font-bold text-[10px] whitespace-nowrap shadow">
+                    🔒 مستوى {spot.unlockLevel}
+                  </div>
                 )}
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="font-arabic font-black text-sm text-[#3d2314]">
-                    {n.locationIcon} {n.locationNameAr} • {n.nameAr}
-                  </span>
-                  {!unlocked ? (
-                    <span className="text-[10px] font-arabic font-bold text-[#991b1b]">
-                      🔒 مستوى {n.unlockLevel}
-                    </span>
-                  ) : (
-                    <span className="text-[10px] font-arabic font-bold text-[#9C5C1E]">
-                      ❤️ {fTitle}
-                    </span>
-                  )}
-                </div>
-                <p className="font-arabic text-[11px] text-[#6e492e] truncate mt-0.5">
-                  {n.personalityAr}
-                </p>
-              </div>
-            </button>
-          );
-        })}
+              </button>
+            );
+          })}
+        </div>
       </div>
+
+      {/* Flechas flotantes izquierda/derecha */}
+      {canScrollLeft && (
+        <button
+          type="button"
+          onClick={() => {
+            viewportRef.current?.scrollBy({ left: -180, behavior: 'smooth' });
+          }}
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FFF8EB]/90 border-2 border-[#5C2E16] text-[#3d2314] font-black shadow-md"
+        >
+          ◀
+        </button>
+      )}
+      {canScrollRight && (
+        <button
+          type="button"
+          onClick={() => {
+            viewportRef.current?.scrollBy({ left: 180, behavior: 'smooth' });
+          }}
+          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#FFF8EB]/90 border-2 border-[#5C2E16] text-[#3d2314] font-black shadow-md"
+        >
+          ▶
+        </button>
+      )}
+
+      {/* Aviso inicial de desplazamiento */}
+      {showSwipeHint && (
+        <div
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-[#2B1B12]/85 border border-[#E6C79C] text-[#FFF8EB] font-arabic font-bold text-xs whitespace-nowrap pointer-events-none"
+          dir="rtl"
+        >
+          اسحب يمين وشمال عشان تستكشف الحي
+        </div>
+      )}
+
+      {/* Toast de edificio bloqueado */}
+      {toastMsg && (
+        <div
+          className="absolute top-12 left-1/2 -translate-x-1/2 z-30 px-3 py-1.5 rounded-full bg-[#2B1B12]/90 border border-[#ffd04d] text-[#ffd04d] font-arabic font-bold text-xs whitespace-nowrap shadow-lg"
+          dir="rtl"
+        >
+          {toastMsg}
+        </div>
+      )}
+
+      {/* Coordenadas en modo ?debug=true */}
+      {isDebugMode && debugCoords && (
+        <div className="absolute top-12 right-2 z-30 px-2.5 py-1 rounded-lg bg-black/80 text-[#ffd04d] font-mono text-[11px]">
+          left: {debugCoords.left}%, top: {debugCoords.top}%
+        </div>
+      )}
     </div>
   );
 }
