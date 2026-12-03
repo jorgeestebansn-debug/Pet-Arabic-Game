@@ -35,7 +35,7 @@ const BODY_MASKED_SLOTS = new Set(['torso', 'legs', 'feet']);
  * Calcula la posición, escala, opacidad y recorte de silueta corporal
  * sobre el lienzo 128x128 para cualquier prenda sobre la especie elegida.
  */
-export function computeWearablePlacement(itemId, petId = 'fox') {
+export function computeWearablePlacement(itemId, petId = 'fox', debugOverrides = null) {
   const fit = CLOTHES_FIT[itemId];
   const size = CLOTHES_SIZES[itemId];
   const anchors = PET_ANCHORS[petId] || PET_ANCHORS.fox;
@@ -74,7 +74,13 @@ export function computeWearablePlacement(itemId, petId = 'fox') {
     top = y - nh / 2;
   }
 
-  const tilt = isHeadMod ? (ref.tilt ?? 0) : 0;
+  const ov = debugOverrides?.[petId]?.[itemId];
+  const ovScale = ov?.scale ?? 1;
+  const finalW = Math.max(1, Math.round(nw * ovScale));
+  const finalH = Math.max(1, Math.round(nh * ovScale));
+  const finalLeft = Math.round(left + (nw - finalW) / 2 + (ov?.x ?? 0));
+  const finalTop = Math.round(top + (nh - finalH) / 2 + (ov?.y ?? 0));
+  const tilt = (isHeadMod ? (ref.tilt ?? 0) : 0) + (ov?.rotate ?? 0);
 
   return {
     itemId,
@@ -84,22 +90,22 @@ export function computeWearablePlacement(itemId, petId = 'fox') {
     opacity: SLOT_OPACITY[fit.slot] ?? 0.86,
     zIndex: SLOT_Z_INDEX[fit.slot] ?? 30,
     src: `/assets/clothes/${itemId}.png`,
-    leftPct: (Math.round(left) / 128) * 100,
-    topPct: (Math.round(top) / 128) * 100,
-    widthPct: (nw / 128) * 100,
-    heightPct: (nh / 128) * 100,
+    leftPct: (finalLeft / 128) * 100,
+    topPct: (finalTop / 128) * 100,
+    widthPct: (finalW / 128) * 100,
+    heightPct: (finalH / 128) * 100,
     tilt,
   };
 }
 
-export function getSortedWearablePlacements(equipped = {}, petId = 'fox') {
+export function getSortedWearablePlacements(equipped = {}, petId = 'fox', debugOverrides = null) {
   const behind = [];
   const front = [];
 
   if (!equipped) return { behind, front };
 
   if (equipped.back) {
-    const p = computeWearablePlacement(equipped.back, petId);
+    const p = computeWearablePlacement(equipped.back, petId, debugOverrides);
     if (p) {
       (p.behind ? behind : front).push(p);
     }
@@ -108,7 +114,7 @@ export function getSortedWearablePlacements(equipped = {}, petId = 'fox') {
   for (const slot of FRONT_SLOT_ORDER) {
     const itemId = equipped[slot];
     if (!itemId) continue;
-    const p = computeWearablePlacement(itemId, petId);
+    const p = computeWearablePlacement(itemId, petId, debugOverrides);
     if (p) {
       (p.behind ? behind : front).push(p);
     }

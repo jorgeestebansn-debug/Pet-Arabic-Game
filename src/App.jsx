@@ -24,6 +24,7 @@ import WardrobeModal from './components/WardrobeModal';
 import MissionsModal from './components/MissionsModal';
 import FreeChatModal from './components/FreeChatModal';
 import SettingsModal from './components/SettingsModal';
+import DebugCalibrationPanel from './components/DebugCalibrationPanel';
 import {
   ChatBubbleIcon,
   ChestIcon,
@@ -48,6 +49,9 @@ export default function App() {
   const [roomOverrideLine, setRoomOverrideLine] = useState(null);
   const [roomTempAnim, setRoomTempAnim] = useState(null);
   const [levelUpBanner, setLevelUpBanner] = useState(null);
+  const [debugOverrides, setDebugOverrides] = useState({});
+  const isDebugMode =
+    typeof window !== 'undefined' && window.location.search.includes('debug=true');
 
   useEffect(() => {
     let active = true;
@@ -739,6 +743,38 @@ export default function App() {
           </div>
         </nav>
       </div>
+      {isDebugMode && (
+        <DebugCalibrationPanel
+          petId={gameState.petId}
+          onSelectPet={(id) =>
+            setGameState((prev) => ({
+              ...prev,
+              petId: id,
+            }))
+          }
+          equipped={gameState.equipped}
+          onEquipPreview={(slot, itemId) =>
+            setGameState((prev) => ({
+              ...prev,
+              equipped: {
+                ...prev.equipped,
+                [slot]: itemId,
+              },
+            }))
+          }
+          debugOverrides={debugOverrides}
+          onChangeOverride={(pId, itemId, val) =>
+            setDebugOverrides((prev) => ({
+              ...prev,
+              [pId]: {
+                ...(prev[pId] || {}),
+                [itemId]: val,
+              },
+            }))
+          }
+          onResetOverrides={() => setDebugOverrides({})}
+        />
+      )}
     </div>
   );
 }

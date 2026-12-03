@@ -16,10 +16,11 @@ export default function PetAvatar({
   animation = 'idle', // 'idle' | 'happy' | 'eating' | 'sad' | 'confused'
   thoughtIcon = null,
   sizeClass = 'w-44 h-44 sm:w-56 sm:h-56',
+  debugOverrides = null,
   onClick,
 }) {
   const pet = getPetById(petId);
-  const { behind, front } = getSortedWearablePlacements(equipped, pet.id);
+  const { behind, front } = getSortedWearablePlacements(equipped, pet.id, debugOverrides);
   const bodyMaskUrl = `url('/assets/masks/${pet.id}_body.png')`;
 
   const animClass =
