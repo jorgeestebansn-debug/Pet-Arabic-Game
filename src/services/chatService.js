@@ -244,6 +244,54 @@ const REVERSE_ES_EN_TO_AR = [
   { keys: ['perro', 'dog'], ar: 'كلب', tr: 'Kalb', note: 'Perro.' },
   { keys: ['gato', 'cat'], ar: 'قطة', tr: 'Otta', note: 'Gato / Gata.' },
   { keys: ['zorro', 'fox'], ar: 'ثعلب', tr: "Ta'lab", note: 'Zorro.' },
+  { keys: ['queso', 'cheese'], ar: 'جبنة', tr: 'Gebna', note: 'Queso (en Egipto siempre se dice gebna).' },
+  { keys: ['pollo', 'chicken'], ar: 'فراخ', tr: 'Ferakh', note: 'Pollo (en Egipto se dice فراخ, no دجاج).' },
+  { keys: ['carne', 'meat'], ar: 'لحمة', tr: 'Lahma', note: 'Carne.' },
+  { keys: ['pescado', 'fish'], ar: 'سمك', tr: 'Samak', note: 'Pescado.' },
+  { keys: ['arroz', 'rice'], ar: 'رز', tr: 'Rozz', note: 'Arroz.' },
+  { keys: ['azucar', 'sugar'], ar: 'سكر', tr: 'Sokkar', note: 'Azúcar.' },
+  { keys: ['sal', 'salt'], ar: 'ملح', tr: 'Malh', note: 'Sal.' },
+  { keys: ['manzana', 'apple'], ar: 'تفاح', tr: 'Toffah', note: 'Manzana.' },
+  { keys: ['naranja', 'orange'], ar: 'برتقان', tr: "Borto'an", note: 'Naranja (en Egipto la ق suena como pausa).' },
+  { keys: ['platano', 'banana'], ar: 'موز', tr: 'Moz', note: 'Plátano / Banana.' },
+  { keys: ['mesa', 'table'], ar: 'ترابيزة', tr: 'Tarabeiza', note: 'Mesa (palabra típica egipcia).' },
+  { keys: ['silla', 'chair'], ar: 'كرسي', tr: 'Korsi', note: 'Silla.' },
+  { keys: ['cama', 'bed'], ar: 'سرير', tr: 'Sereer', note: 'Cama.' },
+  { keys: ['puerta', 'door'], ar: 'باب', tr: 'Bab', note: 'Puerta.' },
+  { keys: ['bano', 'toilet', 'bathroom'], ar: 'حمام', tr: 'Hammam', note: 'Baño.' },
+  { keys: ['cocina', 'kitchen'], ar: 'مطبخ', tr: 'Matbakh', note: 'Cocina.' },
+  { keys: ['calle', 'street'], ar: 'شارع', tr: 'Share3', note: 'Calle.' },
+  { keys: ['playa', 'beach', 'mar', 'sea'], ar: 'بحر / شط', tr: 'Bahr / Shatt', note: 'Mar / Playa.' },
+  { keys: ['ropa', 'clothes'], ar: 'هدوم', tr: 'Hodoum', note: 'Ropa (en Egipto se dice هدوم).' },
+  { keys: ['zapatos', 'shoes'], ar: 'جزمة', tr: 'Gazma', note: 'Zapatos (tenis: كوتشي koutshi).' },
+  { keys: ['camisa', 'shirt'], ar: 'قميص', tr: 'Amees', note: 'Camisa.' },
+  { keys: ['pantalon', 'pants'], ar: 'بنطلون', tr: 'Bantalon', note: 'Pantalón.' },
+  { keys: ['mama', 'madre', 'mom', 'mother'], ar: 'ماما / أمي', tr: 'Mama / Ommi', note: 'Mamá / Mi madre.' },
+  { keys: ['papa', 'padre', 'dad', 'father'], ar: 'بابا / أبويا', tr: 'Baba / Abouya', note: 'Papá / Mi padre.' },
+  { keys: ['hermano', 'brother'], ar: 'أخ / أخويا', tr: 'Akh / Akhouya', note: 'Hermano / Mi hermano.' },
+  { keys: ['hermana', 'sister'], ar: 'أخت / أختي', tr: 'Okht / Okhti', note: 'Hermana / Mi hermana.' },
+  { keys: ['telefono', 'celular', 'phone'], ar: 'تليفون / موبايل', tr: 'Telephon / Mobayl', note: 'Teléfono / Celular.' },
+  { keys: ['hora', 'reloj', 'hour', 'time'], ar: 'ساعة', tr: "Sa'a", note: 'Hora / Reloj.' },
+  { keys: ['semana', 'week'], ar: 'أسبوع', tr: "Esbou'", note: 'Semana.' },
+  { keys: ['mes', 'month'], ar: 'شهر', tr: 'Shahr', note: 'Mes.' },
+  { keys: ['ano', 'year'], ar: 'سنة', tr: 'Sana', note: 'Año.' },
+  { keys: ['rojo', 'red'], ar: 'أحمر', tr: 'Ahmar', note: 'Rojo.' },
+  { keys: ['azul', 'blue'], ar: 'أزرق', tr: 'Azra2', note: 'Azul.' },
+  { keys: ['verde', 'green'], ar: 'أخضر', tr: 'Akhdar', note: 'Verde.' },
+  { keys: ['amarillo', 'yellow'], ar: 'أصفر', tr: 'Asfar', note: 'Amarillo.' },
+  { keys: ['blanco', 'white'], ar: 'أبيض', tr: 'Abyad', note: 'Blanco.' },
+  { keys: ['negro', 'black'], ar: 'أسود', tr: 'Eswed', note: 'Negro.' },
+  { keys: ['vamos', 'lets go'], ar: 'يلا', tr: 'Yalla', note: '¡Vamos! / ¡Ándale!' },
+  { keys: ['vale', 'ok', 'esta bien', 'okay'], ar: 'ماشي / تمام', tr: 'Mashi / Tamam', note: 'Vale / Está bien / De acuerdo.' },
+  { keys: ['listo', 'ya esta', 'done'], ar: 'خلاص', tr: 'Khalas', note: 'Listo / Ya está.' },
+  { keys: ['felicidades', 'congratulations'], ar: 'مبروك', tr: 'Mabrouk', note: '¡Felicidades!' },
+  { keys: ['salud', 'health'], ar: 'صحة', tr: 'Sehha', note: 'Salud.' },
+  { keys: ['esperar', 'espera', 'wait'], ar: 'استنى', tr: 'Estanna', note: 'Espera / Esperar.' },
+  { keys: ['ver', 'mirar', 'see', 'look'], ar: 'شوف / يشوف', tr: 'Shouf / Yeshouf', note: 'Mira / Ver.' },
+  { keys: ['escuchar', 'listen'], ar: 'اسمع / يسمع', tr: "Esma' / Yesma'", note: 'Escucha / Escuchar.' },
+  { keys: ['hablar', 'speak', 'talk'], ar: 'اتكلم / يتكلم', tr: 'Etkallem / Yetkallem', note: 'Hablar.' },
+  { keys: ['caminar', 'andar', 'walk'], ar: 'امشي / يمشي', tr: 'Emshi / Yemshi', note: 'Caminar.' },
+  { keys: ['trabajar', 'work'], ar: 'اشتغل / يشتغل', tr: 'Eshtaghal / Yeshtaghal', note: 'Trabajar.' },
 ];
 
 function detectSourceLanguage(rawText = '', norm = '') {
@@ -366,19 +414,77 @@ async function fetchMyMemoryTranslate(query, sl, tl) {
   }
 }
 
+function toEgyptianColloquial(arText = '') {
+  if (!arText) return '';
+  const replacements = [
+    [/\bماذا\b/g, 'إيه'],
+    [/\bأين\b/g, 'فين'],
+    [/\bلماذا\b/g, 'ليه'],
+    [/\bكيف\b/g, 'إزاي'],
+    [/\bمتى\b/g, 'إمتى'],
+    [/\bنعم\b/g, 'أيوة'],
+    [/\bالآن\b/g, 'دلوقتي'],
+    [/\bغداً\b|\bغدا\b/g, 'بكرة'],
+    [/\bأمس\b/g, 'إمبارح'],
+    [/\bكثيراً\b|\bكثيرا\b|\bجداً\b|\bجدا\b/g, 'أوي'],
+    [/\bقليلاً\b|\bقليلا\b/g, 'شوية'],
+    [/\bجيد\b/g, 'كويس'],
+    [/\bسيئ\b|\bسيء\b/g, 'وحش'],
+    [/\bهذا\b/g, 'ده'],
+    [/\bهذه\b/g, 'دي'],
+    [/\bأريد\b/g, 'عايز'],
+    [/\bتريد\b/g, 'عايز'],
+    [/\bأحب\b/g, 'بحب'],
+    [/\bأحتاج\b/g, 'محتاج'],
+    [/\bأعرف\b/g, 'عارف'],
+    [/\bأفهم\b/g, 'فاهم'],
+    [/\bماء\b|\bالمياه\b/g, 'مية'],
+    [/\bخبز\b|\bالخبز\b/g, 'عيش'],
+    [/\bسيارة\b/g, 'عربية'],
+    [/\bحقيبة\b/g, 'شنطة'],
+    [/\bنقود\b|\bمال\b/g, 'فلوس'],
+    [/\bملابس\b/g, 'هدوم'],
+    [/\bحذاء\b/g, 'جزمة'],
+    [/\bدجاج\b/g, 'فراخ'],
+    [/\bجبن\b/g, 'جبنة'],
+    [/\bطاولة\b/g, 'ترابيزة'],
+    [/\bنافذة\b/g, 'شباك'],
+    [/\bغرفة\b/g, 'أوضة'],
+    [/\bمنزل\b/g, 'بيت'],
+    [/\bسعيد\b/g, 'مبسوط'],
+    [/\bحزين\b/g, 'زعلان'],
+    [/\bمتعب\b/g, 'تعبان'],
+    [/\bجائع\b/g, 'جعان'],
+    [/\bبارد\b/g, 'ساقع'],
+  ];
+
+  let out = arText;
+  for (const [pattern, egyptian] of replacements) {
+    out = out.replace(pattern, egyptian);
+  }
+  return out;
+}
+
 async function fetchLiveTranslationFallback(query, srcLang) {
   if (!query || query.length < 1) return null;
 
-  // 1. Intentar Google Translate (devuelve traducción + pronunciación romanizada)
+  // 1. Intentar Google Translate + adaptar palabras comunes de Fusha a العامية المصرية
   const gtx = await fetchGoogleTranslate(query, srcLang, 'ar');
   if (gtx?.translated && /[\u0600-\u06FF]/.test(gtx.translated)) {
-    return gtx;
+    const adapted = toEgyptianColloquial(gtx.translated);
+    return {
+      translated: adapted,
+      romanization: adapted === gtx.translated ? gtx.romanization : '',
+    };
   }
 
   // 2. Respaldo con MyMemory
   const mm = await fetchMyMemoryTranslate(query, srcLang, 'ar');
   if (mm?.translated && /[\u0600-\u06FF]/.test(mm.translated)) {
-    return mm;
+    return {
+      translated: toEgyptianColloquial(mm.translated),
+      romanization: '',
+    };
   }
 
   return null;
@@ -578,7 +684,7 @@ async function generateOfflineTutorReply(userText, context) {
       const pron = liveResult.romanization ? ` (${liveResult.romanization})` : '';
       return {
         arabic: liveResult.translated,
-        explanation: `🌐 "${query}" en árabe: ${liveResult.translated}${pron} — Toca 🔊 اسمع para escuchar cómo se pronuncia.`,
+        explanation: `🇪🇬 "${query}" en árabe egipcio: ${liveResult.translated}${pron} — Toca 🔊 اسمع para escuchar cómo se pronuncia.`,
         emotion: 'happy',
         mode: 'translate',
       };
