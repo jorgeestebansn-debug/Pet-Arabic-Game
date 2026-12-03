@@ -7,6 +7,7 @@ export default function HudBar({
   gameState,
   petSpecies,
   onOpenSettings,
+  onToggleVoiceMute,
   onOpenShop,
   onOpenPetCare,
 }) {
@@ -91,6 +92,20 @@ export default function HudBar({
             <span className="w-4 h-4 rounded-full bg-[#dfbe95] text-[#5a3214] font-black text-xs flex items-center justify-center leading-none">
               +
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              sfx.click();
+              onToggleVoiceMute?.();
+            }}
+            className={`cozy-btn w-9 h-9 rounded-2xl flex items-center justify-center p-0 shrink-0 text-base ${
+              gameState.settings?.voiceMuted ? 'bg-[#ffe4e6] border-[#e11d48]' : ''
+            }`}
+            title={gameState.settings?.voiceMuted ? 'شغّل الصوت' : 'اكتم الصوت'}
+          >
+            {gameState.settings?.voiceMuted ? '🔇' : '🔊'}
           </button>
 
           <button

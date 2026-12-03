@@ -10,7 +10,7 @@ export default function VoicePracticeBar({ arabic, audioFile, compact = false })
 
   const handlePlay = async (rate) => {
     setPlayingRate(rate);
-    await audioService.playDialogue({ arabic, audioFile, rate });
+    await audioService.playDialogue({ arabic, audioFile, rate, manual: true });
     setPlayingRate(null);
   };
 

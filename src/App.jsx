@@ -69,6 +69,7 @@ export default function App() {
 
   useEffect(() => {
     sfx.setEnabled(gameState.settings?.sfxEnabled ?? true);
+    audioService.setMuted(Boolean(gameState.settings?.voiceMuted));
     saveGameState(gameState);
 
     const timer = setTimeout(() => {
@@ -346,6 +347,19 @@ export default function App() {
           gameState={gameState}
           petSpecies={petSpecies}
           onOpenSettings={() => setActiveTab('settings')}
+          onToggleVoiceMute={() => {
+            setGameState((prev) => {
+              const nextMuted = !prev.settings?.voiceMuted;
+              audioService.setMuted(nextMuted);
+              return {
+                ...prev,
+                settings: {
+                  ...prev.settings,
+                  voiceMuted: nextMuted,
+                },
+              };
+            });
+          }}
           onOpenShop={() => {
             setShopInitialCategory('head');
             setActiveTab('shop');

@@ -12,6 +12,7 @@ class AudioService {
     this.currentAudio = null;
     this.missingAudioCache = new Set();
     this.externalTtsHandler = null; // Hook opcional para conectar ElevenLabs / Google Cloud TTS
+    this.muted = false;
 
     // MediaRecorder state
     this.mediaRecorder = null;
@@ -25,6 +26,13 @@ class AudioService {
    */
   setExternalTtsHandler(fn) {
     this.externalTtsHandler = fn;
+  }
+
+  setMuted(muted) {
+    this.muted = Boolean(muted);
+    if (this.muted) {
+      this.stopPlayback();
+    }
   }
 
   stopPlayback() {
@@ -92,7 +100,10 @@ class AudioService {
    * Reproduce una línea de diálogo dando prioridad al archivo MP3 propio
    * y haciendo fallback automático a TTS externo o Web Speech API (ar-EG).
    */
-  async playDialogue({ arabic, audioFile, rate = 1.0 }) {
+  async playDialogue({ arabic, audioFile, rate = 1.0, manual = false }) {
+    if (this.muted && !manual) {
+      return { source: 'muted' };
+    }
     this.stopPlayback();
 
     // 1. Intentar archivo MP3/OGG propio si existe en /public/audio/

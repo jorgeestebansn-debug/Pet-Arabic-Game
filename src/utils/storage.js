@@ -83,6 +83,7 @@ export const DEFAULT_GAME_STATE = {
   },
   settings: {
     sfxEnabled: true,
+    voiceMuted: false,
     llmProvider: 'gemini',
     llmApiKey: '',
     llmModel: 'gemini-2.5-flash',
