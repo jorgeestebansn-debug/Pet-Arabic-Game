@@ -14,6 +14,8 @@ export default function SettingsModal({
   const [petGender, setPetGender] = useState(gameState.petGender);
   const [sfxEnabled, setSfxEnabled] = useState(gameState.settings?.sfxEnabled ?? true);
   const [studyLanguage, setStudyLanguage] = useState(gameState.settings?.studyLanguage || 'es');
+  const [showTranslit, setShowTranslit] = useState(gameState.settings?.showTranslit ?? true);
+  const [showTranslation, setShowTranslation] = useState(gameState.settings?.showTranslation ?? true);
   const [llmProvider, setLlmProvider] = useState(gameState.settings?.llmProvider || 'gemini');
   const [llmApiKey, setLlmApiKey] = useState(gameState.settings?.llmApiKey || '');
   const [llmModel, setLlmModel] = useState(
@@ -35,6 +37,8 @@ export default function SettingsModal({
         ...gameState.settings,
         sfxEnabled,
         studyLanguage,
+        showTranslit,
+        showTranslation,
         llmProvider,
         llmApiKey: llmApiKey.trim(),
         llmModel:
@@ -106,7 +110,12 @@ export default function SettingsModal({
             <div className="grid grid-cols-2 gap-1.5">
               <button
                 type="button"
-                onClick={() => setStudyLanguage('es')}
+                onClick={() => {
+                  setStudyLanguage('es');
+                  onUpdateState({
+                    settings: { ...gameState.settings, studyLanguage: 'es' },
+                  });
+                }}
                 className={`cozy-btn py-1.5 text-xs font-bold ${
                   studyLanguage === 'es' ? 'cozy-btn-yellow' : ''
                 }`}
@@ -115,12 +124,50 @@ export default function SettingsModal({
               </button>
               <button
                 type="button"
-                onClick={() => setStudyLanguage('en')}
+                onClick={() => {
+                  setStudyLanguage('en');
+                  onUpdateState({
+                    settings: { ...gameState.settings, studyLanguage: 'en' },
+                  });
+                }}
                 className={`cozy-btn py-1.5 text-xs font-bold ${
                   studyLanguage === 'en' ? 'cozy-btn-yellow' : ''
                 }`}
               >
                 🇬🇧 English / عربي
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 mt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !showTranslit;
+                  setShowTranslit(next);
+                  onUpdateState({
+                    settings: { ...gameState.settings, showTranslit: next },
+                  });
+                }}
+                className={`cozy-btn py-1 px-2 text-[11px] font-bold ${
+                  showTranslit ? 'cozy-btn-yellow' : ''
+                }`}
+              >
+                {showTranslit ? '✅' : '⬜'} النطق (Translit)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !showTranslation;
+                  setShowTranslation(next);
+                  onUpdateState({
+                    settings: { ...gameState.settings, showTranslation: next },
+                  });
+                }}
+                className={`cozy-btn py-1 px-2 text-[11px] font-bold ${
+                  showTranslation ? 'cozy-btn-yellow' : ''
+                }`}
+              >
+                {showTranslation ? '✅' : '⬜'} الترجمة ({studyLanguage === 'en' ? 'EN' : 'ES'})
               </button>
             </div>
           </div>

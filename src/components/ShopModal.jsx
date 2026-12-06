@@ -12,6 +12,7 @@ import PetAvatar from './PetAvatar';
 import RoomBackground from './RoomBackground';
 import { CoinIcon } from './CozyIcons';
 import { sfx } from '../services/sfxService';
+import ArabicText from './common/ArabicText';
 
 export default function ShopModal({
   gameState,
@@ -55,14 +56,42 @@ export default function ShopModal({
 
   return (
     <div className="flex-1 min-h-0 flex flex-col cozy-card overflow-hidden">
-      <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#f5dfc0] border-b-2 border-[#dfc19a] shrink-0" dir="rtl">
-        <h2 className="font-arabic font-extrabold text-sm text-[#3d2314]">
-          {lockToFurniture
-            ? '🌱 زينة البيت'
-            : storeMode === 'furniture'
-              ? '🪑 معرض الأثاث'
-              : '🏪 السوق المصري'}
-        </h2>
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2 bg-[#f5dfc0] border-b-2 border-[#dfc19a] shrink-0" dir="rtl">
+        <div>
+          {isPandaFurniture ? (
+            <ArabicText
+              ar="🪑 مفروشات البيت"
+              translit="Mafrooshat el-beit"
+              es="Muebles del hogar"
+              en="Home Furniture"
+              variant="header"
+            />
+          ) : lockToFurniture ? (
+            <ArabicText
+              ar="🌱 زينة البيت"
+              translit="Zeenet el-beit"
+              es="Decoración del hogar"
+              en="Home Decor"
+              variant="header"
+            />
+          ) : storeMode === 'furniture' ? (
+            <ArabicText
+              ar="🪑 معرض الأثاث"
+              translit="Ma'rad el-asas"
+              es="Galería de muebles"
+              en="Furniture Gallery"
+              variant="header"
+            />
+          ) : (
+            <ArabicText
+              ar="🏪 السوق المصري"
+              translit="Es-soo' el-masri"
+              es="Mercado egipcio"
+              en="Egyptian Market"
+              variant="header"
+            />
+          )}
+        </div>
         <button
           type="button"
           onClick={() => {
@@ -71,7 +100,7 @@ export default function ShopModal({
           }}
           className="cozy-btn font-arabic px-2.5 py-1 text-xs rounded-xl"
         >
-          ✕ رجوع
+          <ArabicText ar="✕ رجوع" translit="Rogoo'" es="Volver" en="Back" variant="button" />
         </button>
       </div>
 

@@ -33,6 +33,8 @@ import LevelUpModal from './components/LevelUpModal';
 import SceneTransition from './components/SceneTransition';
 import HouseScene from './components/HouseScene';
 import BuildRoomModal from './components/BuildRoomModal';
+import { LanguageProvider } from './context/LanguageContext';
+import ArabicText from './components/common/ArabicText';
 import FocusTimerOverlay from './components/FocusTimerOverlay';
 import SupermarketScene from './components/SupermarketScene';
 import FurnitureStoreScene from './components/FurnitureStoreScene';
@@ -389,13 +391,14 @@ export default function App() {
   }
 
   const dockTabs = [
-    { id: 'home', label: 'البيت', Icon: HouseIcon },
-    { id: 'decor', label: 'زينة', Icon: SproutIcon },
-    { id: 'pet', label: 'صحبي', Icon: PawIcon },
-    { id: 'inventory', label: 'دولابي', Icon: ChestIcon },
+    { id: 'home', label: 'البيت', translit: 'El-beit', es: 'Casa', en: 'Home', Icon: HouseIcon },
+    { id: 'decor', label: 'زينة', translit: 'Zeena', es: 'Decor', en: 'Decor', Icon: SproutIcon },
+    { id: 'pet', label: 'صحبي', translit: 'Sahbi', es: 'Mascota', en: 'Pet', Icon: PawIcon },
+    { id: 'inventory', label: 'دولابي', translit: 'Dolabi', es: 'Armario', en: 'Closet', Icon: ChestIcon },
   ];
 
   return (
+    <LanguageProvider settings={gameState.settings}>
     <div className="phone-shell-outer">
       <div className="phone-frame">
         <SceneTransition targetScene={transitionTarget} petId={gameState.petId} customText={transitionText} />
@@ -644,9 +647,7 @@ export default function App() {
                   className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
                 >
                   <span className="text-2xl leading-none">🏘️</span>
-                  <span className="font-arabic font-extrabold text-xs text-[#3d2314]">
-                    الحي
-                  </span>
+                  <ArabicText ar="الحي" translit="El-hayy" es="Barrio" en="Town" variant="button" />
                 </button>
 
                 <button
@@ -656,9 +657,7 @@ export default function App() {
                   title="اسألني لو مش فاهم كلمة"
                 >
                   <ChatBubbleIcon className="w-9 h-9" />
-                  <span className="font-arabic font-extrabold text-xs text-[#3d2314]">
-                    اسألني
-                  </span>
+                  <ArabicText ar="اسألني" translit="Es'alni" es="Preguntar" en="Ask" variant="button" />
                 </button>
 
                 <button
@@ -713,9 +712,7 @@ export default function App() {
               >
                 <span className="w-3.5 h-3.5 rounded-full bg-[#ef4444] border-2 border-[#fff9ee] absolute -top-1 -right-1 shadow-sm" />
                 <ShopAwningIcon className="w-9 h-9" />
-                <span className="font-arabic font-extrabold text-xs text-[#3d2314]">
-                  السوق
-                </span>
+                <ArabicText ar="السوق" translit="Es-soo'" es="Mercado" en="Market" variant="button" />
               </button>
             </div>
           </main>
@@ -983,7 +980,7 @@ export default function App() {
         {activeTab !== 'inventory' && activeTab !== 'decor' && (
           <nav className="absolute bottom-2.5 inset-x-2.5 z-30 select-none">
           <div className="bg-gradient-to-b from-[#fff9ed] to-[#f2dec0] border-[3px] border-[#c49766] rounded-[26px] shadow-[0_5px_0_#9d7145,0_10px_22px_rgba(45,22,8,0.28)] grid grid-cols-4 px-1.5 py-1 items-end">
-            {dockTabs.map(({ id, label, Icon }) => {
+            {dockTabs.map(({ id, label, translit, es, en, Icon }) => {
               const isActive = activeTab === id;
 
               return (
@@ -1009,14 +1006,8 @@ export default function App() {
                       <line x1="15" y1="13" x2="16" y2="3" stroke="#ffd24c" strokeWidth="3.5" strokeLinecap="round" />
                     </svg>
                   )}
-                  <Icon className="w-8 h-8" />
-                  <span
-                    className={`font-arabic text-xs mt-0.5 leading-none ${
-                      isActive ? 'font-extrabold text-[#3d2314]' : 'font-bold text-[#5a3720]'
-                    }`}
-                  >
-                    {label}
-                  </span>
+                  <Icon className="w-7 h-7" />
+                  <ArabicText ar={label} translit={translit} es={es} en={en} variant="nav" />
                 </button>
               );
             })}
@@ -1059,5 +1050,6 @@ export default function App() {
         />
       )}
     </div>
+    </LanguageProvider>
   );
 }

@@ -3,6 +3,7 @@ import { SHOP_ITEMS, isRoomDecorCategory } from '../data/shopItems';
 import PetAvatar from './PetAvatar';
 import ItemPixelIcon from './ItemPixelIcon';
 import ShopModal from './ShopModal';
+import ArabicText from './common/ArabicText';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
 
@@ -219,9 +220,9 @@ export default function FurnitureStoreScene({
             sfx.click();
             onGoHome?.();
           }}
-          className="cozy-btn px-4 py-1.5 rounded-full text-xs font-black font-arabic shadow-md"
+          className="cozy-btn px-3 py-1 rounded-full shadow-md"
         >
-          🏠 البيت
+          <ArabicText ar="🏠 البيت" translit="El-beit" es="Casa" en="Home" variant="button" />
         </button>
 
         <button
@@ -230,9 +231,9 @@ export default function FurnitureStoreScene({
             sfx.click();
             setShowCatalog(true);
           }}
-          className="cozy-btn cozy-btn-green px-5 py-1.5 rounded-full text-xs font-black font-arabic shadow-md"
+          className="cozy-btn cozy-btn-green px-4 py-1 rounded-full shadow-md"
         >
-          🛒 اشتري
+          <ArabicText ar="🛒 اشتري" translit="Eshteri" es="Comprar" en="Buy" variant="button" />
         </button>
       </div>
 
