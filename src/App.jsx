@@ -84,6 +84,7 @@ export default function App() {
       setTransitionText('');
     }, 900);
   };
+  const [marketInitialFloor, setMarketInitialFloor] = useState('fruits');
   const isDebugMode =
     typeof window !== 'undefined' && window.location.search.includes('debug=true');
 
@@ -448,13 +449,25 @@ export default function App() {
             />
             <SupermarketScene
               gameState={gameState}
+              initialFloorId={marketInitialFloor}
               onBuyFurniture={(item) => {
                 if (gameState.coins < item.price) return;
-                setGameState((prev) =>
-                  applyXpAndCoins(prev, -item.price, 20, {
-                    ownedItems: [...(prev.ownedItems || []), item.id],
-                  })
-                );
+                setGameState((prev) => {
+                  if (item.category === 'food') {
+                    return applyXpAndCoins(prev, -item.price, 15, {
+                      foodInventory: {
+                        ...(prev.foodInventory || {}),
+                        [item.id]: (prev.foodInventory?.[item.id] || 0) + 1,
+                      },
+                    });
+                  }
+                  const alreadyOwned = (prev.ownedItems || []).includes(item.id);
+                  return applyXpAndCoins(prev, -item.price, 20, {
+                    ownedItems: alreadyOwned
+                      ? prev.ownedItems
+                      : [...(prev.ownedItems || []), item.id],
+                  });
+                });
               }}
               onGoNeighborhood={() => switchSceneWithTransition('neighborhood')}
               onGoHome={() => switchSceneWithTransition('house')}
@@ -825,8 +838,8 @@ export default function App() {
                     activeRoomAnim={activeRoomAnim}
                     onFeedPet={handleFeedPet}
                     onOpenFoodShop={() => {
-                      setShopInitialCategory('food');
-                      setActiveTab('shop');
+                      setMarketInitialFloor('egyptian_market');
+                      switchSceneWithTransition('market', 'داخلين السوق المصري...');
                     }}
                     onOpenChat={() => setPetSubTab('chat')}
                     onOpenPetSwitch={() => setPetSubTab('switch')}

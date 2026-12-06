@@ -4,6 +4,7 @@ import PetAvatar from './PetAvatar';
 import MarketFloorSelector from './MarketFloorSelector';
 import FurnitureStoreScene from './FurnitureStoreScene';
 import FruitStoreScene from './FruitStoreScene';
+import EgyptianMarketScene from './EgyptianMarketScene';
 import { sfx } from '../services/sfxService';
 
 const MIN_X = 14;
@@ -11,12 +12,19 @@ const MAX_X = 86;
 
 export default function SupermarketScene({
   gameState,
+  initialFloorId = 'fruits',
   onBuyFurniture,
   onGoNeighborhood,
   onGoHome,
 }) {
   const stageRef = useRef(null);
-  const [activeFloorId, setActiveFloorId] = useState('fruits');
+  const [activeFloorId, setActiveFloorId] = useState(initialFloorId || 'fruits');
+
+  useEffect(() => {
+    if (initialFloorId) {
+      setActiveFloorId(initialFloorId);
+    }
+  }, [initialFloorId]);
   const [petX, setPetX] = useState(38);
   const [targetX, setTargetX] = useState(null);
   const [facing, setFacing] = useState('right');
@@ -77,6 +85,27 @@ export default function SupermarketScene({
         <FruitStoreScene
           gameState={gameState}
           onBuyFruit={onBuyFurniture}
+          onGoHome={onGoHome}
+        />
+        <div
+          style={{ position: 'absolute', top: '76px', right: '10px', zIndex: 30 }}
+          className="pointer-events-none"
+        >
+          <MarketFloorSelector
+            activeFloorId={activeFloorId}
+            onSelectFloor={(id) => setActiveFloorId(id)}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (activeFloorId === 'egyptian_market') {
+    return (
+      <div className="relative h-full w-full overflow-hidden">
+        <EgyptianMarketScene
+          gameState={gameState}
+          onBuyFood={onBuyFurniture}
           onGoHome={onGoHome}
         />
         <div

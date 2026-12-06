@@ -611,6 +611,13 @@ const DECOR_I18N = {
   art_star: { translit: 'Lohet negma', nameEs: 'Cuadro de estrella', nameEn: 'Star painting' },
   clock_modern: { translit: "Sa'et heit", nameEs: 'Reloj de pared', nameEn: 'Wall clock' },
   wall_shelf_books: { translit: 'Raff heit be kotob', nameEs: 'Estante de pared con libros', nameEn: 'Wall bookshelf' },
+  // Comida tradicional egipcia (Piso 3 — السوق المصري)
+  aish_baladi: { translit: 'Aish baladi taza', nameEs: 'Pan tradicional fresco', nameEn: 'Fresh traditional bread' },
+  tameya: { translit: "Ta'meyya sakhna", nameEs: 'Falafel egipcio caliente', nameEn: 'Hot Egyptian falafel' },
+  ful: { translit: 'Fool bel-zeit wel-lamoon', nameEs: 'Habas con aceite y limón', nameEn: 'Fava beans with oil and lemon' },
+  shay_nana: { translit: "Shay ben-ne'na'", nameEs: 'Té con menta', nameEn: 'Mint tea' },
+  mango_juice: { translit: "Aseer manga sa'e'", nameEs: 'Jugo de mango frío', nameEn: 'Cold mango juice' },
+  koshari: { translit: 'Koshari masri', nameEs: 'Koshari egipcio', nameEn: 'Egyptian koshari' },
 };
 
 SHOP_ITEMS.forEach((item) => {
