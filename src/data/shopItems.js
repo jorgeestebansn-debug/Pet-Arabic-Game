@@ -560,6 +560,65 @@ export const SHOP_ITEMS = [
   { id: 'wall_shelf_books', category: 'wallDecor', nameAr: 'رف حيط بكتب', descAr: 'رف حيط صغير بكتب وزرعة.', price: 85, unlockLevel: 1, roomWidth: 125, image: '/assets/furniture/wall_shelf_books.png' },
 ];
 
+const DECOR_I18N = {
+  lamp_pendant: { translit: 'Lambet saqf dafya', nameEs: 'Lámpara colgante cálida', nameEn: 'Warm pendant lamp' },
+  lamp_fanous_ceil: { translit: 'Fanoos saqf nehas', nameEs: 'Farol de techo de cobre', nameEn: 'Brass ceiling lantern' },
+  win_sunny: { translit: 'Shebbak moshmes', nameEs: 'Ventana soleada', nameEn: 'Sunny window' },
+  win_night: { translit: 'Shebbak el-amar', nameEs: 'Ventana de la luna', nameEn: 'Moonlight window' },
+  win_cairo: { translit: 'Shebbak al-ahramat', nameEs: 'Ventana a las pirámides', nameEn: 'Pyramids view window' },
+  win_mashrabiya: { translit: 'Shebbak mashrabeyya', nameEs: 'Ventana mashrabiya', nameEn: 'Mashrabiya window' },
+  furn_cushion: { translit: 'Pouf aada arabi', nameEs: 'Puf árabe', nameEn: 'Arabic floor pouf' },
+  furn_tawla: { translit: 'Tarabezit shay nehas', nameEs: 'Mesa de té de cobre', nameEn: 'Brass tea table' },
+  furn_kanaba: { translit: 'Kanaba moreeha', nameEs: 'Sofá cómodo', nameEn: 'Cozy sofa' },
+  rug_kilim: { translit: 'Seggada keleem masri', nameEs: 'Alfombra kilim egipcia', nameEn: 'Egyptian kilim rug' },
+  rug_nile: { translit: 'Seggada fayrooz', nameEs: 'Alfombra turquesa', nameEn: 'Turquoise rug' },
+  wall_pyramids: { translit: 'Lohet el-ahramat', nameEs: 'Cuadro de las pirámides', nameEn: 'Pyramids painting' },
+  wall_shelf: { translit: 'Raff kotob w zar', nameEs: 'Estante con libros y planta', nameEn: 'Books and plant shelf' },
+  wall_clock: { translit: "Sa'et heit khashab", nameEs: 'Reloj de pared de madera', nameEn: 'Wooden wall clock' },
+  deco_plant: { translit: "Zar'a fe asreyya", nameEs: 'Planta en maceta', nameEn: 'Potted plant' },
+  deco_lamp: { translit: 'Abajora dafya', nameEs: 'Lámpara de mesa cálida', nameEn: 'Warm table lamp' },
+  deco_fanous: { translit: 'Fanoos nehas', nameEs: 'Farol de cobre', nameEn: 'Brass lantern' },
+  bed_blue_single: { translit: 'Sereer azra', nameEs: 'Cama individual azul', nameEn: 'Blue single bed' },
+  bed_dark_single: { translit: 'Sereer eswed', nameEs: 'Cama individual negra', nameEn: 'Black single bed' },
+  bed_green_single: { translit: 'Sereer akhdar', nameEs: 'Cama individual verde', nameEn: 'Green single bed' },
+  bed_blue_double: { translit: 'Sereer kebeer azra', nameEs: 'Cama doble azul', nameEn: 'Blue double bed' },
+  bed_cream_double: { translit: 'Sereer kebeer beige', nameEs: 'Cama doble beige', nameEn: 'Cream double bed' },
+  armchair_blue: { translit: 'Korsi foteh azra', nameEs: 'Sillón azul', nameEn: 'Blue armchair' },
+  armchair_dark: { translit: 'Korsi foteh romadi', nameEs: 'Sillón gris', nameEn: 'Gray armchair' },
+  armchair_cream: { translit: 'Korsi foteh beige', nameEs: 'Sillón beige', nameEn: 'Cream armchair' },
+  sofa_blue: { translit: 'Kanaba zarqa', nameEs: 'Sofá azul', nameEn: 'Blue sofa' },
+  sofa_dark: { translit: 'Kanaba soda', nameEs: 'Sofá negro', nameEn: 'Black sofa' },
+  sofa_cream: { translit: 'Kanaba beige', nameEs: 'Sofá beige', nameEn: 'Cream sofa' },
+  table_square: { translit: 'Tarabeza morabba', nameEs: 'Mesa cuadrada', nameEn: 'Square table' },
+  table_round: { translit: 'Tarabeza medawwara', nameEs: 'Mesa redonda', nameEn: 'Round table' },
+  table_coffee: { translit: 'Tarabezet ahwa', nameEs: 'Mesa de centro', nameEn: 'Coffee table' },
+  desk_study: { translit: 'Maktab mozakera', nameEs: 'Escritorio de estudio', nameEn: 'Study desk' },
+  tv_stand: { translit: 'Televizyoon w tarabeza', nameEs: 'Televisor con mueble', nameEn: 'TV and stand' },
+  bookshelf_dark: { translit: 'Maktabet kotob', nameEs: 'Librero oscuro', nameEn: 'Dark bookshelf' },
+  wardrobe_wood: { translit: 'Dolab khashab', nameEs: 'Armario de madera', nameEn: 'Wooden wardrobe' },
+  dresser_3drawer: { translit: 'Tasreeha talat adrag', nameEs: 'Cómoda de 3 cajones', nameEn: '3-drawer dresser' },
+  nightstand_small: { translit: 'Komodino', nameEs: 'Mesita de noche', nameEn: 'Nightstand' },
+  cabinet_white: { translit: 'Dolab soghayyar abyad', nameEs: 'Gabinete blanco pequeño', nameEn: 'Small white cabinet' },
+  shelf_plant_books: { translit: 'Raff kotob w zar', nameEs: 'Estante con libros y planta', nameEn: 'Books and plant shelf' },
+  lamp_floor_cream: { translit: 'Abajora taweela', nameEs: 'Lámpara de pie', nameEn: 'Floor lamp' },
+  lamp_desk_black: { translit: 'Abajorat maktab', nameEs: 'Lámpara de escritorio', nameEn: 'Desk lamp' },
+  plant_fiddle: { translit: "Zar'a kebeera", nameEs: 'Planta grande', nameEn: 'Large plant' },
+  rug_blue_rect: { translit: 'Seggada zarqa', nameEs: 'Alfombra azul', nameEn: 'Blue rug' },
+  rug_diamond_cream: { translit: 'Seggada beige', nameEs: 'Alfombra beige', nameEn: 'Cream rug' },
+  rug_blue_round: { translit: 'Seggada medawwara zarqa', nameEs: 'Alfombra redonda azul', nameEn: 'Round blue rug' },
+  rug_green_rect: { translit: 'Seggada khadra', nameEs: 'Alfombra verde', nameEn: 'Green rug' },
+  art_mountain: { translit: 'Lohet gabal', nameEs: 'Cuadro de montaña', nameEn: 'Mountain painting' },
+  art_star: { translit: 'Lohet negma', nameEs: 'Cuadro de estrella', nameEn: 'Star painting' },
+  clock_modern: { translit: "Sa'et heit", nameEs: 'Reloj de pared', nameEn: 'Wall clock' },
+  wall_shelf_books: { translit: 'Raff heit be kotob', nameEs: 'Estante de pared con libros', nameEn: 'Wall bookshelf' },
+};
+
+SHOP_ITEMS.forEach((item) => {
+  if (DECOR_I18N[item.id]) {
+    Object.assign(item, DECOR_I18N[item.id]);
+  }
+});
+
 export function getItemById(itemId) {
   return SHOP_ITEMS.find((it) => it.id === itemId) || null;
 }

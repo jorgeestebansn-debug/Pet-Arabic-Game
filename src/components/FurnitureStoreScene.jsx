@@ -4,6 +4,7 @@ import PetAvatar from './PetAvatar';
 import ItemPixelIcon from './ItemPixelIcon';
 import ShopModal from './ShopModal';
 import ArabicText from './common/ArabicText';
+import { buildPandaDialogue } from '../data/pandaDialogues';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
 
@@ -22,48 +23,69 @@ export default function FurnitureStoreScene({
   const [pandaSparkles, setPandaSparkles] = useState(false);
   const [isJumping, setIsJumping] = useState(false);
   const [showCatalog, setShowCatalog] = useState(false);
-  const [fullText, setFullText] = useState(
-    'أهلاً بيك في مفروشات البيت! اختار أي قطعة تعجبك للأوضة!'
-  );
-  const [dialogMeta, setDialogMeta] = useState({
-    translit: "Ahlan beek fi mafrooshat el-beit! Ekhtar ay qet'a te'gebak!",
-    es: '¡Bienvenido a Muebles del Hogar! ¡Elige cualquier pieza que te guste!',
-    en: 'Welcome to Home Furniture! Pick any piece you like!',
+  const [dialogueState, setDialogueState] = useState({
+    step: 'greeting',
+    item: null,
+    missing: 0,
   });
   const [typedText, setTypedText] = useState('');
 
   const currentItem = furnitureCatalog[itemIdx % furnitureCatalog.length];
 
-  // Typing effect en el cuadro de diálogo inferior
+  const dialogue = useMemo(
+    () =>
+      buildPandaDialogue({
+        step: dialogueState.step,
+        item: dialogueState.item,
+        missing: dialogueState.missing,
+        userGender: gameState.userGender,
+      }),
+    [dialogueState, gameState.userGender]
+  );
+
+  // Typing effect en el cuadro de diálogo inferior (solo anima dialogue.ar)
   useEffect(() => {
     setTypedText('');
     let i = 0;
+    const text = dialogue.ar;
     const id = setInterval(() => {
       i += 1;
-      setTypedText(fullText.slice(0, i));
-      if (i >= fullText.length) clearInterval(id);
+      setTypedText(text.slice(0, i));
+      if (i >= text.length) clearInterval(id);
     }, 22);
     return () => clearInterval(id);
-  }, [fullText]);
+  }, [dialogue.ar]);
 
   const handleTouchPanda = () => {
     sfx.click();
     setPandaSparkles(true);
     setTimeout(() => setPandaSparkles(false), 1200);
-    const greet =
-      gameState.userGender === 'f'
-        ? `أهلاً يا قمر! ${currentItem.nameAr} بـ ${currentItem.price} جنيه بس!`
-        : `أهلاً يا صاحبي! ${currentItem.nameAr} بـ ${currentItem.price} جنيه بس!`;
-    setFullText(greet);
-    setDialogMeta({
-      translit:
-        gameState.userGender === 'f'
-          ? `Ahlan ya amar! ${currentItem.nameAr} be ${currentItem.price} gneh bas!`
-          : `Ahlan ya sahbi! ${currentItem.nameAr} be ${currentItem.price} gneh bas!`,
-      es: `¡Hola! ${currentItem.nameAr} cuesta solo ${currentItem.price} monedas.`,
-      en: `Hello! ${currentItem.nameAr} is only ${currentItem.price} coins.`,
+    setDialogueState({ step: 'greeting', item: null, missing: 0 });
+    const nextDialogue = buildPandaDialogue({
+      step: 'greeting',
+      userGender: gameState.userGender,
     });
-    audioService.playDialogue({ arabic: greet, rate: 1.0 });
+    audioService.playDialogue({ arabic: nextDialogue.ar, rate: 1.0 });
+  };
+
+  const handleNextDialogue = () => {
+    sfx.click();
+    if (dialogueState.step === 'show_item') {
+      const next = (itemIdx + 1) % furnitureCatalog.length;
+      setItemIdx(next);
+      setPopKey((k) => k + 1);
+      setDialogueState({
+        step: 'show_item',
+        item: furnitureCatalog[next],
+        missing: 0,
+      });
+    } else {
+      setDialogueState({
+        step: 'show_item',
+        item: currentItem,
+        missing: 0,
+      });
+    }
   };
 
   const handleCycleItem = (dir) => {
@@ -71,12 +93,10 @@ export default function FurnitureStoreScene({
     const next = (itemIdx + dir + furnitureCatalog.length) % furnitureCatalog.length;
     setItemIdx(next);
     setPopKey((k) => k + 1);
-    const nextItem = furnitureCatalog[next];
-    setFullText(`${nextItem.nameAr} — ${nextItem.descAr}`);
-    setDialogMeta({
-      translit: nextItem.translit || `${nextItem.nameAr} (${nextItem.price} gneh)`,
-      es: nextItem.descEs || `${nextItem.nameAr} — ${nextItem.price} monedas`,
-      en: nextItem.descEn || `${nextItem.nameAr} — ${nextItem.price} coins`,
+    setDialogueState({
+      step: 'show_item',
+      item: furnitureCatalog[next],
+      missing: 0,
     });
   };
 
@@ -212,10 +232,10 @@ export default function FurnitureStoreScene({
       >
         <div className="flex-1 min-w-0">
           <ArabicText
-            ar={typedText || fullText}
-            translit={dialogMeta.translit}
-            es={dialogMeta.es}
-            en={dialogMeta.en}
+            ar={typedText || dialogue.ar}
+            translit={dialogue.translit}
+            es={dialogue.es}
+            en={dialogue.en}
             variant="dialog"
           />
         </div>
@@ -225,7 +245,7 @@ export default function FurnitureStoreScene({
             type="button"
             onClick={() => {
               sfx.click();
-              audioService.playDialogue({ arabic: fullText, rate: 1.0, manual: true });
+              audioService.playDialogue({ arabic: dialogue.ar, rate: 1.0, manual: true });
             }}
             className="w-8 h-8 rounded-full bg-[#ffd04d] border-2 border-[#5C2E16] flex items-center justify-center text-sm shadow"
             title="اسمع"
@@ -234,7 +254,7 @@ export default function FurnitureStoreScene({
           </button>
           <button
             type="button"
-            onClick={() => handleCycleItem(1)}
+            onClick={handleNextDialogue}
             className="text-[#7B4B28] font-black text-sm animate-pulse px-1"
             title="التالي"
           >
