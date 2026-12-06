@@ -25,6 +25,11 @@ export default function FurnitureStoreScene({
   const [fullText, setFullText] = useState(
     'أهلاً بيك في مفروشات البيت! اختار أي قطعة تعجبك للأوضة!'
   );
+  const [dialogMeta, setDialogMeta] = useState({
+    translit: "Ahlan beek fi mafrooshat el-beit! Ekhtar ay qet'a te'gebak!",
+    es: '¡Bienvenido a Muebles del Hogar! ¡Elige cualquier pieza que te guste!',
+    en: 'Welcome to Home Furniture! Pick any piece you like!',
+  });
   const [typedText, setTypedText] = useState('');
 
   const currentItem = furnitureCatalog[itemIdx % furnitureCatalog.length];
@@ -50,6 +55,14 @@ export default function FurnitureStoreScene({
         ? `أهلاً يا قمر! ${currentItem.nameAr} بـ ${currentItem.price} جنيه بس!`
         : `أهلاً يا صاحبي! ${currentItem.nameAr} بـ ${currentItem.price} جنيه بس!`;
     setFullText(greet);
+    setDialogMeta({
+      translit:
+        gameState.userGender === 'f'
+          ? `Ahlan ya amar! ${currentItem.nameAr} be ${currentItem.price} gneh bas!`
+          : `Ahlan ya sahbi! ${currentItem.nameAr} be ${currentItem.price} gneh bas!`,
+      es: `¡Hola! ${currentItem.nameAr} cuesta solo ${currentItem.price} monedas.`,
+      en: `Hello! ${currentItem.nameAr} is only ${currentItem.price} coins.`,
+    });
     audioService.playDialogue({ arabic: greet, rate: 1.0 });
   };
 
@@ -60,6 +73,11 @@ export default function FurnitureStoreScene({
     setPopKey((k) => k + 1);
     const nextItem = furnitureCatalog[next];
     setFullText(`${nextItem.nameAr} — ${nextItem.descAr}`);
+    setDialogMeta({
+      translit: nextItem.translit || `${nextItem.nameAr} (${nextItem.price} gneh)`,
+      es: nextItem.descEs || `${nextItem.nameAr} — ${nextItem.price} monedas`,
+      en: nextItem.descEn || `${nextItem.nameAr} — ${nextItem.price} coins`,
+    });
   };
 
   const handleBuy = () => {
@@ -69,6 +87,11 @@ export default function FurnitureStoreScene({
       const missing = currentItem.price - gameState.coins;
       const msg = `ناقصك ${missing} جنيه!`;
       setFullText(msg);
+      setDialogMeta({
+        translit: `Na'sak ${missing} gneh!`,
+        es: `¡Te faltan ${missing} monedas!`,
+        en: `You need ${missing} more coins!`,
+      });
       audioService.playDialogue({ arabic: msg, rate: 1.0 });
       return;
     }
@@ -80,6 +103,11 @@ export default function FurnitureStoreScene({
     setTimeout(() => setIsJumping(false), 950);
     const msg = 'مبروك عليك! اتحط في دولابك 🎉';
     setFullText(msg);
+    setDialogMeta({
+      translit: 'Mabrook aleik! Ethatt fi dolabak!',
+      es: '¡Felicidades! Se guardó en tu armario.',
+      en: 'Congrats! Added to your closet.',
+    });
     audioService.playDialogue({ arabic: 'مبروك عليك! اتحط في دولابك', rate: 1.0 });
   };
 
@@ -185,20 +213,9 @@ export default function FurnitureStoreScene({
         <div className="flex-1 min-w-0">
           <ArabicText
             ar={typedText || fullText}
-            translit={
-              currentItem?.translit ||
-              "Ahlan beek fi mafrooshat el-beit! Ekhtar ay qet'a te'gebak!"
-            }
-            es={
-              currentItem?.descriptionEs ||
-              currentItem?.nameEs ||
-              '¡Bienvenido a Muebles del Hogar! ¡Elige cualquier pieza que te guste!'
-            }
-            en={
-              currentItem?.descriptionEn ||
-              currentItem?.nameEn ||
-              'Welcome to Home Furniture! Pick any piece you like!'
-            }
+            translit={dialogMeta.translit}
+            es={dialogMeta.es}
+            en={dialogMeta.en}
             variant="dialog"
           />
         </div>
