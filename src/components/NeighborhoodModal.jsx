@@ -23,6 +23,7 @@ const MAP_HOTSPOTS = [
 export default function NeighborhoodModal({
   gameState,
   onStartStory,
+  onOpenMarket,
   onClose,
 }) {
   const [selectedNeighbor, setSelectedNeighbor] = useState(null);
@@ -311,6 +312,10 @@ export default function NeighborhoodModal({
                   sfx.click();
                   if (spot.isHome) {
                     onClose();
+                    return;
+                  }
+                  if (spot.id === 'souq' && unlocked) {
+                    onOpenMarket?.();
                     return;
                   }
                   if (!unlocked) {

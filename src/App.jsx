@@ -34,6 +34,7 @@ import SceneTransition from './components/SceneTransition';
 import HouseScene from './components/HouseScene';
 import BuildRoomModal from './components/BuildRoomModal';
 import FocusTimerOverlay from './components/FocusTimerOverlay';
+import SupermarketScene from './components/SupermarketScene';
 import {
   ChatBubbleIcon,
   ChestIcon,
@@ -405,8 +406,48 @@ export default function App() {
               setActiveStory({ neighbor, chapter });
               switchSceneWithTransition('dialogue', `داخلين ${neighbor.locationNameAr}...`);
             }}
+            onOpenMarket={() =>
+              switchSceneWithTransition('market', 'داخلين السوق...')
+            }
             onClose={() => switchSceneWithTransition('house')}
           />
+        )}
+
+        {currentScene === 'market' && (
+          <>
+            <HudBar
+              gameState={gameState}
+              petSpecies={petSpecies}
+              onOpenSettings={() => {
+                setCurrentScene('house');
+                setActiveTab('settings');
+              }}
+              onToggleVoiceMute={() => {
+                setGameState((prev) => {
+                  const nextMuted = !prev.settings?.voiceMuted;
+                  audioService.setMuted(nextMuted);
+                  return {
+                    ...prev,
+                    settings: {
+                      ...prev.settings,
+                      voiceMuted: nextMuted,
+                    },
+                  };
+                });
+              }}
+              onOpenShop={() => {}}
+              onOpenPetCare={() => {
+                setCurrentScene('house');
+                setPetSubTab('switch');
+                setActiveTab('pet');
+              }}
+            />
+            <SupermarketScene
+              gameState={gameState}
+              onGoNeighborhood={() => switchSceneWithTransition('neighborhood')}
+              onGoHome={() => switchSceneWithTransition('house')}
+            />
+          </>
         )}
 
         {currentScene === 'dialogue' && activeStory && (
