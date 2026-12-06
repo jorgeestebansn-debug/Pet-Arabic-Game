@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { MARKET_FLOORS } from '../data/marketFloors';
 import PetAvatar from './PetAvatar';
 import MarketFloorSelector from './MarketFloorSelector';
+import FurnitureStoreScene from './FurnitureStoreScene';
 import { sfx } from '../services/sfxService';
 
 const MIN_X = 14;
@@ -9,6 +10,7 @@ const MAX_X = 86;
 
 export default function SupermarketScene({
   gameState,
+  onBuyFurniture,
   onGoNeighborhood,
   onGoHome,
 }) {
@@ -24,6 +26,27 @@ export default function SupermarketScene({
 
   const activeFloor =
     MARKET_FLOORS.find((f) => f.id === activeFloorId) || MARKET_FLOORS[0];
+
+  if (activeFloorId === 'furniture') {
+    return (
+      <div className="relative h-full w-full overflow-hidden">
+        <FurnitureStoreScene
+          gameState={gameState}
+          onBuyFurniture={onBuyFurniture}
+          onGoHome={onGoHome}
+        />
+        <div
+          style={{ position: 'absolute', top: '76px', right: '10px', zIndex: 30 }}
+          className="pointer-events-none"
+        >
+          <MarketFloorSelector
+            activeFloorId={activeFloorId}
+            onSelectFloor={(id) => setActiveFloorId(id)}
+          />
+        </div>
+      </div>
+    );
+  }
 
   useEffect(() => {
     let rafId;

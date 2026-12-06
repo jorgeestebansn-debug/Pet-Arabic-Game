@@ -443,7 +443,7 @@ export default function App() {
                 setActiveTab('pet');
               }}
             />
-            <FurnitureStoreScene
+            <SupermarketScene
               gameState={gameState}
               onBuyFurniture={(item) => {
                 if (gameState.coins < item.price) return;
@@ -453,6 +453,7 @@ export default function App() {
                   })
                 );
               }}
+              onGoNeighborhood={() => switchSceneWithTransition('neighborhood')}
               onGoHome={() => switchSceneWithTransition('house')}
             />
           </>
