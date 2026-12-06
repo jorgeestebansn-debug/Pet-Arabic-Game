@@ -1,5 +1,6 @@
 import React from 'react';
 import { SHOP_ITEMS } from '../data/shopItems';
+import { FRUIT_CATALOG } from '../data/fruitCatalog';
 import ItemPixelIcon from './ItemPixelIcon';
 import PetAvatar from './PetAvatar';
 import VoicePracticeBar from './VoicePracticeBar';
@@ -15,7 +16,7 @@ export default function FeedPanel({
   onOpenPetSwitch,
   onAskAboutText,
 }) {
-  const foods = SHOP_ITEMS.filter((it) => it.category === 'food');
+  const foods = [...SHOP_ITEMS.filter((it) => it.category === 'food'), ...FRUIT_CATALOG];
   const ownedFoods = foods.filter((f) => (gameState.foodInventory?.[f.id] || 0) > 0);
 
   return (
@@ -162,7 +163,15 @@ export default function FeedPanel({
                   <span className="absolute top-1.5 left-2 bg-[#ffd04d] text-[#4a2810] border border-[#c98317] rounded-full text-[10px] font-bold px-1.5">
                     x{qty}
                   </span>
-                  <ItemPixelIcon itemId={food} className="w-10 h-10 shrink-0" />
+                  {food.image ? (
+                    <img
+                      src={food.image}
+                      alt={food.nameAr}
+                      className="w-10 h-10 object-contain shrink-0 drop-shadow-sm"
+                    />
+                  ) : (
+                    <ItemPixelIcon itemId={food} className="w-10 h-10 shrink-0" />
+                  )}
                   <div className="min-w-0">
                     <p className="font-arabic text-xs font-extrabold text-[#3d2314] truncate">
                       {food.nameAr}

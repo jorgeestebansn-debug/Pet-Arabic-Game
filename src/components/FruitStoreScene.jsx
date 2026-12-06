@@ -167,7 +167,11 @@ export default function FruitStoreScene({
             >
               ‹
             </button>
-            <span className="text-2xl leading-none">{currentItem.icon}</span>
+            <img
+              src={currentItem.image}
+              alt={currentItem.nameAr}
+              className="w-9 h-9 object-contain drop-shadow-sm select-none pointer-events-none"
+            />
             <div className="flex flex-col leading-none">
               <span className="text-[10px] font-black text-[#8a4f24]">
                 🪙 {currentItem.price}
@@ -317,8 +321,12 @@ export default function FruitStoreScene({
                   key={item.id}
                   className="p-2.5 rounded-2xl border-2 bg-[#fffaf0] border-[#dfc19a] flex items-center gap-2.5"
                 >
-                  <div className="w-12 h-12 bg-[#f5e3c6] border-2 border-[#cfa87b] rounded-xl flex items-center justify-center text-2xl shrink-0">
-                    {item.icon}
+                  <div className="w-12 h-12 bg-[#f5e3c6] border-2 border-[#cfa87b] rounded-xl p-1 flex items-center justify-center shrink-0">
+                    <img
+                      src={item.image}
+                      alt={item.nameAr}
+                      className="w-full h-full object-contain drop-shadow-sm select-none pointer-events-none"
+                    />
                   </div>
                   <div className="flex-1 min-w-0">
                     <ArabicText
