@@ -22,8 +22,10 @@ export default function ShopModal({
   onClose,
   initialCategory = 'window',
   lockToFurniture = false,
+  mode = 'default',
 }) {
-  const initialIsFurniture = lockToFurniture || isRoomDecorCategory(initialCategory);
+  const isPandaFurniture = mode === 'panda_furniture';
+  const initialIsFurniture = isPandaFurniture || lockToFurniture || isRoomDecorCategory(initialCategory);
   const [storeMode, setStoreMode] = useState(initialIsFurniture ? 'furniture' : 'pet');
   const [activeCategory, setActiveCategory] = useState(
     lockToFurniture ? 'window' : initialCategory
@@ -73,7 +75,7 @@ export default function ShopModal({
         </button>
       </div>
 
-      {!lockToFurniture && (
+      {!lockToFurniture && !isPandaFurniture && (
         <div className="grid grid-cols-3 gap-1.5 px-3 py-2 bg-[#faecd5] border-b border-[#dfc19a] shrink-0" dir="rtl">
           <button
             type="button"
@@ -164,47 +166,28 @@ export default function ShopModal({
           })}
         </div>
       )}
-        <div className="grid grid-cols-2 gap-1.5 px-2.5 py-1.5 bg-[#faecd6] border-b border-[#e5c9a4] shrink-0" dir="rtl">
-          <button
-            type="button"
-            onClick={() => handleSwitchMode('furniture')}
-            className={`cozy-btn font-arabic py-1.5 text-xs ${
-              storeMode === 'furniture' ? 'cozy-btn-yellow' : ''
-            }`}
-          >
-            🪑 أثاث البيت
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSwitchMode('pet')}
-            className={`cozy-btn font-arabic py-1.5 text-xs ${
-              storeMode === 'pet' ? 'cozy-btn-yellow' : ''
-            }`}
-          >
-            🐾 هدوم وأكل
-          </button>
-        </div>
-      )}
 
       {storeMode === 'furniture' ? (
-        <div className="relative h-36 border-b-2 border-[#dfc19a] overflow-hidden flex items-end justify-center pb-2 shrink-0">
-          <div className="absolute inset-0">
-            <RoomBackground equippedRoom={previewEquippedRoom} compact />
-          </div>
-          {previewItem && (
-            <div className="absolute bottom-1.5 right-2 z-20 cozy-pill px-2.5 py-0.5 text-[11px] font-arabic font-bold" dir="rtl">
-              ✨ {previewItem.nameAr}
+        !isPandaFurniture && (
+          <div className="relative h-36 border-b-2 border-[#dfc19a] overflow-hidden flex items-end justify-center pb-2 shrink-0">
+            <div className="absolute inset-0">
+              <RoomBackground equippedRoom={previewEquippedRoom} compact />
             </div>
-          )}
-          <div className="relative z-10">
-            <PetAvatar
-              petId={gameState.petId}
-              equipped={previewEquippedPet}
-              animation="idle"
-              sizeClass="w-20 h-20"
-            />
+            {previewItem && (
+              <div className="absolute bottom-1.5 right-2 z-20 cozy-pill px-2.5 py-0.5 text-[11px] font-arabic font-bold" dir="rtl">
+                ✨ {previewItem.nameAr}
+              </div>
+            )}
+            <div className="relative z-10">
+              <PetAvatar
+                petId={gameState.petId}
+                equipped={previewEquippedPet}
+                animation="idle"
+                sizeClass="w-20 h-20"
+              />
+            </div>
           </div>
-        </div>
+        )
       ) : (
         <div className="bg-[#fdf3e1] border-b-2 border-[#dfc19a] px-3 py-2 flex items-center gap-3 shrink-0" dir="rtl">
           <div className="bg-gradient-to-b from-[#cdeaff] to-[#a4d4fa] border-2 border-[#c89f70] rounded-2xl p-1 shrink-0">

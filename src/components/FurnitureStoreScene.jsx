@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { SHOP_ITEMS, isRoomDecorCategory } from '../data/shopItems';
 import PetAvatar from './PetAvatar';
 import ItemPixelIcon from './ItemPixelIcon';
+import ShopModal from './ShopModal';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
 
@@ -19,6 +20,7 @@ export default function FurnitureStoreScene({
   const [popKey, setPopKey] = useState(0);
   const [pandaSparkles, setPandaSparkles] = useState(false);
   const [isJumping, setIsJumping] = useState(false);
+  const [showCatalog, setShowCatalog] = useState(false);
   const [fullText, setFullText] = useState(
     'أهلاً بيك في مفروشات البيت! اختار أي قطعة تعجبك للأوضة!'
   );
@@ -224,12 +226,27 @@ export default function FurnitureStoreScene({
 
         <button
           type="button"
-          onClick={handleBuy}
+          onClick={() => {
+            sfx.click();
+            setShowCatalog(true);
+          }}
           className="cozy-btn cozy-btn-green px-5 py-1.5 rounded-full text-xs font-black font-arabic shadow-md"
         >
-          🛒 اشتري ({currentItem?.price} 🪙)
+          🛒 اشتري
         </button>
       </div>
+
+      {showCatalog && (
+        <div className="absolute inset-0 z-50 bg-[#faecd6] flex flex-col">
+          <ShopModal
+            gameState={gameState}
+            mode="panda_furniture"
+            initialCategory="rug"
+            onBuyItem={onBuyFurniture}
+            onClose={() => setShowCatalog(false)}
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -707,8 +707,7 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   sfx.click();
-                  setShopInitialCategory('head');
-                  setActiveTab('shop');
+                  switchSceneWithTransition('market', 'داخلين السوق...');
                 }}
                 className="absolute right-0 bottom-12 cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
               >
