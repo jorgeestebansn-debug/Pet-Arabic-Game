@@ -182,9 +182,26 @@ export default function FurnitureStoreScene({
         className="absolute z-20 flex items-center justify-between gap-2 px-3 py-2"
         dir="rtl"
       >
-        <p className="font-arabic font-bold text-xs sm:text-sm text-[#3d2314] leading-snug flex-1">
-          {typedText}
-        </p>
+        <div className="flex-1 min-w-0">
+          <ArabicText
+            ar={typedText || fullText}
+            translit={
+              currentItem?.translit ||
+              "Ahlan beek fi mafrooshat el-beit! Ekhtar ay qet'a te'gebak!"
+            }
+            es={
+              currentItem?.descriptionEs ||
+              currentItem?.nameEs ||
+              '¡Bienvenido a Muebles del Hogar! ¡Elige cualquier pieza que te guste!'
+            }
+            en={
+              currentItem?.descriptionEn ||
+              currentItem?.nameEn ||
+              'Welcome to Home Furniture! Pick any piece you like!'
+            }
+            variant="dialog"
+          />
+        </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
           <button
