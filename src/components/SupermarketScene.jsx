@@ -27,27 +27,6 @@ export default function SupermarketScene({
   const activeFloor =
     MARKET_FLOORS.find((f) => f.id === activeFloorId) || MARKET_FLOORS[0];
 
-  if (activeFloorId === 'furniture') {
-    return (
-      <div className="relative h-full w-full overflow-hidden">
-        <FurnitureStoreScene
-          gameState={gameState}
-          onBuyFurniture={onBuyFurniture}
-          onGoHome={onGoHome}
-        />
-        <div
-          style={{ position: 'absolute', top: '76px', right: '10px', zIndex: 30 }}
-          className="pointer-events-none"
-        >
-          <MarketFloorSelector
-            activeFloorId={activeFloorId}
-            onSelectFloor={(id) => setActiveFloorId(id)}
-          />
-        </div>
-      </div>
-    );
-  }
-
   useEffect(() => {
     let rafId;
     let lastTime = performance.now();
@@ -90,6 +69,27 @@ export default function SupermarketScene({
     const clickXPct = ((e.clientX - rect.left) / rect.width) * 100;
     setTargetX(Math.max(MIN_X, Math.min(MAX_X, clickXPct)));
   };
+
+  if (activeFloorId === 'furniture') {
+    return (
+      <div className="relative h-full w-full overflow-hidden">
+        <FurnitureStoreScene
+          gameState={gameState}
+          onBuyFurniture={onBuyFurniture}
+          onGoHome={onGoHome}
+        />
+        <div
+          style={{ position: 'absolute', top: '76px', right: '10px', zIndex: 30 }}
+          className="pointer-events-none"
+        >
+          <MarketFloorSelector
+            activeFloorId={activeFloorId}
+            onSelectFloor={(id) => setActiveFloorId(id)}
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
