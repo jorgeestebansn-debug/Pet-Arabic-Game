@@ -35,6 +35,7 @@ import HouseScene from './components/HouseScene';
 import BuildRoomModal from './components/BuildRoomModal';
 import FocusTimerOverlay from './components/FocusTimerOverlay';
 import SupermarketScene from './components/SupermarketScene';
+import FurnitureStoreScene from './components/FurnitureStoreScene';
 import {
   ChatBubbleIcon,
   ChestIcon,
@@ -442,9 +443,16 @@ export default function App() {
                 setActiveTab('pet');
               }}
             />
-            <SupermarketScene
+            <FurnitureStoreScene
               gameState={gameState}
-              onGoNeighborhood={() => switchSceneWithTransition('neighborhood')}
+              onBuyFurniture={(item) => {
+                if (gameState.coins < item.price) return;
+                setGameState((prev) =>
+                  applyXpAndCoins(prev, -item.price, 20, {
+                    ownedItems: [...(prev.ownedItems || []), item.id],
+                  })
+                );
+              }}
               onGoHome={() => switchSceneWithTransition('house')}
             />
           </>

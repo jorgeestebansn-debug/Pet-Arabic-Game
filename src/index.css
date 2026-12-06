@@ -223,6 +223,62 @@
   transform-origin: bottom center;
 }
 
+@keyframes playerIdle {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.02);
+  }
+}
+
+.player-idle {
+  animation: playerIdle 2.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes balloonLevitate {
+  0%, 100% {
+    transform: translate(-50%, -3px);
+  }
+  50% {
+    transform: translate(-50%, 3px);
+  }
+}
+
+.balloon-levitate {
+  animation: balloonLevitate 3s ease-in-out infinite;
+}
+
+@keyframes popBounce {
+  0% {
+    transform: scale(0);
+  }
+  75% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pop-bounce {
+  animation: popBounce 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes characterJump {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-18px);
+  }
+}
+
+.character-jump {
+  animation: characterJump 0.45s ease-out 2;
+}
+
 /* Píldoras superiores del HUD */
 .cozy-pill {
   background: linear-gradient(180deg, #fff8eb 0%, #f5e2c2 100%);
