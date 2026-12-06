@@ -3,6 +3,7 @@ import { MARKET_FLOORS } from '../data/marketFloors';
 import PetAvatar from './PetAvatar';
 import MarketFloorSelector from './MarketFloorSelector';
 import FurnitureStoreScene from './FurnitureStoreScene';
+import FruitStoreScene from './FruitStoreScene';
 import { sfx } from '../services/sfxService';
 
 const MIN_X = 14;
@@ -69,6 +70,27 @@ export default function SupermarketScene({
     const clickXPct = ((e.clientX - rect.left) / rect.width) * 100;
     setTargetX(Math.max(MIN_X, Math.min(MAX_X, clickXPct)));
   };
+
+  if (activeFloorId === 'fruits') {
+    return (
+      <div className="relative h-full w-full overflow-hidden">
+        <FruitStoreScene
+          gameState={gameState}
+          onBuyFruit={onBuyFurniture}
+          onGoHome={onGoHome}
+        />
+        <div
+          style={{ position: 'absolute', top: '76px', right: '10px', zIndex: 30 }}
+          className="pointer-events-none"
+        >
+          <MarketFloorSelector
+            activeFloorId={activeFloorId}
+            onSelectFloor={(id) => setActiveFloorId(id)}
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (activeFloorId === 'furniture') {
     return (
