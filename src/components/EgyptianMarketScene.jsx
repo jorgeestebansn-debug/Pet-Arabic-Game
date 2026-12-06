@@ -153,7 +153,7 @@ export default function EgyptianMarketScene({
         type="button"
         onClick={handleTouchPanda}
         aria-label="تحدث مع باندا"
-        style={{ left: '66%', top: '48%' }}
+        style={{ left: '68%', top: '53%' }}
         className="absolute z-20 w-24 h-24 -translate-x-1/2 -translate-y-1/2 cursor-pointer bg-transparent"
       >
         <span className="absolute -top-3 right-2 w-6 h-6 rounded-full bg-[#ffd04d] border-2 border-[#5C2E16] text-[#3d2314] font-black text-xs flex items-center justify-center shadow animate-bounce">
@@ -170,7 +170,7 @@ export default function EgyptianMarketScene({
       {currentItem && (
         <div
           key={popKey}
-          style={{ left: '60%', top: '25%' }}
+          style={{ left: '54%', top: '31%' }}
           className="absolute z-20 -translate-x-1/2 balloon-levitate"
         >
           <div className="pop-bounce bg-[#FFFDF8]/95 border-2 border-[#7B4B28] rounded-2xl px-2.5 py-1.5 shadow-lg flex items-center gap-1.5">
@@ -205,25 +205,25 @@ export default function EgyptianMarketScene({
 
       {/* Avatar dinámico del jugador (espaldas-diagonal frente al mostrador) */}
       <div
-        style={{ left: '15%', bottom: '25%' }}
+        style={{ left: '6%', bottom: '24%' }}
         className={`absolute z-20 pointer-events-none ${
           isJumping ? 'character-jump' : 'player-idle'
         }`}
       >
-        <div className="w-20 h-4 bg-black/20 rounded-full blur-[2px] mx-auto translate-y-28" />
+        <div className="w-16 h-3.5 bg-black/20 rounded-full blur-[2px] mx-auto translate-y-24" />
         <div className="-scale-x-100">
           <PetAvatar
             petId={gameState.petId}
             equipped={gameState.equipped}
             animation={isJumping ? 'happy' : 'idle'}
-            sizeClass="w-32 h-32 sm:w-36 sm:h-36"
+            sizeClass="w-28 h-28 sm:w-32 sm:h-32"
           />
         </div>
       </div>
 
       {/* Etiqueta del nombre باندا */}
       <div
-        style={{ left: '11%', bottom: '20.5%' }}
+        style={{ left: '12%', bottom: '22.5%' }}
         className="absolute z-30 px-3 py-0.5 rounded-full bg-[#7B4B28] border border-[#3d2314] text-[#FFF8EB] font-arabic font-black text-xs shadow"
         dir="rtl"
       >
@@ -232,8 +232,8 @@ export default function EgyptianMarketScene({
 
       {/* Caja de diálogo inferior activa superpuesta */}
       <div
-        style={{ left: '6%', right: '6%', bottom: '7.5%', height: '13%' }}
-        className="absolute z-20 flex items-center justify-between gap-2 px-3 py-2"
+        style={{ left: '6%', right: '6%', bottom: '9.5%', height: '12.5%' }}
+        className="absolute z-20 flex items-center justify-between gap-2 px-3 py-1.5"
         dir="rtl"
       >
         <div className="flex-1 min-w-0">
