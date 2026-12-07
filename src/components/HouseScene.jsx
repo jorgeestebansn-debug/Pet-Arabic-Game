@@ -536,7 +536,7 @@ export default function HouseScene({
       {/* Mini-mapa casita pixel art fijo en esquina superior derecha */}
       <div
         style={{ position: 'absolute', top: '76px', right: '10px', zIndex: 30 }}
-        className="pointer-events-none"
+        className="pointer-events-auto"
       >
         <HouseMiniMap
           gameState={gameState}

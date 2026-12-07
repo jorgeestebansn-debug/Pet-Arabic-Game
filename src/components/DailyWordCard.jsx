@@ -82,7 +82,7 @@ export default function DailyWordCard({
   const meaningText = nativeLang === 'en' ? word.en : word.es;
 
   return (
-    <div className="w-[228px] sm:w-[244px] bg-[#FFFDF5]/95 border-[2.5px] border-[#5C2E16] rounded-2xl shadow-[0_4px_0_rgba(92,46,22,0.22)] px-2.5 py-2 relative">
+    <div className="pointer-events-auto w-[224px] sm:w-[236px] max-w-[65%] bg-[#FFFDF5]/95 border-[2.5px] border-[#5C2E16] rounded-2xl shadow-[0_4px_0_rgba(92,46,22,0.22)] px-2.5 py-2 relative z-20">
       {/* Encabezado: كلمة اليوم */}
       <div className="flex items-center justify-between gap-1 pb-1 border-b border-[#ead8bc]">
         <span className="text-[10px] font-black text-[#8a4f24] leading-tight truncate">

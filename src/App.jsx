@@ -732,7 +732,7 @@ export default function App() {
         {activeTab === 'home' && (
           <main className="relative z-10 flex-1 flex flex-col justify-between pt-[76px] pb-[98px] px-3 pointer-events-none">
             {/* Palabra del día (كلمة اليوم) en la esquina superior izquierda */}
-            <div className="pointer-events-auto w-full flex justify-start">
+            <div className="pointer-events-none w-full flex justify-start">
               <DailyWordCard
                 gameState={gameState}
                 onSaveVocabWord={(wordObj) => {
