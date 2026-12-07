@@ -663,7 +663,7 @@ export default function App() {
                   ),
                 }));
               }}
-              onEquipClothing={(item) => handleEquipItem(item.slot, item.id)}
+              onEquipClothing={(item) => handleEquipItem(item)}
               onSelectRoom={(roomId) =>
                 setGameState((prev) => ({ ...prev, activeRoomId: roomId }))
               }
