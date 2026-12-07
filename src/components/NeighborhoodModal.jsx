@@ -112,6 +112,9 @@ export default function NeighborhoodModal({
 
   const handleMouseUp = () => {
     dragRef.current.active = false;
+    setTimeout(() => {
+      dragRef.current.moved = false;
+    }, 50);
   };
 
   const handleMapClickDebug = (e) => {
@@ -308,6 +311,9 @@ export default function NeighborhoodModal({
               <button
                 key={spot.id}
                 type="button"
+                onTouchStart={() => {
+                  dragRef.current.moved = false;
+                }}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (dragRef.current.moved) return;
@@ -337,7 +343,7 @@ export default function NeighborhoodModal({
                   top: `${spot.top}%`,
                   transform: 'translate(-50%, -50%)',
                 }}
-                className="absolute z-10 flex flex-col items-center cursor-pointer group"
+                className="absolute z-20 p-1.5 flex flex-col items-center cursor-pointer group"
               >
                 {unlocked ? (
                   <>
