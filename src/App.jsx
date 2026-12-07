@@ -88,6 +88,9 @@ export default function App() {
     }, 900);
   };
   const [marketInitialFloor, setMarketInitialFloor] = useState('fruits');
+  const [seenVocabCount, setSeenVocabCount] = useState(
+    () => (gameState.savedVocabulary || []).length
+  );
   const isDebugMode =
     typeof window !== 'undefined' && window.location.search.includes('debug=true');
 
@@ -401,6 +404,7 @@ export default function App() {
   );
 
   const savedVocabCount = (gameState.savedVocabulary || []).length;
+  const unreadVocabCount = Math.max(0, savedVocabCount - seenVocabCount);
 
   const dockTabs = [
     { id: 'home', label: 'البيت', translit: 'El-beit', es: 'Casa', en: 'Home', Icon: HouseIcon },
@@ -793,11 +797,7 @@ export default function App() {
                   }}
                   className="ui-press relative cozy-card w-[70px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer drop-shadow-md"
                 >
-                  <img
-                    src="/assets/ui/side_learn.png"
-                    alt="تعلم"
-                    className="w-8 h-8 object-contain pointer-events-none select-none"
-                  />
+                  <span className="text-2xl leading-none">🏘️</span>
                   <ArabicText
                     ar="الحي"
                     translit="El-hayy"
@@ -1182,7 +1182,7 @@ export default function App() {
             />
 
             <div
-              className="relative z-10 grid grid-cols-5 px-1.5 py-1.5 items-end bg-no-repeat bg-center drop-shadow-lg"
+              className="relative z-10 grid grid-cols-5 px-1.5 pt-1.5 pb-2 items-end bg-no-repeat bg-center drop-shadow-lg"
               style={{
                 backgroundImage: "url('/assets/ui/nav_dock_bg.png')",
                 backgroundSize: '100% 100%',
@@ -1191,7 +1191,7 @@ export default function App() {
               {[
                 { id: 'home', spriteKey: 'home', ar: 'البيت', translit: 'El-beit', es: 'Casa', en: 'Home' },
                 { id: 'decor', spriteKey: 'decor', ar: 'زينة', translit: 'Zeena', es: 'Decor', en: 'Decor' },
-                { id: 'vocab', spriteKey: 'words', ar: 'كلماتي', translit: 'Kelmati', es: 'Palabras', en: 'Words', badge: savedVocabCount },
+                { id: 'vocab', spriteKey: 'words', ar: 'كلماتي', translit: 'Kelmati', es: 'Palabras', en: 'Words', badge: unreadVocabCount },
                 { id: 'pet', spriteKey: 'pet', ar: 'صحبي', translit: 'Sohabi', es: 'Mascota', en: 'Pet' },
                 { id: 'inventory', spriteKey: 'closet', ar: 'دولابي', translit: 'Dolabi', es: 'Armario', en: 'Closet' },
               ].map((tab) => {
@@ -1206,6 +1206,9 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       sfx.click();
+                      if (tab.id === 'vocab') {
+                        setSeenVocabCount(savedVocabCount);
+                      }
                       setActiveTab(tab.id);
                     }}
                     className={`ui-press relative flex flex-col items-center justify-center cursor-pointer transition-transform ${

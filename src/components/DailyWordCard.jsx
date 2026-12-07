@@ -82,16 +82,17 @@ export default function DailyWordCard({
   const meaningText = nativeLang === 'en' ? word.en : word.es;
 
   return (
-    <div
-      className="pointer-events-auto relative z-20 w-[228px] sm:w-[244px] max-w-[66%] px-3.5 pt-4 pb-3 bg-no-repeat bg-center drop-shadow-md"
-      style={{
-        backgroundImage: "url('/assets/ui/panel_word_of_day.png')",
-        backgroundSize: '100% 100%',
-      }}
-    >
-      {/* Encabezado: كلمة اليوم */}
-      <div className="flex items-center justify-between gap-1 pl-5 pr-1">
-        <span className="text-[10px] font-black text-[#8a4f24] leading-tight truncate">
+    <div className="pointer-events-auto relative z-20 w-[235px] max-w-[62vw] bg-[#FFF8E7] border-[2.5px] border-[#8B5324] rounded-[22px] shadow-[0_5px_0_rgba(139,83,36,0.22),0_10px_18px_rgba(45,22,8,0.16)] px-3.5 pt-3 pb-3 flex flex-col gap-2">
+      {/* Estrellita decorativa en esquina superior izquierda sin tapar el título */}
+      <img
+        src="/assets/ui/fx_star.png"
+        alt=""
+        className="w-7 h-7 object-contain absolute -top-3 -left-3 pointer-events-none select-none drop-shadow-sm"
+      />
+
+      {/* 1. Encabezado */}
+      <div className="flex items-center justify-between gap-1 pl-4">
+        <span className="text-[10px] font-black text-[#8B5324] leading-tight truncate">
           {nativeLang === 'en'
             ? 'كلمة اليوم · Word of the Day'
             : 'كلمة اليوم · Palabra del día'}
@@ -103,92 +104,69 @@ export default function DailyWordCard({
         )}
       </div>
 
-      {/* Cuerpo de la palabra: 3 capas sincronizadas */}
-      <div className="mt-1 text-center space-y-0.5">
+      {/* 2. Palabra árabe + transliteración */}
+      <div className="flex flex-col items-center gap-0.5">
         <p
-          className="font-arabic font-black text-xl text-[#3d2314] leading-snug"
+          className="font-arabic text-2xl font-bold leading-tight text-center text-[#3d2314]"
           dir="rtl"
         >
           {word.ar}
         </p>
         <p
-          className="text-xs italic font-bold text-[#9c5a25] leading-tight"
+          className="text-sm italic font-medium text-[#7A543E] text-center leading-tight"
           dir="ltr"
         >
           {word.translit}
         </p>
-
-        <button
-          type="button"
-          onClick={() => {
-            sfx.click();
-            setShowMeaning((v) => !v);
-          }}
-          className="ui-press mt-1 w-full px-2 py-1 rounded-full bg-[#f5dfc0]/85 border border-[#d6b180] text-xs font-extrabold text-[#4a2810] cursor-pointer"
-          title={nativeLang === 'en' ? 'Toggle meaning' : 'Mostrar / ocultar significado'}
-        >
-          {showMeaning ? (
-            <span dir="ltr">{meaningText}</span>
-          ) : (
-            <span className="font-arabic text-[11px] text-[#8a4f24]" dir="rtl">
-              🤔 معناها إيه؟
-            </span>
-          )}
-        </button>
       </div>
 
-      {/* Botones inferiores con sprites glossy (1.0x, 0.75x, Guardar) */}
-      <div className="mt-2 grid grid-cols-3 gap-1.5 items-center" dir="rtl">
+      {/* 3. Cajita de significado */}
+      <button
+        type="button"
+        onClick={() => {
+          sfx.click();
+          setShowMeaning((v) => !v);
+        }}
+        className="ui-press w-full rounded-full bg-[#F3E2C7] px-3 py-1 text-center text-sm font-semibold text-[#4A2B13] cursor-pointer"
+        title={nativeLang === 'en' ? 'Toggle meaning' : 'Mostrar / ocultar significado'}
+      >
+        {showMeaning ? (
+          <span dir="ltr">{meaningText}</span>
+        ) : (
+          <span className="font-arabic text-xs text-[#8a4f24]" dir="rtl">
+            🤔 معناها إيه؟
+          </span>
+        )}
+      </button>
+
+      {/* 4. Tres botones píldora puros en una sola fila */}
+      <div className="grid grid-cols-3 gap-1.5 w-full" dir="rtl">
         <button
           type="button"
           onClick={() => speakWord(1.0)}
-          className="ui-press flex flex-col items-center justify-center cursor-pointer"
-          title="اسمع (1.0x)"
+          className="ui-press h-9 rounded-full border-2 bg-[#FFD54F] border-[#B27416] text-[#4A2B13] flex items-center justify-center gap-0.5 text-[11px] font-bold font-arabic whitespace-nowrap cursor-pointer"
         >
-          <img
-            src="/assets/ui/btn_audio_normal.png"
-            alt="اسمع"
-            className="h-7 w-auto object-contain drop-shadow-sm pointer-events-none select-none"
-          />
-          <span className="font-arabic text-[9px] font-black text-[#3d2314] leading-none mt-0.5">
-            اسمع
-          </span>
+          🔊 اسمع
         </button>
 
         <button
           type="button"
           onClick={() => speakWord(0.75)}
-          className="ui-press flex flex-col items-center justify-center cursor-pointer"
-          title="بالراحة (0.75x)"
+          className="ui-press h-9 rounded-full border-2 bg-[#7CC6FE] border-[#256FA8] text-[#163B5C] flex items-center justify-center gap-0.5 text-[11px] font-bold font-arabic whitespace-nowrap cursor-pointer"
         >
-          <img
-            src="/assets/ui/btn_audio_slow.png"
-            alt="بالراحة"
-            className="h-7 w-auto object-contain drop-shadow-sm pointer-events-none select-none"
-          />
-          <span className="font-arabic text-[9px] font-black text-[#1d3f63] leading-none mt-0.5">
-            بالراحة
-          </span>
+          🐢 بالراحة
         </button>
 
         <button
           type="button"
           onClick={handleSave}
-          className="ui-press flex flex-col items-center justify-center cursor-pointer"
-          title={isSaved ? 'محفوظة' : 'احفظ'}
+          className={`ui-press h-9 rounded-full border-2 flex items-center justify-center gap-0.5 text-[11px] font-bold font-arabic whitespace-nowrap cursor-pointer ${
+            isSaved
+              ? 'bg-[#8CD858] border-[#3E7D22] text-[#1E4610]'
+              : 'bg-[#FFF3D6] border-[#A66A2C] text-[#4A2B13]'
+          }`}
         >
-          <img
-            src={isSaved ? '/assets/ui/btn_check.png' : '/assets/ui/icon_bookmark.png'}
-            alt={isSaved ? 'محفوظة' : 'احفظ'}
-            className="h-7 w-auto object-contain drop-shadow-sm pointer-events-none select-none"
-          />
-          <span
-            className={`font-arabic text-[9px] font-black leading-none mt-0.5 ${
-              isSaved ? 'text-[#2e7d32]' : 'text-[#8a4f24]'
-            }`}
-          >
-            {isSaved ? 'محفوظة' : 'احفظ'}
-          </span>
+          {isSaved ? '✓ محفوظة' : '⭐ احفظ'}
         </button>
       </div>
     </div>
