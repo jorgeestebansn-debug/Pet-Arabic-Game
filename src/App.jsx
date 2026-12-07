@@ -38,6 +38,7 @@ import ArabicText from './components/common/ArabicText';
 import FocusTimerOverlay from './components/FocusTimerOverlay';
 import SupermarketScene from './components/SupermarketScene';
 import FurnitureStoreScene from './components/FurnitureStoreScene';
+import LibraryScene from './components/locations/LibraryScene';
 import {
   ChatBubbleIcon,
   ChestIcon,
@@ -414,8 +415,58 @@ export default function App() {
             onOpenMarket={() =>
               switchSceneWithTransition('market', 'داخلين السوق...')
             }
+            onOpenLibrary={() =>
+              switchSceneWithTransition('library', 'داخلين المكتبة...')
+            }
             onClose={() => switchSceneWithTransition('house')}
           />
+        )}
+
+        {currentScene === 'library' && (
+          <>
+            <HudBar
+              gameState={gameState}
+              petSpecies={petSpecies}
+              onOpenSettings={() => {
+                setCurrentScene('house');
+                setActiveTab('settings');
+              }}
+              onToggleVoiceMute={() => {
+                sfx.click();
+                setGameState((prev) => ({
+                  ...prev,
+                  settings: {
+                    ...prev.settings,
+                    voiceMuted: !prev.settings?.voiceMuted,
+                  },
+                }));
+              }}
+              onOpenAvatar={() => {
+                setCurrentScene('house');
+                setPetSubTab('switch');
+                setActiveTab('pet');
+              }}
+            />
+            <LibraryScene
+              gameState={gameState}
+              onCompleteReading={(text) => {
+                setGameState((prev) => {
+                  const prevDone = prev.completedReadings || [];
+                  const isFirstTime = !prevDone.includes(text.id);
+                  if (!isFirstTime) return prev;
+                  return applyXpAndCoins(
+                    prev,
+                    text.coinReward || 15,
+                    text.xpReward || 20,
+                    {
+                      completedReadings: [...prevDone, text.id],
+                    }
+                  );
+                });
+              }}
+              onGoHome={() => switchSceneWithTransition('house')}
+            />
+          </>
         )}
 
         {currentScene === 'market' && (

@@ -7,11 +7,12 @@ import {
 import { getPetById } from '../data/pets';
 import { getAvailableChapterForNeighbor } from '../data/stories';
 import { sfx } from '../services/sfxService';
+import ArabicText from './common/ArabicText';
 
 const MAP_HOTSPOTS = [
   { id: 'home', labelAr: 'البيت', left: 50, top: 75, unlockLevel: 1, isHome: true },
   { id: 'ahwa', labelAr: 'القهوة', left: 79, top: 44, unlockLevel: 1, defaultNeighborId: 'cat' },
-  { id: 'florist', labelAr: 'العيادة', left: 21, top: 74, unlockLevel: 1, defaultNeighborId: 'rabbit' },
+  { id: 'florist', labelAr: 'المكتبة', translit: 'El-maktaba', es: 'Biblioteca', en: 'Library', left: 21, top: 74, unlockLevel: 1, defaultNeighborId: 'rabbit', isLibrary: true },
   { id: 'clothes', labelAr: 'محل الهدوم', left: 21, top: 44, unlockLevel: 2, defaultNeighborId: 'raccoon' },
   { id: 'souq', labelAr: 'السوق', left: 50, top: 17, unlockLevel: 2, defaultNeighborId: 'panda' },
   { id: 'midan', labelAr: 'الميدان', left: 50, top: 44, unlockLevel: 3, defaultNeighborId: 'penguin' },
@@ -24,6 +25,7 @@ export default function NeighborhoodModal({
   gameState,
   onStartStory,
   onOpenMarket,
+  onOpenLibrary,
   onClose,
 }) {
   const [selectedNeighbor, setSelectedNeighbor] = useState(null);
@@ -318,6 +320,10 @@ export default function NeighborhoodModal({
                     onOpenMarket?.();
                     return;
                   }
+                  if (spot.isLibrary && unlocked) {
+                    onOpenLibrary?.();
+                    return;
+                  }
                   if (!unlocked) {
                     showToast(`🔒 هيتفتح في مستوى ${spot.unlockLevel}!`);
                     return;
@@ -350,7 +356,19 @@ export default function NeighborhoodModal({
                       </div>
                     )}
                     <span className="mt-0.5 px-2 py-0.5 rounded-lg bg-[#FFF8EB]/95 border border-[#5C2E16] font-arabic font-black text-[10px] text-[#3d2314] shadow-sm whitespace-nowrap">
-                      {spot.isHome ? '🏠 البيت' : spot.labelAr}
+                      {spot.isLibrary ? (
+                        <ArabicText
+                          ar="المكتبة"
+                          translit="El-maktaba"
+                          es="Biblioteca"
+                          en="Library"
+                          variant="nav"
+                        />
+                      ) : spot.isHome ? (
+                        '🏠 البيت'
+                      ) : (
+                        spot.labelAr
+                      )}
                     </span>
                   </>
                 ) : (
