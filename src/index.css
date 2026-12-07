@@ -479,3 +479,10 @@
 .home-active-glow {
   filter: drop-shadow(0 0 10px rgba(132, 224, 96, 0.72)) drop-shadow(0 5px 8px rgba(45, 22, 8, 0.35));
 }
+
+.ui-press {
+  transition: transform 120ms ease-out, filter 120ms ease-out;
+}
+.ui-press:active:not(:disabled) {
+  transform: scale(0.93);
+}

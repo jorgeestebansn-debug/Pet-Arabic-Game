@@ -758,10 +758,10 @@ export default function App() {
               />
             </div>
 
-            {/* أزرار الجنب (Sprites) + الصاحب في النص */}
+            {/* أزرار الجنب (أيقونات نظيفة + نص ثلاثي اللغات) + الصاحب في النص */}
             <div className="relative flex items-end justify-center pb-5 pointer-events-none">
               {/* العمود الشمال: المهام • تعلم (الحي/المكتبة) • السوق */}
-              <div className="absolute left-1 bottom-8 flex flex-col gap-2 items-center z-30 pointer-events-auto">
+              <div className="absolute left-1 bottom-10 flex flex-col gap-2 items-center z-30 pointer-events-auto">
                 <button
                   type="button"
                   onClick={() => {
@@ -769,13 +769,19 @@ export default function App() {
                     setMissionsInitialSubTab('missions');
                     setActiveTab('missions');
                   }}
-                  className="btn-cozy-bounce relative w-[66px] h-[78px] cursor-pointer drop-shadow-md"
-                  title="المهام • Missions"
+                  className="ui-press relative cozy-card w-[70px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer drop-shadow-md"
                 >
                   <img
-                    src="/assets/ui/missions_btn.png"
-                    alt="المهام Missions"
-                    className="w-full h-full object-contain pointer-events-none select-none"
+                    src="/assets/ui/side_missions.png"
+                    alt="المهام"
+                    className="w-8 h-8 object-contain pointer-events-none select-none"
+                  />
+                  <ArabicText
+                    ar="المهام"
+                    translit="El-maham"
+                    es="Misiones"
+                    en="Missions"
+                    variant="nav"
                   />
                 </button>
 
@@ -785,13 +791,19 @@ export default function App() {
                     sfx.click();
                     switchSceneWithTransition('neighborhood');
                   }}
-                  className="btn-cozy-bounce relative w-[66px] h-[78px] cursor-pointer drop-shadow-md"
-                  title="تعلم في الحي والمكتبة • Learn"
+                  className="ui-press relative cozy-card w-[70px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer drop-shadow-md"
                 >
                   <img
-                    src="/assets/ui/learn_btn.png"
-                    alt="تعلم Learn"
-                    className="w-full h-full object-contain pointer-events-none select-none"
+                    src="/assets/ui/side_learn.png"
+                    alt="تعلم"
+                    className="w-8 h-8 object-contain pointer-events-none select-none"
+                  />
+                  <ArabicText
+                    ar="الحي"
+                    translit="El-hayy"
+                    es="Barrio"
+                    en="Town"
+                    variant="nav"
                   />
                 </button>
 
@@ -801,13 +813,19 @@ export default function App() {
                     sfx.click();
                     switchSceneWithTransition('market', 'داخلين السوق...');
                   }}
-                  className="btn-cozy-bounce relative w-[66px] h-[78px] cursor-pointer drop-shadow-md"
-                  title="السوق • Market"
+                  className="ui-press relative cozy-card w-[70px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer drop-shadow-md"
                 >
                   <img
-                    src="/assets/ui/market_btn.png"
-                    alt="السوق Market"
-                    className="w-full h-full object-contain pointer-events-none select-none"
+                    src="/assets/ui/side_market.png"
+                    alt="السوق"
+                    className="w-8 h-8 object-contain pointer-events-none select-none"
+                  />
+                  <ArabicText
+                    ar="السوق"
+                    translit="Es-soo'"
+                    es="Mercado"
+                    en="Market"
+                    variant="nav"
                   />
                 </button>
               </div>
@@ -815,7 +833,7 @@ export default function App() {
               {/* الصاحب بيتحرك بحرية جوه HouseScene */}
               <div className="w-36 h-36 sm:w-40 sm:h-40 pointer-events-none" />
 
-              {/* اليمين: عادات (Habits) مع اهتزاز خفيف لو في عادات */}
+              {/* اليمين: عادات (Habits) */}
               <button
                 type="button"
                 onClick={() => {
@@ -823,17 +841,30 @@ export default function App() {
                   setMissionsInitialSubTab('habits');
                   setActiveTab('missions');
                 }}
-                className={`btn-cozy-bounce pointer-events-auto absolute right-1 bottom-10 z-30 w-[68px] h-[78px] cursor-pointer drop-shadow-md ${
+                className={`ui-press pointer-events-auto absolute right-1 bottom-12 z-30 cozy-card w-[70px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer drop-shadow-md ${
                   (gameState.habits || []).some((h) => !h.completedToday)
                     ? 'idle-wiggle'
                     : ''
                 }`}
-                title="عادات اليوم والتركيز • Habits"
               >
+                {(gameState.habits || []).some((h) => !h.completedToday) && (
+                  <img
+                    src="/assets/ui/badge_dot.png"
+                    alt=""
+                    className="w-4 h-4 absolute -top-1 -right-1 pointer-events-none select-none"
+                  />
+                )}
                 <img
-                  src="/assets/ui/habits_btn.png"
-                  alt="عادات Habits"
-                  className="w-full h-full object-contain pointer-events-none select-none"
+                  src="/assets/ui/side_habits.png"
+                  alt="عادات"
+                  className="w-8 h-8 object-contain pointer-events-none select-none"
+                />
+                <ArabicText
+                  ar="عادات"
+                  translit="Adat"
+                  es="Hábitos"
+                  en="Habits"
+                  variant="nav"
                 />
               </button>
             </div>
@@ -1135,44 +1166,73 @@ export default function App() {
           </div>
         )}
 
-        {/* الشريط السفلي الجديد بالسبرايتات: البيت • ديكور • كلمات • حيواني • دولابي */}
+        {/* الشريط السفلي: البيت • زينة • كلماتي • صحبي • دولابي */}
         {activeTab !== 'inventory' && activeTab !== 'decor' && (
-          <nav className="absolute bottom-2 inset-x-2 z-40 flex justify-around items-end gap-0.5 select-none pointer-events-auto">
-            {[
-              { id: 'home', sprite: '/assets/ui/home_active_btn.png', alt: 'البيت Home', isHome: true },
-              { id: 'decor', sprite: '/assets/ui/decor_btn.png', alt: 'ديكور Decor' },
-              { id: 'vocab', sprite: '/assets/ui/words_btn.png', alt: 'كلمات Words', wiggle: savedVocabCount > 0 },
-              { id: 'pet', sprite: '/assets/ui/pet_btn.png', alt: 'حيواني Pet' },
-              { id: 'inventory', sprite: '/assets/ui/closet_btn.png', alt: 'دولابي Closet' },
-            ].map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    setActiveTab(tab.id);
-                  }}
-                  className={`btn-cozy-bounce relative flex items-center justify-center cursor-pointer transition-transform ${
-                    tab.isHome
-                      ? isActive
-                        ? 'w-[22%] max-w-[88px] -translate-y-1.5 scale-105 home-active-glow'
-                        : 'w-[20%] max-w-[78px] drop-shadow-md opacity-90'
-                      : isActive
-                        ? 'w-[20%] max-w-[78px] -translate-y-1.5 scale-105 drop-shadow-lg brightness-105'
-                        : 'w-[19%] max-w-[74px] drop-shadow-md'
-                  } ${tab.wiggle && !isActive ? 'idle-wiggle' : ''}`}
-                  title={tab.alt}
-                >
-                  <img
-                    src={tab.sprite}
-                    alt={tab.alt}
-                    className="w-full h-auto object-contain pointer-events-none select-none"
-                  />
-                </button>
-              );
-            })}
+          <nav className="absolute bottom-2 inset-x-2 z-40 select-none pointer-events-auto">
+            {/* Hojitas decorativas en las esquinas del dock */}
+            <img
+              src="/assets/ui/deco_leaves.png"
+              alt=""
+              className="w-10 h-8 object-contain absolute -left-2 -bottom-1 pointer-events-none select-none z-0 opacity-90"
+            />
+            <img
+              src="/assets/ui/deco_leaves.png"
+              alt=""
+              className="w-10 h-8 object-contain absolute -right-2 -bottom-1 -scale-x-100 pointer-events-none select-none z-0 opacity-90"
+            />
+
+            <div
+              className="relative z-10 grid grid-cols-5 px-1.5 py-1.5 items-end bg-no-repeat bg-center drop-shadow-lg"
+              style={{
+                backgroundImage: "url('/assets/ui/nav_dock_bg.png')",
+                backgroundSize: '100% 100%',
+              }}
+            >
+              {[
+                { id: 'home', spriteKey: 'home', ar: 'البيت', translit: 'El-beit', es: 'Casa', en: 'Home' },
+                { id: 'decor', spriteKey: 'decor', ar: 'زينة', translit: 'Zeena', es: 'Decor', en: 'Decor' },
+                { id: 'vocab', spriteKey: 'words', ar: 'كلماتي', translit: 'Kelmati', es: 'Palabras', en: 'Words', badge: savedVocabCount },
+                { id: 'pet', spriteKey: 'pet', ar: 'صحبي', translit: 'Sohabi', es: 'Mascota', en: 'Pet' },
+                { id: 'inventory', spriteKey: 'closet', ar: 'دولابي', translit: 'Dolabi', es: 'Armario', en: 'Closet' },
+              ].map((tab) => {
+                const isActive = activeTab === tab.id;
+                const iconSrc = isActive
+                  ? `/assets/ui/nav_${tab.spriteKey}_active.png`
+                  : `/assets/ui/nav_${tab.spriteKey}_inactive.png`;
+
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      setActiveTab(tab.id);
+                    }}
+                    className={`ui-press relative flex flex-col items-center justify-center cursor-pointer transition-transform ${
+                      isActive ? '-translate-y-1.5 scale-105 home-active-glow' : ''
+                    } ${tab.badge > 0 && !isActive ? 'idle-wiggle' : ''}`}
+                  >
+                    {tab.badge > 0 && (
+                      <span className="min-w-4 h-4 px-1 rounded-full bg-[#e53935] border border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute -top-1 right-1 shadow-sm z-20">
+                        {tab.badge > 99 ? '99+' : tab.badge}
+                      </span>
+                    )}
+                    <img
+                      src={iconSrc}
+                      alt={tab.ar}
+                      className="w-10 h-9 object-contain pointer-events-none select-none"
+                    />
+                    <ArabicText
+                      ar={tab.ar}
+                      translit={tab.translit}
+                      es={tab.es}
+                      en={tab.en}
+                      variant="nav"
+                    />
+                  </button>
+                );
+              })}
+            </div>
           </nav>
         )}
           </>

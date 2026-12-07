@@ -64,10 +64,14 @@ export default function HudBar({
               sfx.click();
               onOpenShop?.();
             }}
-            className="cozy-pill pl-1 pr-1.5 py-0.5 flex items-center gap-1 cursor-pointer active:translate-y-0.5"
+            className="ui-press cozy-pill pl-1 pr-1.5 py-0.5 flex items-center gap-1 cursor-pointer"
             title="جنيه"
           >
-            <CoinIcon className="w-6 h-6 -ml-0.5 shrink-0" />
+            <img
+              src="/assets/ui/hud_coin.png"
+              alt="Coins"
+              className="w-6 h-6 -ml-0.5 object-contain shrink-0 pointer-events-none select-none"
+            />
             <span className="font-display font-bold text-sm text-[#3d2314]">
               {gameState.coins}
             </span>
@@ -82,10 +86,14 @@ export default function HudBar({
               sfx.click();
               setShowNeedsPopover((v) => !v);
             }}
-            className="cozy-pill pl-1 pr-1.5 py-0.5 flex items-center gap-1 cursor-pointer active:translate-y-0.5"
+            className="ui-press cozy-pill pl-1 pr-1.5 py-0.5 flex items-center gap-1 cursor-pointer"
             title="الحالة"
           >
-            <HeartIcon className="w-6 h-6 -ml-0.5 shrink-0" />
+            <img
+              src="/assets/ui/hud_heart.png"
+              alt="Hearts"
+              className="w-6 h-6 -ml-0.5 object-contain shrink-0 pointer-events-none select-none"
+            />
             <span className="font-display font-bold text-sm text-[#3d2314]">
               {heartsScore}
             </span>
@@ -114,11 +122,11 @@ export default function HudBar({
               sfx.click();
               onOpenSettings?.();
             }}
-            className="btn-cozy-bounce w-10 h-10 flex items-center justify-center p-0 shrink-0 cursor-pointer drop-shadow-md"
+            className="ui-press w-10 h-10 flex items-center justify-center p-0 shrink-0 cursor-pointer drop-shadow-md"
             title="إعدادات"
           >
             <img
-              src="/assets/ui/settings_btn.png"
+              src="/assets/ui/btn_settings.png"
               alt="إعدادات"
               className="w-10 h-10 object-contain pointer-events-none select-none"
             />

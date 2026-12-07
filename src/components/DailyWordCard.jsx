@@ -82,21 +82,20 @@ export default function DailyWordCard({
   const meaningText = nativeLang === 'en' ? word.en : word.es;
 
   return (
-    <div className="pointer-events-auto w-[224px] sm:w-[236px] max-w-[65%] bg-[#FFFDF5]/95 border-[2.5px] border-[#5C2E16] rounded-2xl shadow-[0_4px_0_rgba(92,46,22,0.22)] px-2.5 py-2 relative z-20">
+    <div
+      className="pointer-events-auto relative z-20 w-[228px] sm:w-[244px] max-w-[66%] px-3.5 pt-4 pb-3 bg-no-repeat bg-center drop-shadow-md"
+      style={{
+        backgroundImage: "url('/assets/ui/panel_word_of_day.png')",
+        backgroundSize: '100% 100%',
+      }}
+    >
       {/* Encabezado: كلمة اليوم */}
-      <div className="flex items-center justify-between gap-1 pb-1 border-b border-[#ead8bc]">
-        <div className="flex items-center gap-1 min-w-0">
-          <img
-            src="/assets/ui/word_of_day_bookmark.png"
-            alt=""
-            className="w-4 h-5 object-contain shrink-0 pointer-events-none select-none"
-          />
-          <span className="text-[10px] font-black text-[#8a4f24] leading-tight truncate">
-            {nativeLang === 'en'
-              ? 'كلمة اليوم · Word of the Day'
-              : 'كلمة اليوم · Palabra del día'}
-          </span>
-        </div>
+      <div className="flex items-center justify-between gap-1 pl-5 pr-1">
+        <span className="text-[10px] font-black text-[#8a4f24] leading-tight truncate">
+          {nativeLang === 'en'
+            ? 'كلمة اليوم · Word of the Day'
+            : 'كلمة اليوم · Palabra del día'}
+        </span>
         {justClaimedToast && (
           <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-[#e8f5e9] text-[#2e7d32] shrink-0 animate-bounce">
             +5🪙 +10XP
@@ -105,7 +104,7 @@ export default function DailyWordCard({
       </div>
 
       {/* Cuerpo de la palabra: 3 capas sincronizadas */}
-      <div className="mt-1.5 text-center space-y-0.5">
+      <div className="mt-1 text-center space-y-0.5">
         <p
           className="font-arabic font-black text-xl text-[#3d2314] leading-snug"
           dir="rtl"
@@ -125,7 +124,7 @@ export default function DailyWordCard({
             sfx.click();
             setShowMeaning((v) => !v);
           }}
-          className="mt-1 w-full px-2 py-1 rounded-xl bg-[#f7ead4] border border-[#dfc19a] text-xs font-extrabold text-[#4a2810] transition active:scale-[0.99] cursor-pointer"
+          className="ui-press mt-1 w-full px-2 py-1 rounded-full bg-[#f5dfc0]/85 border border-[#d6b180] text-xs font-extrabold text-[#4a2810] cursor-pointer"
           title={nativeLang === 'en' ? 'Toggle meaning' : 'Mostrar / ocultar significado'}
         >
           {showMeaning ? (
@@ -138,34 +137,58 @@ export default function DailyWordCard({
         </button>
       </div>
 
-      {/* Botones inferiores compactos en una sola fila */}
-      <div className="mt-2 grid grid-cols-3 gap-1" dir="rtl">
+      {/* Botones inferiores con sprites glossy (1.0x, 0.75x, Guardar) */}
+      <div className="mt-2 grid grid-cols-3 gap-1.5 items-center" dir="rtl">
         <button
           type="button"
           onClick={() => speakWord(1.0)}
-          className="btn-cozy-bounce py-1 px-1 rounded-xl bg-[#ffd04d] border-[1.5px] border-[#8a5a18] text-[#3d2314] font-arabic font-black text-[10px] leading-tight shadow-sm cursor-pointer"
+          className="ui-press flex flex-col items-center justify-center cursor-pointer"
+          title="اسمع (1.0x)"
         >
-          🔊 اسمع
+          <img
+            src="/assets/ui/btn_audio_normal.png"
+            alt="اسمع"
+            className="h-7 w-auto object-contain drop-shadow-sm pointer-events-none select-none"
+          />
+          <span className="font-arabic text-[9px] font-black text-[#3d2314] leading-none mt-0.5">
+            اسمع
+          </span>
         </button>
 
         <button
           type="button"
           onClick={() => speakWord(0.75)}
-          className="btn-cozy-bounce py-1 px-1 rounded-xl bg-[#cfe8ff] border-[1.5px] border-[#4b80b5] text-[#1d3f63] font-arabic font-black text-[10px] leading-tight shadow-sm cursor-pointer"
+          className="ui-press flex flex-col items-center justify-center cursor-pointer"
+          title="بالراحة (0.75x)"
         >
-          🐢 بالراحة
+          <img
+            src="/assets/ui/btn_audio_slow.png"
+            alt="بالراحة"
+            className="h-7 w-auto object-contain drop-shadow-sm pointer-events-none select-none"
+          />
+          <span className="font-arabic text-[9px] font-black text-[#1d3f63] leading-none mt-0.5">
+            بالراحة
+          </span>
         </button>
 
         <button
           type="button"
           onClick={handleSave}
-          className={`btn-cozy-bounce py-1 px-1 rounded-xl border-[1.5px] font-arabic font-black text-[10px] leading-tight shadow-sm cursor-pointer ${
-            isSaved
-              ? 'bg-[#e8f5e9] border-[#4caf50] text-[#2e7d32]'
-              : 'bg-[#f5e3c6] border-[#9c6b3b] text-[#4a2810]'
-          }`}
+          className="ui-press flex flex-col items-center justify-center cursor-pointer"
+          title={isSaved ? 'محفوظة' : 'احفظ'}
         >
-          {isSaved ? '✅ محفوظة' : '⭐ احفظ'}
+          <img
+            src={isSaved ? '/assets/ui/btn_check.png' : '/assets/ui/icon_bookmark.png'}
+            alt={isSaved ? 'محفوظة' : 'احفظ'}
+            className="h-7 w-auto object-contain drop-shadow-sm pointer-events-none select-none"
+          />
+          <span
+            className={`font-arabic text-[9px] font-black leading-none mt-0.5 ${
+              isSaved ? 'text-[#2e7d32]' : 'text-[#8a4f24]'
+            }`}
+          >
+            {isSaved ? 'محفوظة' : 'احفظ'}
+          </span>
         </button>
       </div>
     </div>
