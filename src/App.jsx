@@ -789,26 +789,14 @@ export default function App() {
                     sfx.click();
                     switchSceneWithTransition('neighborhood');
                   }}
-                  className="ui-press relative w-[66px] h-[80px] cursor-pointer drop-shadow-md"
+                  className="ui-press relative w-[68px] h-[74px] cursor-pointer drop-shadow-md"
                   title="الحي • Town"
                 >
                   <img
                     src="/assets/ui/side_card_town.png"
-                    alt="الحي Town"
+                    alt="الحي El-haay Town"
                     className="w-full h-full object-contain pointer-events-none select-none"
                   />
-                  <div
-                    style={{ bottom: '12%', left: '8%', right: '8%' }}
-                    className="absolute flex items-center justify-center pointer-events-none"
-                  >
-                    <ArabicText
-                      ar="الحي"
-                      translit="El-hayy"
-                      es="Barrio"
-                      en="Town"
-                      variant="nav"
-                    />
-                  </div>
                 </button>
 
                 <button
@@ -839,20 +827,13 @@ export default function App() {
                   setMissionsInitialSubTab('habits');
                   setActiveTab('missions');
                 }}
-                className={`ui-press pointer-events-auto absolute right-1 bottom-12 z-30 w-[66px] h-[80px] cursor-pointer drop-shadow-md ${
+                className={`ui-press pointer-events-auto absolute right-1 bottom-12 z-30 w-[68px] h-[80px] cursor-pointer drop-shadow-md ${
                   (gameState.habits || []).some((h) => !h.completedToday)
                     ? 'idle-wiggle'
                     : ''
                 }`}
                 title="عادات • Habits"
               >
-                {(gameState.habits || []).some((h) => !h.completedToday) && (
-                  <img
-                    src="/assets/ui/badge_dot.png"
-                    alt=""
-                    className="w-4 h-4 absolute top-0 right-0 pointer-events-none select-none z-10"
-                  />
-                )}
                 <img
                   src="/assets/ui/side_card_habits.png"
                   alt="عادات Habits"
