@@ -1,5 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import dailyWords from '../data/dailyWords.json';
+import {
+  DICTIONARY_CATEGORIES,
+  DICTIONARY_CATEGORY_MAP,
+} from '../data/dictionaryCategories';
 import { useLanguage } from '../context/LanguageContext';
 import ArabicText from './common/ArabicText';
 import { audioService } from '../services/audioService';
@@ -29,7 +33,9 @@ export default function SavedVocabModal({
   const [filter, setFilter] = useState('all'); // 'all' | 'new' | 'mastered'
   const [search, setSearch] = useState('');
   const [dictSearch, setDictSearch] = useState('');
+  const [dictCategory, setDictCategory] = useState('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const dictScrollRef = useRef(null);
 
   const words = gameState.savedVocabulary || [];
 
@@ -57,17 +63,35 @@ export default function SavedVocabModal({
     });
   }, [words, filter, search]);
 
+  const categoryCounts = useMemo(() => {
+    const counts = { all: dailyWords.length };
+    dailyWords.forEach((w) => {
+      const cat = w.category || 'general';
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+    return counts;
+  }, []);
+
+  const visibleCategories = useMemo(
+    () => DICTIONARY_CATEGORIES.filter((c) => (categoryCounts[c.id] || 0) > 0),
+    [categoryCounts]
+  );
+
   const filteredDict = useMemo(() => {
     const q = normalizeArabicForSearch(dictSearch);
-    if (!q) return dailyWords;
-    return dailyWords.filter(
-      (w) =>
+    return dailyWords.filter((w) => {
+      if (dictCategory !== 'all' && (w.category || 'general') !== dictCategory) {
+        return false;
+      }
+      if (!q) return true;
+      return (
         normalizeArabicForSearch(w.ar).includes(q) ||
         (w.translit || '').toLowerCase().includes(q) ||
         (w.es || '').toLowerCase().includes(q) ||
         (w.en || '').toLowerCase().includes(q)
-    );
-  }, [dictSearch]);
+      );
+    });
+  }, [dictSearch, dictCategory]);
 
   const visibleDict = useMemo(
     () => filteredDict.slice(0, visibleCount),
@@ -407,9 +431,13 @@ export default function SavedVocabModal({
 
       {/* PESTAÑA 2: DICCIONARIO COMPLETO (القاموس) */}
       {activeSubTab === 'dictionary' && (
-        <div className="flex-1 min-h-0 overflow-y-auto flex flex-col" dir="rtl">
-          {/* Buscador fijo arriba (sticky top-0) */}
-          <div className="sticky top-0 z-10 px-3 py-2 bg-[#f8e7ce] border-b border-[#e5c9a4] space-y-1">
+        <div
+          ref={dictScrollRef}
+          className="flex-1 min-h-0 overflow-y-auto flex flex-col"
+          dir="rtl"
+        >
+          {/* Buscador + barra horizontal de secciones fijos arriba (sticky top-0) */}
+          <div className="sticky top-0 z-10 px-3 py-2 bg-[#f8e7ce] border-b border-[#e5c9a4] space-y-1.5">
             <div className="relative">
               <input
                 type="text"
@@ -440,6 +468,39 @@ export default function SavedVocabModal({
                 </button>
               )}
             </div>
+
+            {/* Barra horizontal desplazable de categorías temáticas */}
+            <div className="overflow-x-auto flex items-center gap-1.5 pb-0.5 no-scrollbar">
+              {visibleCategories.map((cat) => {
+                const isActive = dictCategory === cat.id;
+                const count = categoryCounts[cat.id] || 0;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      setDictCategory(cat.id);
+                      setVisibleCount(PAGE_SIZE);
+                      dictScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className={`cozy-btn px-2.5 py-1 rounded-xl shrink-0 flex items-center gap-1 ${
+                      isActive ? 'cozy-btn-yellow' : 'bg-[#fffaf0]'
+                    }`}
+                  >
+                    <span className="text-xs leading-none">{cat.icon}</span>
+                    <ArabicText
+                      ar={`${cat.ar} (${count})`}
+                      translit={cat.translit}
+                      es={cat.es}
+                      en={cat.en}
+                      variant="tab"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="flex items-center justify-between text-[10px] font-bold text-[#7a4b26]">
               <span>{filteredDict.length} كلمة</span>
               <span dir="ltr">
@@ -468,6 +529,7 @@ export default function SavedVocabModal({
                   const isSaved = savedSet.has(entry.ar) || savedSet.has(wordId);
                   const meaning =
                     nativeLang === 'en' ? entry.en || entry.es : entry.es || entry.en;
+                  const catInfo = DICTIONARY_CATEGORY_MAP[entry.category || 'general'];
 
                   return (
                     <div
@@ -475,12 +537,19 @@ export default function SavedVocabModal({
                       className="p-2.5 rounded-2xl border-2 bg-[#fffdf8] border-[#dfc19a] flex items-center justify-between gap-2"
                     >
                       <div className="min-w-0 flex-1">
-                        <p
-                          className="font-arabic font-black text-base text-[#3d2314] leading-snug"
-                          dir="rtl"
-                        >
-                          {entry.ar}
-                        </p>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <p
+                            className="font-arabic font-black text-base text-[#3d2314] leading-snug"
+                            dir="rtl"
+                          >
+                            {entry.ar}
+                          </p>
+                          {dictCategory === 'all' && catInfo && (
+                            <span className="px-1.5 py-0.5 rounded-full bg-[#f7ead4] border border-[#e5c9a4] text-[9px] font-bold text-[#7a4b26]">
+                              {catInfo.icon} {nativeLang === 'en' ? catInfo.en : catInfo.es}
+                            </span>
+                          )}
+                        </div>
                         <p
                           className="text-xs italic font-bold text-[#9c5a25] leading-tight"
                           dir="ltr"

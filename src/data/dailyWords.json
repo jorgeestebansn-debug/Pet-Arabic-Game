@@ -4,2127 +4,2431 @@
     "ar": "ثاني",
     "translit": "Thani",
     "es": "Otra vez",
-    "en": "Again"
+    "en": "Again",
+    "category": "expressions"
   },
   {
     "id": "w_002",
     "ar": "تملي",
     "translit": "Tamalli",
     "es": "Siempre",
-    "en": "Always"
+    "en": "Always",
+    "category": "time_numbers"
   },
   {
     "id": "w_003",
     "ar": "إتغاظ",
     "translit": "Itghaz",
     "es": "Enojado",
-    "en": "Angry"
+    "en": "Angry",
+    "category": "adjectives"
   },
   {
     "id": "w_004",
     "ar": "جاوب",
     "translit": "Gawib",
     "es": "Respuesta",
-    "en": "Answer"
+    "en": "Answer",
+    "category": "verbs"
   },
   {
     "id": "w_005",
     "ar": "بتنجان",
     "translit": "Bitingan",
     "es": "Berenjena",
-    "en": "Aubergine"
+    "en": "Aubergine",
+    "category": "food"
   },
   {
     "id": "w_006",
     "ar": "طنط",
     "translit": "Tant",
     "es": "Tía",
-    "en": "Aunt"
+    "en": "Aunt",
+    "category": "people"
   },
   {
     "id": "w_007",
     "ar": "مولود",
     "translit": "Mawlood",
     "es": "Bebé",
-    "en": "Baby"
+    "en": "Baby",
+    "category": "people"
   },
   {
     "id": "w_008",
     "ar": "وراني",
     "translit": "Warrani",
     "es": "Espalda",
-    "en": "Back"
+    "en": "Back",
+    "category": "people"
   },
   {
     "id": "w_009",
     "ar": "وحش",
     "translit": "Wihish",
     "es": "Malo",
-    "en": "Bad"
+    "en": "Bad",
+    "category": "adjectives"
   },
   {
     "id": "w_010",
     "ar": "سبت",
     "translit": "Sabat",
     "es": "Canasta",
-    "en": "Basket"
+    "en": "Basket",
+    "category": "home"
   },
   {
     "id": "w_011",
     "ar": "إزازة",
     "translit": "Izaza",
     "es": "Botella",
-    "en": "Bottle"
+    "en": "Bottle",
+    "category": "food"
   },
   {
     "id": "w_012",
     "ar": "عيش بلدي",
     "translit": "'eesh baladi",
     "es": "Pan",
-    "en": "Bread"
+    "en": "Bread",
+    "category": "food"
   },
   {
     "id": "w_013",
     "ar": "فطار",
     "translit": "Fitar",
     "es": "Desayuno",
-    "en": "Breakfast"
+    "en": "Breakfast",
+    "category": "food"
   },
   {
     "id": "w_014",
     "ar": "كبري",
     "translit": "Kubri",
     "es": "Puente",
-    "en": "Bridge"
+    "en": "Bridge",
+    "category": "places"
   },
   {
     "id": "w_015",
     "ar": "بص",
     "translit": "Bass",
     "es": "Autobús",
-    "en": "Bus"
+    "en": "Bus",
+    "category": "places"
   },
   {
     "id": "w_016",
     "ar": "إبل",
     "translit": "Ibil",
     "es": "Camello",
-    "en": "Camel"
+    "en": "Camel",
+    "category": "general"
   },
   {
     "id": "w_017",
     "ar": "عربية",
     "translit": "'arabiya",
     "es": "Coche",
-    "en": "Car"
+    "en": "Car",
+    "category": "places"
   },
   {
     "id": "w_018",
     "ar": "مشاية",
     "translit": "Mashshaya",
     "es": "Alfombra",
-    "en": "Carpet"
+    "en": "Carpet",
+    "category": "home"
   },
   {
     "id": "w_019",
     "ar": "رخص",
     "translit": "Rikhis",
     "es": "Barato",
-    "en": "Cheap"
+    "en": "Cheap",
+    "category": "adjectives"
   },
   {
     "id": "w_020",
     "ar": "فرخة",
     "translit": "Farkha",
     "es": "Pollo",
-    "en": "Chicken"
+    "en": "Chicken",
+    "category": "food"
   },
   {
     "id": "w_021",
     "ar": "نضف",
     "translit": "Nidif",
     "es": "Limpio",
-    "en": "Clean"
+    "en": "Clean",
+    "category": "adjectives"
   },
   {
     "id": "w_022",
     "ar": "هدوم",
     "translit": "Hudoom",
     "es": "Ropa",
-    "en": "Clothes"
+    "en": "Clothes",
+    "category": "general"
   },
   {
     "id": "w_023",
     "ar": "بلطو",
     "translit": "Baltw",
     "es": "Abrigo",
-    "en": "Coat"
+    "en": "Coat",
+    "category": "general"
   },
   {
     "id": "w_024",
     "ar": "بن",
     "translit": "Bunn",
     "es": "Café",
-    "en": "Coffee"
+    "en": "Coffee",
+    "category": "food"
   },
   {
     "id": "w_025",
     "ar": "سقع",
     "translit": "Siqi'",
     "es": "Frío",
-    "en": "Cold"
+    "en": "Cold",
+    "category": "adjectives"
   },
   {
     "id": "w_026",
     "ar": "جه",
     "translit": "Gih",
     "es": "Venir",
-    "en": "Come"
+    "en": "Come",
+    "category": "verbs"
   },
   {
     "id": "w_027",
     "ar": "أجل",
     "translit": "Agal",
     "es": "Dátil",
-    "en": "Date"
+    "en": "Date",
+    "category": "food"
   },
   {
     "id": "w_028",
     "ar": "هجر",
     "translit": "Hagar",
     "es": "Desierto",
-    "en": "Desert"
+    "en": "Desert",
+    "category": "places"
   },
   {
     "id": "w_029",
     "ar": "ميا ة صرف",
     "translit": "Maya sarf",
     "es": "Sucio",
-    "en": "Dirty"
+    "en": "Dirty",
+    "category": "adjectives"
   },
   {
     "id": "w_030",
     "ar": "جرع",
     "translit": "Gara'",
     "es": "Bebida",
-    "en": "Drink"
+    "en": "Drink",
+    "category": "verbs"
   },
   {
     "id": "w_031",
     "ar": "سواق",
     "translit": "Sawwaq",
     "es": "Conductor",
-    "en": "Driver"
+    "en": "Driver",
+    "category": "people"
   },
   {
     "id": "w_032",
     "ar": "ودن",
     "translit": "Widn",
     "es": "Oreja",
-    "en": "Ear"
+    "en": "Ear",
+    "category": "people"
   },
   {
     "id": "w_033",
     "ar": "بدري",
     "translit": "Badri",
     "es": "Temprano",
-    "en": "Early"
+    "en": "Early",
+    "category": "time_numbers"
   },
   {
     "id": "w_034",
     "ar": "كل",
     "translit": "Kal",
     "es": "Comer",
-    "en": "Eat"
+    "en": "Eat",
+    "category": "verbs"
   },
   {
     "id": "w_035",
     "ar": "غلي",
     "translit": "Ghili",
     "es": "Caro",
-    "en": "Expensive"
+    "en": "Expensive",
+    "category": "adjectives"
   },
   {
     "id": "w_036",
     "ar": "خد با له من",
     "translit": "Khad bal-uh min",
     "es": "Ojo",
-    "en": "Eye"
+    "en": "Eye",
+    "category": "people"
   },
   {
     "id": "w_037",
     "ar": "وش",
     "translit": "Wishsh",
     "es": "Cara",
-    "en": "Face"
+    "en": "Face",
+    "category": "people"
   },
   {
     "id": "w_038",
     "ar": "عيلة",
     "translit": "'ayla",
     "es": "Familia",
-    "en": "Family"
+    "en": "Family",
+    "category": "people"
   },
   {
     "id": "w_039",
     "ar": "مقدم",
     "translit": "Mu'addim",
     "es": "Rápido",
-    "en": "Fast"
+    "en": "Fast",
+    "category": "adjectives"
   },
   {
     "id": "w_040",
     "ar": "ليقي",
     "translit": "Leeqi",
     "es": "Encontrar",
-    "en": "Find"
+    "en": "Find",
+    "category": "verbs"
   },
   {
     "id": "w_041",
     "ar": "والع",
     "translit": "Wali'",
     "es": "Fuego",
-    "en": "Fire"
+    "en": "Fire",
+    "category": "general"
   },
   {
     "id": "w_042",
     "ar": "صاد",
     "translit": "Sad",
     "es": "Pescado",
-    "en": "Fish"
+    "en": "Fish",
+    "category": "food"
   },
   {
     "id": "w_043",
     "ar": "أكل",
     "translit": "Akl",
     "es": "Comida",
-    "en": "Food"
+    "en": "Food",
+    "category": "food"
   },
   {
     "id": "w_044",
     "ar": "نسي",
     "translit": "Nisi",
     "es": "Olvidar",
-    "en": "Forget"
+    "en": "Forget",
+    "category": "verbs"
   },
   {
     "id": "w_045",
     "ar": "فضي",
     "translit": "Fidi",
     "es": "Gratis",
-    "en": "Free"
+    "en": "Free",
+    "category": "adjectives"
   },
   {
     "id": "w_046",
     "ar": "طازة",
     "translit": "Taza",
     "es": "Fresco",
-    "en": "Fresh"
+    "en": "Fresh",
+    "category": "adjectives"
   },
   {
     "id": "w_047",
     "ar": "د مه خفيف",
     "translit": "Damm-uh khafeef",
     "es": "Gracioso",
-    "en": "Funny"
+    "en": "Funny",
+    "category": "adjectives"
   },
   {
     "id": "w_048",
     "ar": "بقشيش",
     "translit": "Ba'sheesh",
     "es": "Regalo",
-    "en": "Gift"
+    "en": "Gift",
+    "category": "general"
   },
   {
     "id": "w_049",
     "ar": "إدى",
     "translit": "Idda",
     "es": "Dar",
-    "en": "Give"
+    "en": "Give",
+    "category": "verbs"
   },
   {
     "id": "w_050",
     "ar": "إزاز",
     "translit": "Izaz",
     "es": "Vaso",
-    "en": "Glass"
+    "en": "Glass",
+    "category": "food"
   },
   {
     "id": "w_051",
     "ar": "نضارة",
     "translit": "Naddara",
     "es": "Lentes",
-    "en": "Glasses"
+    "en": "Glasses",
+    "category": "general"
   },
   {
     "id": "w_052",
     "ar": "راح",
     "translit": "Rah",
     "es": "Ir",
-    "en": "Go"
+    "en": "Go",
+    "category": "verbs"
   },
   {
     "id": "w_053",
     "ar": "كويس",
     "translit": "Kuwayis",
     "es": "Bueno",
-    "en": "Good"
+    "en": "Good",
+    "category": "adjectives"
   },
   {
     "id": "w_054",
     "ar": "زيتي",
     "translit": "Zeeti",
     "es": "Verde",
-    "en": "Green"
+    "en": "Green",
+    "category": "adjectives"
   },
   {
     "id": "w_055",
     "ar": "إيد",
     "translit": "Iyd",
     "es": "Mano",
-    "en": "Hand"
+    "en": "Hand",
+    "category": "people"
   },
   {
     "id": "w_056",
     "ar": "بسط",
     "translit": "Basat",
     "es": "Feliz",
-    "en": "Happy"
+    "en": "Happy",
+    "category": "adjectives"
   },
   {
     "id": "w_057",
     "ar": "بجد",
     "translit": "Bi-gadd",
     "es": "Duro / Difícil",
-    "en": "Hard"
+    "en": "Hard",
+    "category": "adjectives"
   },
   {
     "id": "w_058",
     "ar": "برنيطة",
     "translit": "Burneeta",
     "es": "Sombrero",
-    "en": "Hat"
+    "en": "Hat",
+    "category": "general"
   },
   {
     "id": "w_059",
     "ar": "راس",
     "translit": "Ras",
     "es": "Cabeza",
-    "en": "Head"
+    "en": "Head",
+    "category": "people"
   },
   {
     "id": "w_060",
     "ar": "صبا ح ا لفل",
     "translit": "Sabah eel-ful",
     "es": "Hola",
-    "en": "Hello"
+    "en": "Hello",
+    "category": "expressions"
   },
   {
     "id": "w_061",
     "ar": "مستعدة",
     "translit": "Musta'idda",
     "es": "Ayudar",
-    "en": "Help"
+    "en": "Help",
+    "category": "verbs"
   },
   {
     "id": "w_062",
     "ar": "إدي",
     "translit": "Iddi",
     "es": "Aquí",
-    "en": "Here"
+    "en": "Here",
+    "category": "expressions"
   },
   {
     "id": "w_063",
     "ar": "رجا",
     "translit": "Raga",
     "es": "Esperanza",
-    "en": "Hope"
+    "en": "Hope",
+    "category": "general"
   },
   {
     "id": "w_064",
     "ar": "خيل",
     "translit": "Kheel",
     "es": "Caballo",
-    "en": "Horse"
+    "en": "Horse",
+    "category": "general"
   },
   {
     "id": "w_065",
     "ar": "سخن",
     "translit": "Sukhn",
     "es": "Caliente",
-    "en": "Hot"
+    "en": "Hot",
+    "category": "adjectives"
   },
   {
     "id": "w_066",
     "ar": "لوكندة",
     "translit": "Lookanda",
     "es": "Hotel",
-    "en": "Hotel"
+    "en": "Hotel",
+    "category": "places"
   },
   {
     "id": "w_067",
     "ar": "دار",
     "translit": "Dar",
     "es": "Casa",
-    "en": "House"
+    "en": "House",
+    "category": "home"
   },
   {
     "id": "w_068",
     "ar": "إزاي",
     "translit": "Izzai",
     "es": "Cómo",
-    "en": "How"
+    "en": "How",
+    "category": "expressions"
   },
   {
     "id": "w_069",
     "ar": "جعان",
     "translit": "Ga'an",
     "es": "Hambriento",
-    "en": "Hungry"
+    "en": "Hungry",
+    "category": "adjectives"
   },
   {
     "id": "w_070",
     "ar": "جوز",
     "translit": "Gooz",
     "es": "Esposo",
-    "en": "Husband"
+    "en": "Husband",
+    "category": "people"
   },
   {
     "id": "w_071",
     "ar": "چاكت",
     "translit": "Jakitt",
     "es": "Chaqueta",
-    "en": "Jacket"
+    "en": "Jacket",
+    "category": "general"
   },
   {
     "id": "w_072",
     "ar": "وظيفة",
     "translit": "Wazeefa",
     "es": "Empleo",
-    "en": "Job"
+    "en": "Job",
+    "category": "general"
   },
   {
     "id": "w_073",
     "ar": "إنبساط",
     "translit": "Inbisat",
     "es": "Alegría",
-    "en": "Joy"
+    "en": "Joy",
+    "category": "general"
   },
   {
     "id": "w_074",
     "ar": "مفتاح",
     "translit": "Muftah",
     "es": "Llave",
-    "en": "Key"
+    "en": "Key",
+    "category": "home"
   },
   {
     "id": "w_075",
     "ar": "نوع",
     "translit": "Noo'",
     "es": "Amable",
-    "en": "Kind"
+    "en": "Kind",
+    "category": "adjectives"
   },
   {
     "id": "w_076",
     "ar": "مطبخ",
     "translit": "Matbakh",
     "es": "Cocina",
-    "en": "Kitchen"
+    "en": "Kitchen",
+    "category": "home"
   },
   {
     "id": "w_077",
     "ar": "مطوة",
     "translit": "Matwa",
     "es": "Cuchillo",
-    "en": "Knife"
+    "en": "Knife",
+    "category": "food"
   },
   {
     "id": "w_078",
     "ar": "لمبة نيون",
     "translit": "Lamba naywn",
     "es": "Lámpara",
-    "en": "Lamp"
+    "en": "Lamp",
+    "category": "home"
   },
   {
     "id": "w_079",
     "ar": "متأخر",
     "translit": "Mitakhkhar",
     "es": "Tarde",
-    "en": "Late"
+    "en": "Late",
+    "category": "time_numbers"
   },
   {
     "id": "w_080",
     "ar": "إتعلم",
     "translit": "It'allim",
     "es": "Aprender",
-    "en": "Learn"
+    "en": "Learn",
+    "category": "verbs"
   },
   {
     "id": "w_081",
     "ar": "ليمون",
     "translit": "Laymoon",
     "es": "Limón",
-    "en": "Lemon"
+    "en": "Lemon",
+    "category": "food"
   },
   {
     "id": "w_082",
     "ar": "ليبيا",
     "translit": "Leebya",
     "es": "Biblioteca",
-    "en": "Library"
+    "en": "Library",
+    "category": "places"
   },
   {
     "id": "w_083",
     "ar": "نور",
     "translit": "Noor",
     "es": "Luz",
-    "en": "Light"
+    "en": "Light",
+    "category": "general"
   },
   {
     "id": "w_084",
     "ar": "ز يي ما",
     "translit": "Zayi ma",
     "es": "Gustar",
-    "en": "Like"
+    "en": "Like",
+    "category": "verbs"
   },
   {
     "id": "w_085",
     "ar": "سبع",
     "translit": "Sabb'",
     "es": "León",
-    "en": "Lion"
+    "en": "Lion",
+    "category": "general"
   },
   {
     "id": "w_086",
     "ar": "ساكن",
     "translit": "Sakin",
     "es": "Vivir",
-    "en": "Live"
+    "en": "Live",
+    "category": "verbs"
   },
   {
     "id": "w_087",
     "ar": "عالي",
     "translit": "'ali",
     "es": "Ruidoso",
-    "en": "Loud"
+    "en": "Loud",
+    "category": "adjectives"
   },
   {
     "id": "w_088",
     "ar": "غرام",
     "translit": "Gharam",
     "es": "Amor",
-    "en": "Love"
+    "en": "Love",
+    "category": "general"
   },
   {
     "id": "w_089",
     "ar": "بخت",
     "translit": "Bakht",
     "es": "Suerte",
-    "en": "Luck"
+    "en": "Luck",
+    "category": "general"
   },
   {
     "id": "w_090",
     "ar": "إتغدا",
     "translit": "Itghadda",
     "es": "Almuerzo",
-    "en": "Lunch"
+    "en": "Lunch",
+    "category": "food"
   },
   {
     "id": "w_091",
     "ar": "خلى",
     "translit": "Khalla",
     "es": "Hacer",
-    "en": "Make"
+    "en": "Make",
+    "category": "verbs"
   },
   {
     "id": "w_092",
     "ar": "يمكن",
     "translit": "Yimkin",
     "es": "Quizás",
-    "en": "Maybe"
+    "en": "Maybe",
+    "category": "expressions"
   },
   {
     "id": "w_093",
     "ar": "لحمة",
     "translit": "Lahma",
     "es": "Carne",
-    "en": "Meat"
+    "en": "Meat",
+    "category": "food"
   },
   {
     "id": "w_094",
     "ar": "لبن",
     "translit": "Laban",
     "es": "Leche",
-    "en": "Milk"
+    "en": "Milk",
+    "category": "food"
   },
   {
     "id": "w_095",
     "ar": "مرايا",
     "translit": "Miraya",
     "es": "Espejo",
-    "en": "Mirror"
+    "en": "Mirror",
+    "category": "home"
   },
   {
     "id": "w_096",
     "ar": "فلوس",
     "translit": "Filoos",
     "es": "Dinero",
-    "en": "Money"
+    "en": "Money",
+    "category": "general"
   },
   {
     "id": "w_097",
     "ar": "صبح",
     "translit": "Subh",
     "es": "Mañana",
-    "en": "Morning"
+    "en": "Morning",
+    "category": "time_numbers"
   },
   {
     "id": "w_098",
     "ar": "مامة",
     "translit": "Mama",
     "es": "Madre",
-    "en": "Mother"
+    "en": "Mother",
+    "category": "people"
   },
   {
     "id": "w_099",
     "ar": "بق",
     "translit": "Buqq",
     "es": "Boca",
-    "en": "Mouth"
+    "en": "Mouth",
+    "category": "people"
   },
   {
     "id": "w_100",
     "ar": "مزيكا",
     "translit": "Mazzeeka",
     "es": "Música",
-    "en": "Music"
+    "en": "Music",
+    "category": "general"
   },
   {
     "id": "w_101",
     "ar": "لزوم",
     "translit": "Luzoom",
     "es": "Necesitar",
-    "en": "Need"
+    "en": "Need",
+    "category": "verbs"
   },
   {
     "id": "w_102",
     "ar": "عمر ه ما",
     "translit": "'umruh ma",
     "es": "Nunca",
-    "en": "Never"
+    "en": "Never",
+    "category": "time_numbers"
   },
   {
     "id": "w_103",
     "ar": "ليلي",
     "translit": "Layli",
     "es": "Noche",
-    "en": "Night"
+    "en": "Night",
+    "category": "time_numbers"
   },
   {
     "id": "w_104",
     "ar": "مناخير",
     "translit": "Manakheer",
     "es": "Nariz",
-    "en": "Nose"
+    "en": "Nose",
+    "category": "people"
   },
   {
     "id": "w_105",
     "ar": "كشكول",
     "translit": "Kashkool",
     "es": "Cuaderno",
-    "en": "Notebook"
+    "en": "Notebook",
+    "category": "general"
   },
   {
     "id": "w_106",
     "ar": "دلوقتي",
     "translit": "Dilwaqti",
     "es": "Ahora",
-    "en": "Now"
+    "en": "Now",
+    "category": "time_numbers"
   },
   {
     "id": "w_107",
     "ar": "قدم",
     "translit": "Qidim",
     "es": "Viejo",
-    "en": "Old"
+    "en": "Old",
+    "category": "adjectives"
   },
   {
     "id": "w_108",
     "ar": "فاتح",
     "translit": "Fatih",
     "es": "Abrir",
-    "en": "Open"
+    "en": "Open",
+    "category": "verbs"
   },
   {
     "id": "w_109",
     "ar": "برتقاني",
     "translit": "Burtuqani",
     "es": "Naranja",
-    "en": "Orange"
+    "en": "Orange",
+    "category": "food"
   },
   {
     "id": "w_110",
     "ar": "ورق",
     "translit": "Waraq",
     "es": "Papel",
-    "en": "Paper"
+    "en": "Paper",
+    "category": "general"
   },
   {
     "id": "w_111",
     "ar": "بسبور",
     "translit": "Basboor",
     "es": "Pasaporte",
-    "en": "Passport"
+    "en": "Passport",
+    "category": "places"
   },
   {
     "id": "w_112",
     "ar": "قبض",
     "translit": "Qabd",
     "es": "Pagar",
-    "en": "Pay"
+    "en": "Pay",
+    "category": "verbs"
   },
   {
     "id": "w_113",
     "ar": "فارة",
     "translit": "Fara",
     "es": "Avión",
-    "en": "Plane"
+    "en": "Plane",
+    "category": "places"
   },
   {
     "id": "w_114",
     "ar": "خش",
     "translit": "Khashsh",
     "es": "Jugar",
-    "en": "Play"
+    "en": "Play",
+    "category": "verbs"
   },
   {
     "id": "w_115",
     "ar": "إتفضل",
     "translit": "Itfaddal",
     "es": "Por favor",
-    "en": "Please"
+    "en": "Please",
+    "category": "expressions"
   },
   {
     "id": "w_116",
     "ar": "بإعتدال",
     "translit": "Bi-i'tidal",
     "es": "Bonito",
-    "en": "Pretty"
+    "en": "Pretty",
+    "category": "adjectives"
   },
   {
     "id": "w_117",
     "ar": "تمن",
     "translit": "Taman",
     "es": "Precio",
-    "en": "Price"
+    "en": "Price",
+    "category": "general"
   },
   {
     "id": "w_118",
     "ar": "واطي",
     "translit": "Wati",
     "es": "Tranquilo",
-    "en": "Quiet"
+    "en": "Quiet",
+    "category": "adjectives"
   },
   {
     "id": "w_119",
     "ar": "طاب",
     "translit": "Tab",
     "es": "Listo",
-    "en": "Ready"
+    "en": "Ready",
+    "category": "adjectives"
   },
   {
     "id": "w_120",
     "ar": "إفتكر",
     "translit": "Iftakar",
     "es": "Recordar",
-    "en": "Remember"
+    "en": "Remember",
+    "category": "verbs"
   },
   {
     "id": "w_121",
     "ar": "رجوع",
     "translit": "Rugoo'",
     "es": "Volver",
-    "en": "Return"
+    "en": "Return",
+    "category": "verbs"
   },
   {
     "id": "w_122",
     "ar": "رز",
     "translit": "Ruzz",
     "es": "Arroz",
-    "en": "Rice"
+    "en": "Rice",
+    "category": "food"
   },
   {
     "id": "w_123",
     "ar": "ضرب",
     "translit": "Darab",
     "es": "Anillo",
-    "en": "Ring"
+    "en": "Ring",
+    "category": "general"
   },
   {
     "id": "w_124",
     "ar": "سكة",
     "translit": "Sikka",
     "es": "Camino",
-    "en": "Road"
+    "en": "Road",
+    "category": "places"
   },
   {
     "id": "w_125",
     "ar": "سطح",
     "translit": "Sath",
     "es": "Techo",
-    "en": "Roof"
+    "en": "Roof",
+    "category": "home"
   },
   {
     "id": "w_126",
     "ar": "أوضة",
     "translit": "Owda",
     "es": "Habitación",
-    "en": "Room"
+    "en": "Room",
+    "category": "home"
   },
   {
     "id": "w_127",
     "ar": "جري",
     "translit": "Giri",
     "es": "Correr",
-    "en": "Run"
+    "en": "Run",
+    "category": "verbs"
   },
   {
     "id": "w_128",
     "ar": "زعلان",
     "translit": "Za'lan",
     "es": "Triste",
-    "en": "Sad"
+    "en": "Sad",
+    "category": "adjectives"
   },
   {
     "id": "w_129",
     "ar": "مملح",
     "translit": "Mimallah",
     "es": "Salado",
-    "en": "Salty"
+    "en": "Salty",
+    "category": "adjectives"
   },
   {
     "id": "w_130",
     "ar": "كوفيية",
     "translit": "Koofiyya",
     "es": "Bufanda",
-    "en": "Scarf"
+    "en": "Scarf",
+    "category": "general"
   },
   {
     "id": "w_131",
     "ar": "شاف",
     "translit": "Shaf",
     "es": "Ver",
-    "en": "See"
+    "en": "See",
+    "category": "verbs"
   },
   {
     "id": "w_132",
     "ar": "حكم",
     "translit": "Hakam",
     "es": "Oración",
-    "en": "Sentence"
+    "en": "Sentence",
+    "category": "general"
   },
   {
     "id": "w_133",
     "ar": "ضل",
     "translit": "Dill",
     "es": "Sombra",
-    "en": "Shadow"
+    "en": "Shadow",
+    "category": "general"
   },
   {
     "id": "w_134",
     "ar": "مركب",
     "translit": "Markib",
     "es": "Barco",
-    "en": "Ship"
+    "en": "Ship",
+    "category": "places"
   },
   {
     "id": "w_135",
     "ar": "بقال",
     "translit": "Baqqal",
     "es": "Tienda",
-    "en": "Shop"
+    "en": "Shop",
+    "category": "places"
   },
   {
     "id": "w_136",
     "ar": "عيي",
     "translit": "'iyi",
     "es": "Enfermo",
-    "en": "Sick"
+    "en": "Sick",
+    "category": "adjectives"
   },
   {
     "id": "w_137",
     "ar": "قعد",
     "translit": "Qa'ad",
     "es": "Sentarse",
-    "en": "Sit"
+    "en": "Sit",
+    "category": "verbs"
   },
   {
     "id": "w_138",
     "ar": "نام",
     "translit": "Nam",
     "es": "Dormir",
-    "en": "Sleep"
+    "en": "Sleep",
+    "category": "verbs"
   },
   {
     "id": "w_139",
     "ar": "مأخرة",
     "translit": "Makhkhara",
     "es": "Lento",
-    "en": "Slow"
+    "en": "Slow",
+    "category": "adjectives"
   },
   {
     "id": "w_140",
     "ar": "صغير",
     "translit": "Sughayar",
     "es": "Pequeño",
-    "en": "Small"
+    "en": "Small",
+    "category": "adjectives"
   },
   {
     "id": "w_141",
     "ar": "أوقات",
     "translit": "Awqat",
     "es": "A veces",
-    "en": "Sometimes"
+    "en": "Sometimes",
+    "category": "time_numbers"
   },
   {
     "id": "w_142",
     "ar": "غنوة",
     "translit": "Ghinwa",
     "es": "Canción",
-    "en": "Song"
+    "en": "Song",
+    "category": "general"
   },
   {
     "id": "w_143",
     "ar": "بعد شو يا",
     "translit": "Ba'd shuwaya",
     "es": "Pronto",
-    "en": "Soon"
+    "en": "Soon",
+    "category": "time_numbers"
   },
   {
     "id": "w_144",
     "ar": "كلم",
     "translit": "Kallim",
     "es": "Hablar",
-    "en": "Speak"
+    "en": "Speak",
+    "category": "verbs"
   },
   {
     "id": "w_145",
     "ar": "حراق",
     "translit": "Harraq",
     "es": "Picante",
-    "en": "Spicy"
+    "en": "Spicy",
+    "category": "adjectives"
   },
   {
     "id": "w_146",
     "ar": "معلقة",
     "translit": "Ma'laqa",
     "es": "Cuchara",
-    "en": "Spoon"
+    "en": "Spoon",
+    "category": "food"
   },
   {
     "id": "w_147",
     "ar": "سوستة",
     "translit": "Soosta",
     "es": "Primavera",
-    "en": "Spring"
+    "en": "Spring",
+    "category": "time_numbers"
   },
   {
     "id": "w_148",
     "ar": "آقف",
     "translit": "Eeqaf",
     "es": "Ponerse de pie",
-    "en": "Stand"
+    "en": "Stand",
+    "category": "verbs"
   },
   {
     "id": "w_149",
     "ar": "محطة ا لقطر",
     "translit": "Mahattio eel-qatr",
     "es": "Estación",
-    "en": "Station"
+    "en": "Station",
+    "category": "places"
   },
   {
     "id": "w_150",
     "ar": "حكاية",
     "translit": "Hikaya",
     "es": "Historia",
-    "en": "Story"
+    "en": "Story",
+    "category": "general"
   },
   {
     "id": "w_151",
     "ar": "ثقيل",
     "translit": "Thiqeel",
     "es": "Fuerte",
-    "en": "Strong"
+    "en": "Strong",
+    "category": "adjectives"
   },
   {
     "id": "w_152",
     "ar": "ذاكر",
     "translit": "Dhakir",
     "es": "Estudio",
-    "en": "Study"
+    "en": "Study",
+    "category": "general"
   },
   {
     "id": "w_153",
     "ar": "مسكر",
     "translit": "Misakkar",
     "es": "Dulce",
-    "en": "Sweet"
+    "en": "Sweet",
+    "category": "adjectives"
   },
   {
     "id": "w_154",
     "ar": "سفرة",
     "translit": "Sufra",
     "es": "Mesa",
-    "en": "Table"
+    "en": "Table",
+    "category": "home"
   },
   {
     "id": "w_155",
     "ar": "وصل",
     "translit": "Wassal",
     "es": "Tomar",
-    "en": "Take"
+    "en": "Take",
+    "category": "verbs"
   },
   {
     "id": "w_156",
     "ar": "مدرس",
     "translit": "Mudarris",
     "es": "Maestro",
-    "en": "Teacher"
+    "en": "Teacher",
+    "category": "people"
   },
   {
     "id": "w_157",
     "ar": "متشكر",
     "translit": "Mutshakkir",
     "es": "Gracias",
-    "en": "Thanks"
+    "en": "Thanks",
+    "category": "expressions"
   },
   {
     "id": "w_158",
     "ar": "آه",
     "translit": "Eehu",
     "es": "Allá",
-    "en": "There"
+    "en": "There",
+    "category": "expressions"
   },
   {
     "id": "w_159",
     "ar": "حسب",
     "translit": "Hasab",
     "es": "Pensar",
-    "en": "Think"
+    "en": "Think",
+    "category": "verbs"
   },
   {
     "id": "w_160",
     "ar": "عطشان",
     "translit": "'atshan",
     "es": "Sediento",
-    "en": "Thirsty"
+    "en": "Thirsty",
+    "category": "adjectives"
   },
   {
     "id": "w_161",
     "ar": "فتلة",
     "translit": "Fatla",
     "es": "Hilo",
-    "en": "Thread"
+    "en": "Thread",
+    "category": "general"
   },
   {
     "id": "w_162",
     "ar": "من ز ما ن",
     "translit": "Min zaman",
     "es": "Tiempo",
-    "en": "Time"
+    "en": "Time",
+    "category": "time_numbers"
   },
   {
     "id": "w_163",
     "ar": "تعب",
     "translit": "Ti'ib",
     "es": "Cansado",
-    "en": "Tired"
+    "en": "Tired",
+    "category": "adjectives"
   },
   {
     "id": "w_164",
     "ar": "النهارده",
     "translit": "Eel-nahardah",
     "es": "Hoy",
-    "en": "Today"
+    "en": "Today",
+    "category": "time_numbers"
   },
   {
     "id": "w_165",
     "ar": "قوطة",
     "translit": "Qoota",
     "es": "Tomate",
-    "en": "Tomato"
+    "en": "Tomato",
+    "category": "food"
   },
   {
     "id": "w_166",
     "ar": "بعد بكر ه",
     "translit": "Ba'd bukrah",
     "es": "Mañana",
-    "en": "Tomorrow"
+    "en": "Tomorrow",
+    "category": "time_numbers"
   },
   {
     "id": "w_167",
     "ar": "سفريات",
     "translit": "Safariyat",
     "es": "Viajar",
-    "en": "Travel"
+    "en": "Travel",
+    "category": "verbs"
   },
   {
     "id": "w_168",
     "ar": "جولة",
     "translit": "Gawla",
     "es": "Viaje",
-    "en": "Trip"
+    "en": "Trip",
+    "category": "places"
   },
   {
     "id": "w_169",
     "ar": "فاهم",
     "translit": "Fahim",
     "es": "Entender",
-    "en": "Understand"
+    "en": "Understand",
+    "category": "verbs"
   },
   {
     "id": "w_170",
     "ar": "مطار",
     "translit": "Matar",
     "es": "Aeropuerto",
-    "en": "Airport"
+    "en": "Airport",
+    "category": "places"
   },
   {
     "id": "w_171",
     "ar": "تفاح",
     "translit": "Tuffah",
     "es": "Manzana",
-    "en": "Apple"
+    "en": "Apple",
+    "category": "food"
   },
   {
     "id": "w_172",
     "ar": "سأل",
     "translit": "Sal",
     "es": "Preguntar",
-    "en": "Ask"
+    "en": "Ask",
+    "category": "verbs"
   },
   {
     "id": "w_173",
     "ar": "الخريف",
     "translit": "Eel-khareef",
     "es": "Otoño",
-    "en": "Autumn"
+    "en": "Autumn",
+    "category": "time_numbers"
   },
   {
     "id": "w_174",
     "ar": "كيس",
     "translit": "Kees",
     "es": "Bolsa / Maleta",
-    "en": "Bag"
+    "en": "Bag",
+    "category": "general"
   },
   {
     "id": "w_175",
     "ar": "موز",
     "translit": "Mooz",
     "es": "Plátano",
-    "en": "Banana"
+    "en": "Banana",
+    "category": "food"
   },
   {
     "id": "w_176",
     "ar": "حمام",
     "translit": "Hammam",
     "es": "Baño",
-    "en": "Bathroom"
+    "en": "Bathroom",
+    "category": "home"
   },
   {
     "id": "w_177",
     "ar": "بلاج",
     "translit": "Bilag",
     "es": "Playa",
-    "en": "Beach"
+    "en": "Beach",
+    "category": "places"
   },
   {
     "id": "w_178",
     "ar": "جميل",
     "translit": "Gameel",
     "es": "Hermoso",
-    "en": "Beautiful"
+    "en": "Beautiful",
+    "category": "adjectives"
   },
   {
     "id": "w_179",
     "ar": "سرير",
     "translit": "Sireer",
     "es": "Cama",
-    "en": "Bed"
+    "en": "Bed",
+    "category": "home"
   },
   {
     "id": "w_180",
     "ar": "حزام",
     "translit": "Hizam",
     "es": "Cinturón",
-    "en": "Belt"
+    "en": "Belt",
+    "category": "general"
   },
   {
     "id": "w_181",
     "ar": "كبير",
     "translit": "Kibeer",
     "es": "Grande",
-    "en": "Big"
+    "en": "Big",
+    "category": "adjectives"
   },
   {
     "id": "w_182",
     "ar": "إسود",
     "translit": "Iswid",
     "es": "Negro",
-    "en": "Black"
+    "en": "Black",
+    "category": "adjectives"
   },
   {
     "id": "w_183",
     "ar": "بطانيية",
     "translit": "Battaniyya",
     "es": "Manta",
-    "en": "Blanket"
+    "en": "Blanket",
+    "category": "home"
   },
   {
     "id": "w_184",
     "ar": "كحلي",
     "translit": "Kuhli",
     "es": "Azul",
-    "en": "Blue"
+    "en": "Blue",
+    "category": "adjectives"
   },
   {
     "id": "w_185",
     "ar": "كتاب",
     "translit": "Kitab",
     "es": "Libro",
-    "en": "Book"
+    "en": "Book",
+    "category": "general"
   },
   {
     "id": "w_186",
     "ar": "كرتونة",
     "translit": "Kartoona",
     "es": "Caja",
-    "en": "Box"
+    "en": "Box",
+    "category": "home"
   },
   {
     "id": "w_187",
     "ar": "شقيق",
     "translit": "Sha'ee'",
     "es": "Hermano",
-    "en": "Brother"
+    "en": "Brother",
+    "category": "people"
   },
   {
     "id": "w_188",
     "ar": "بني",
     "translit": "Bunni",
     "es": "Marrón",
-    "en": "Brown"
+    "en": "Brown",
+    "category": "adjectives"
   },
   {
     "id": "w_189",
     "ar": "مشغول",
     "translit": "Mashghool",
     "es": "Ocupado",
-    "en": "Busy"
+    "en": "Busy",
+    "category": "adjectives"
   },
   {
     "id": "w_190",
     "ar": "زبدة",
     "translit": "Zibda",
     "es": "Mantequilla",
-    "en": "Butter"
+    "en": "Butter",
+    "category": "food"
   },
   {
     "id": "w_191",
     "ar": "زرار",
     "translit": "Zurar",
     "es": "Botón",
-    "en": "Button"
+    "en": "Button",
+    "category": "general"
   },
   {
     "id": "w_192",
     "ar": "إشترى",
     "translit": "Ishtara",
     "es": "Comprar",
-    "en": "Buy"
+    "en": "Buy",
+    "category": "verbs"
   },
   {
     "id": "w_193",
     "ar": "قهوة",
     "translit": "Qahwa",
     "es": "Cafetería",
-    "en": "Cafe"
+    "en": "Cafe",
+    "category": "places"
   },
   {
     "id": "w_194",
     "ar": "قطة",
     "translit": "Qutta",
     "es": "Gato",
-    "en": "Cat"
+    "en": "Cat",
+    "category": "general"
   },
   {
     "id": "w_195",
     "ar": "كرسي",
     "translit": "Kursi",
     "es": "Silla",
-    "en": "Chair"
+    "en": "Chair",
+    "category": "home"
   },
   {
     "id": "w_196",
     "ar": "جبنة",
     "translit": "Gibna",
     "es": "Queso",
-    "en": "Cheese"
+    "en": "Cheese",
+    "category": "food"
   },
   {
     "id": "w_197",
     "ar": "طفل",
     "translit": "Tifl",
     "es": "Niño",
-    "en": "Child"
+    "en": "Child",
+    "category": "people"
   },
   {
     "id": "w_198",
     "ar": "مدينة",
     "translit": "Madeena",
     "es": "Ciudad",
-    "en": "City"
+    "en": "City",
+    "category": "places"
   },
   {
     "id": "w_199",
     "ar": "ساعة",
     "translit": "Sa'a",
     "es": "Reloj de pared",
-    "en": "Clock"
+    "en": "Clock",
+    "category": "home"
   },
   {
     "id": "w_200",
     "ar": "قريب",
     "translit": "Qurayib",
     "es": "Cerrar",
-    "en": "Close"
+    "en": "Close",
+    "category": "verbs"
   },
   {
     "id": "w_201",
     "ar": "بلد",
     "translit": "Balad",
     "es": "País",
-    "en": "Country"
+    "en": "Country",
+    "category": "places"
   },
   {
     "id": "w_202",
     "ar": "خيار",
     "translit": "Khiyar",
     "es": "Pepino",
-    "en": "Cucumber"
+    "en": "Cucumber",
+    "category": "food"
   },
   {
     "id": "w_203",
     "ar": "فنجان",
     "translit": "Fingan",
     "es": "Taza",
-    "en": "Cup"
+    "en": "Cup",
+    "category": "food"
   },
   {
     "id": "w_204",
     "ar": "بنت",
     "translit": "Bint",
     "es": "Hija",
-    "en": "Daughter"
+    "en": "Daughter",
+    "category": "people"
   },
   {
     "id": "w_205",
     "ar": "يوم",
     "translit": "Ywm",
     "es": "Día",
-    "en": "Day"
+    "en": "Day",
+    "category": "time_numbers"
   },
   {
     "id": "w_206",
     "ar": "صعب",
     "translit": "Sa'b",
     "es": "Difícil",
-    "en": "Difficult"
+    "en": "Difficult",
+    "category": "adjectives"
   },
   {
     "id": "w_207",
     "ar": "عشاء",
     "translit": "'asha'",
     "es": "Cena",
-    "en": "Dinner"
+    "en": "Dinner",
+    "category": "food"
   },
   {
     "id": "w_208",
     "ar": "دكتور",
     "translit": "Duktoor",
     "es": "Doctor",
-    "en": "Doctor"
+    "en": "Doctor",
+    "category": "people"
   },
   {
     "id": "w_209",
     "ar": "كلب",
     "translit": "Kalb",
     "es": "Perro",
-    "en": "Dog"
+    "en": "Dog",
+    "category": "general"
   },
   {
     "id": "w_210",
     "ar": "باب",
     "translit": "Bab",
     "es": "Puerta",
-    "en": "Door"
+    "en": "Door",
+    "category": "home"
   },
   {
     "id": "w_211",
     "ar": "حلم",
     "translit": "Hilm",
     "es": "Sueño",
-    "en": "Dream"
+    "en": "Dream",
+    "category": "general"
   },
   {
     "id": "w_212",
     "ar": "تراب",
     "translit": "Turab",
     "es": "Tierra",
-    "en": "Earth"
+    "en": "Earth",
+    "category": "general"
   },
   {
     "id": "w_213",
     "ar": "سهل",
     "translit": "Sahl",
     "es": "Fácil",
-    "en": "Easy"
+    "en": "Easy",
+    "category": "adjectives"
   },
   {
     "id": "w_214",
     "ar": "بيض",
     "translit": "Beed",
     "es": "Huevo",
-    "en": "Egg"
+    "en": "Egg",
+    "category": "food"
   },
   {
     "id": "w_215",
     "ar": "مساء",
     "translit": "Masa'",
     "es": "Tarde / Noche",
-    "en": "Evening"
+    "en": "Evening",
+    "category": "time_numbers"
   },
   {
     "id": "w_216",
     "ar": "بعيد",
     "translit": "Ba'eed",
     "es": "Lejos",
-    "en": "Far"
+    "en": "Far",
+    "category": "adjectives"
   },
   {
     "id": "w_217",
     "ar": "أب",
     "translit": "Abb",
     "es": "Padre",
-    "en": "Father"
+    "en": "Father",
+    "category": "people"
   },
   {
     "id": "w_218",
     "ar": "دور",
     "translit": "Door",
     "es": "Piso",
-    "en": "Floor"
+    "en": "Floor",
+    "category": "home"
   },
   {
     "id": "w_219",
     "ar": "ورد",
     "translit": "Ward",
     "es": "Flor",
-    "en": "Flower"
+    "en": "Flower",
+    "category": "general"
   },
   {
     "id": "w_220",
     "ar": "برجلي",
     "translit": "Bi-rigli",
     "es": "Pie",
-    "en": "Foot"
+    "en": "Foot",
+    "category": "people"
   },
   {
     "id": "w_221",
     "ar": "شوكة",
     "translit": "Shooka",
     "es": "Tenedor",
-    "en": "Fork"
+    "en": "Fork",
+    "category": "food"
   },
   {
     "id": "w_222",
     "ar": "صاحب",
     "translit": "Sahib",
     "es": "Amigo",
-    "en": "Friend"
+    "en": "Friend",
+    "category": "people"
   },
   {
     "id": "w_223",
     "ar": "فاكهة",
     "translit": "Fakha",
     "es": "Fruta",
-    "en": "Fruit"
+    "en": "Fruit",
+    "category": "food"
   },
   {
     "id": "w_224",
     "ar": "جنينة",
     "translit": "Gineena",
     "es": "Jardín",
-    "en": "Garden"
+    "en": "Garden",
+    "category": "places"
   },
   {
     "id": "w_225",
     "ar": "ثوم",
     "translit": "Thoom",
     "es": "Ajo",
-    "en": "Garlic"
+    "en": "Garlic",
+    "category": "food"
   },
   {
     "id": "w_226",
     "ar": "ذهب",
     "translit": "Dhahab",
     "es": "Oro",
-    "en": "Gold"
+    "en": "Gold",
+    "category": "general"
   },
   {
     "id": "w_227",
     "ar": "ودع",
     "translit": "Wadda'",
     "es": "Adiós",
-    "en": "Goodbye"
+    "en": "Goodbye",
+    "category": "expressions"
   },
   {
     "id": "w_228",
     "ar": "جد",
     "translit": "Gidd",
     "es": "Abuelo",
-    "en": "Grandfather"
+    "en": "Grandfather",
+    "category": "people"
   },
   {
     "id": "w_229",
     "ar": "جدة",
     "translit": "Gidda",
     "es": "Abuela",
-    "en": "Grandmother"
+    "en": "Grandmother",
+    "category": "people"
   },
   {
     "id": "w_230",
     "ar": "عنب",
     "translit": "'inab",
     "es": "Uva",
-    "en": "Grape"
+    "en": "Grape",
+    "category": "food"
   },
   {
     "id": "w_231",
     "ar": "صحي",
     "translit": "Sihhi",
     "es": "Saludable",
-    "en": "Healthy"
+    "en": "Healthy",
+    "category": "adjectives"
   },
   {
     "id": "w_232",
     "ar": "سمع",
     "translit": "Simi'",
     "es": "Oír",
-    "en": "Hear"
+    "en": "Hear",
+    "category": "verbs"
   },
   {
     "id": "w_233",
     "ar": "قلب",
     "translit": "Qalb",
     "es": "Corazón",
-    "en": "Heart"
+    "en": "Heart",
+    "category": "people"
   },
   {
     "id": "w_234",
     "ar": "بيت",
     "translit": "Biyt",
     "es": "Hogar",
-    "en": "Home"
+    "en": "Home",
+    "category": "home"
   },
   {
     "id": "w_235",
     "ar": "عسل نحل",
     "translit": "'asal nahl",
     "es": "Miel",
-    "en": "Honey"
+    "en": "Honey",
+    "category": "food"
   },
   {
     "id": "w_236",
     "ar": "مستشفى",
     "translit": "Mustashfa",
     "es": "Hospital",
-    "en": "Hospital"
+    "en": "Hospital",
+    "category": "places"
   },
   {
     "id": "w_237",
     "ar": "فكرة",
     "translit": "Fikra",
     "es": "Idea",
-    "en": "Idea"
+    "en": "Idea",
+    "category": "general"
   },
   {
     "id": "w_238",
     "ar": "جزيرة",
     "translit": "Gizeera",
     "es": "Isla",
-    "en": "Island"
+    "en": "Island",
+    "category": "places"
   },
   {
     "id": "w_239",
     "ar": "عصير",
     "translit": "'aseer",
     "es": "Jugo",
-    "en": "Juice"
+    "en": "Juice",
+    "category": "food"
   },
   {
     "id": "w_240",
     "ar": "عرف",
     "translit": "'arraf",
     "es": "Saber",
-    "en": "Know"
+    "en": "Know",
+    "category": "verbs"
   },
   {
     "id": "w_241",
     "ar": "لغة",
     "translit": "Lugha",
     "es": "Idioma",
-    "en": "Language"
+    "en": "Language",
+    "category": "general"
   },
   {
     "id": "w_242",
     "ar": "درس",
     "translit": "Dars",
     "es": "Lección",
-    "en": "Lesson"
+    "en": "Lesson",
+    "category": "general"
   },
   {
     "id": "w_243",
     "ar": "مانجو",
     "translit": "Mangw",
     "es": "Mango",
-    "en": "Mango"
+    "en": "Mango",
+    "category": "food"
   },
   {
     "id": "w_244",
     "ar": "خريطة",
     "translit": "Khareeta",
     "es": "Mapa",
-    "en": "Map"
+    "en": "Map",
+    "category": "places"
   },
   {
     "id": "w_245",
     "ar": "سوق",
     "translit": "Sooq",
     "es": "Mercado",
-    "en": "Market"
+    "en": "Market",
+    "category": "places"
   },
   {
     "id": "w_246",
     "ar": "نعناع",
     "translit": "Ni'na'",
     "es": "Menta",
-    "en": "Mint"
+    "en": "Mint",
+    "category": "food"
   },
   {
     "id": "w_247",
     "ar": "دقيقة",
     "translit": "Diqeeqa",
     "es": "Minuto",
-    "en": "Minute"
+    "en": "Minute",
+    "category": "time_numbers"
   },
   {
     "id": "w_248",
     "ar": "شهر",
     "translit": "Shahr",
     "es": "Mes",
-    "en": "Month"
+    "en": "Month",
+    "category": "time_numbers"
   },
   {
     "id": "w_249",
     "ar": "قمر",
     "translit": "'amar",
     "es": "Luna",
-    "en": "Moon"
+    "en": "Moon",
+    "category": "general"
   },
   {
     "id": "w_250",
     "ar": "جبل",
     "translit": "Gabal",
     "es": "Montaña",
-    "en": "Mountain"
+    "en": "Mountain",
+    "category": "places"
   },
   {
     "id": "w_251",
     "ar": "جديد لنج",
     "translit": "Gideed lang",
     "es": "Nuevo",
-    "en": "New"
+    "en": "New",
+    "category": "adjectives"
   },
   {
     "id": "w_252",
     "ar": "لطيف",
     "translit": "Lateef",
     "es": "Agradable",
-    "en": "Nice"
+    "en": "Nice",
+    "category": "adjectives"
   },
   {
     "id": "w_253",
     "ar": "مكتب",
     "translit": "Maktab",
     "es": "Oficina",
-    "en": "Office"
+    "en": "Office",
+    "category": "places"
   },
   {
     "id": "w_254",
     "ar": "زيت",
     "translit": "Zeet",
     "es": "Aceite",
-    "en": "Oil"
+    "en": "Oil",
+    "category": "food"
   },
   {
     "id": "w_255",
     "ar": "بصل",
     "translit": "Basal",
     "es": "Cebolla",
-    "en": "Onion"
+    "en": "Onion",
+    "category": "food"
   },
   {
     "id": "w_256",
     "ar": "صالح",
     "translit": "Salih",
     "es": "Paz",
-    "en": "Peace"
+    "en": "Peace",
+    "category": "general"
   },
   {
     "id": "w_257",
     "ar": "قلم جا ف",
     "translit": "Qalam gaff",
     "es": "Pluma / Lápiz",
-    "en": "Pen"
+    "en": "Pen",
+    "category": "general"
   },
   {
     "id": "w_258",
     "ar": "فلفل إسو د",
     "translit": "Filfil iswid",
     "es": "Pimiento",
-    "en": "Pepper"
+    "en": "Pepper",
+    "category": "food"
   },
   {
     "id": "w_259",
     "ar": "تليفون",
     "translit": "Tileefoon",
     "es": "Teléfono",
-    "en": "Phone"
+    "en": "Phone",
+    "category": "general"
   },
   {
     "id": "w_260",
     "ar": "مخدة",
     "translit": "Makhadda",
     "es": "Almohada",
-    "en": "Pillow"
+    "en": "Pillow",
+    "category": "home"
   },
   {
     "id": "w_261",
     "ar": "طبق",
     "translit": "Tabaq",
     "es": "Plato",
-    "en": "Plate"
+    "en": "Plate",
+    "category": "food"
   },
   {
     "id": "w_262",
     "ar": "جيب",
     "translit": "Geeb",
     "es": "Bolsillo",
-    "en": "Pocket"
+    "en": "Pocket",
+    "category": "general"
   },
   {
     "id": "w_263",
     "ar": "بطاطس",
     "translit": "Batatis",
     "es": "Papa",
-    "en": "Potato"
+    "en": "Potato",
+    "category": "food"
   },
   {
     "id": "w_264",
     "ar": "مشكلة",
     "translit": "Mushkila",
     "es": "Problema",
-    "en": "Problem"
+    "en": "Problem",
+    "category": "general"
   },
   {
     "id": "w_265",
     "ar": "سوٴال",
     "translit": "Soocal",
     "es": "Pregunta",
-    "en": "Question"
+    "en": "Question",
+    "category": "general"
   },
   {
     "id": "w_266",
     "ar": "أرنب",
     "translit": "Arnab",
     "es": "Conejo",
-    "en": "Rabbit"
+    "en": "Rabbit",
+    "category": "general"
   },
   {
     "id": "w_267",
     "ar": "مطر",
     "translit": "Matar",
     "es": "Lluvia",
-    "en": "Rain"
+    "en": "Rain",
+    "category": "general"
   },
   {
     "id": "w_268",
     "ar": "قرا",
     "translit": "Qara",
     "es": "Leer",
-    "en": "Read"
+    "en": "Read",
+    "category": "verbs"
   },
   {
     "id": "w_269",
     "ar": "أحمر",
     "translit": "Ahmar",
     "es": "Rojo",
-    "en": "Red"
+    "en": "Red",
+    "category": "adjectives"
   },
   {
     "id": "w_270",
     "ar": "مطعم",
     "translit": "Mat'am",
     "es": "Restaurante",
-    "en": "Restaurant"
+    "en": "Restaurant",
+    "category": "places"
   },
   {
     "id": "w_271",
     "ar": "نهر",
     "translit": "Nahr",
     "es": "Río",
-    "en": "River"
+    "en": "River",
+    "category": "places"
   },
   {
     "id": "w_272",
     "ar": "سلطة",
     "translit": "Salata",
     "es": "Ensalada",
-    "en": "Salad"
+    "en": "Salad",
+    "category": "food"
   },
   {
     "id": "w_273",
     "ar": "ملح",
     "translit": "Malh",
     "es": "Sal",
-    "en": "Salt"
+    "en": "Salt",
+    "category": "food"
   },
   {
     "id": "w_274",
     "ar": "قال",
     "translit": "Qal",
     "es": "Decir",
-    "en": "Say"
+    "en": "Say",
+    "category": "verbs"
   },
   {
     "id": "w_275",
     "ar": "مدرسة",
     "translit": "Madrasa",
     "es": "Escuela",
-    "en": "School"
+    "en": "School",
+    "category": "places"
   },
   {
     "id": "w_276",
     "ar": "بحر",
     "translit": "Bahr",
     "es": "Mar",
-    "en": "Sea"
+    "en": "Sea",
+    "category": "places"
   },
   {
     "id": "w_277",
     "ar": "باع",
     "translit": "Ba'",
     "es": "Vender",
-    "en": "Sell"
+    "en": "Sell",
+    "category": "verbs"
   },
   {
     "id": "w_278",
     "ar": "قميص",
     "translit": "Qamees",
     "es": "Camisa",
-    "en": "Shirt"
+    "en": "Shirt",
+    "category": "general"
   },
   {
     "id": "w_279",
     "ar": "فضة",
     "translit": "Fadda",
     "es": "Plata",
-    "en": "Silver"
+    "en": "Silver",
+    "category": "general"
   },
   {
     "id": "w_280",
     "ar": "أخت",
     "translit": "Okht",
     "es": "Hermana",
-    "en": "Sister"
+    "en": "Sister",
+    "category": "people"
   },
   {
     "id": "w_281",
     "ar": "سماء",
     "translit": "Sama'",
     "es": "Cielo",
-    "en": "Sky"
+    "en": "Sky",
+    "category": "places"
   },
   {
     "id": "w_282",
     "ar": "شاطر",
     "translit": "Shatir",
     "es": "Inteligente",
-    "en": "Smart"
+    "en": "Smart",
+    "category": "adjectives"
   },
   {
     "id": "w_283",
     "ar": "إبتسامة",
     "translit": "Ibtisama",
     "es": "Sonrisa",
-    "en": "Smile"
+    "en": "Smile",
+    "category": "verbs"
   },
   {
     "id": "w_284",
     "ar": "صابون",
     "translit": "Saboon",
     "es": "Jabón",
-    "en": "Soap"
+    "en": "Soap",
+    "category": "home"
   },
   {
     "id": "w_285",
     "ar": "حل",
     "translit": "Hall",
     "es": "Solución",
-    "en": "Solution"
+    "en": "Solution",
+    "category": "general"
   },
   {
     "id": "w_286",
     "ar": "إبن",
     "translit": "Ibn",
     "es": "Hijo",
-    "en": "Son"
+    "en": "Son",
+    "category": "people"
   },
   {
     "id": "w_287",
     "ar": "متأسف",
     "translit": "Mutassif",
     "es": "Lo siento",
-    "en": "Sorry"
+    "en": "Sorry",
+    "category": "expressions"
   },
   {
     "id": "w_288",
     "ar": "شوربة",
     "translit": "Shoorba",
     "es": "Sopa",
-    "en": "Soup"
+    "en": "Soup",
+    "category": "food"
   },
   {
     "id": "w_289",
     "ar": "ميدان",
     "translit": "Meedan",
     "es": "Plaza",
-    "en": "Square"
+    "en": "Square",
+    "category": "places"
   },
   {
     "id": "w_290",
     "ar": "نجم",
     "translit": "Nigm",
     "es": "Estrella",
-    "en": "Star"
+    "en": "Star",
+    "category": "general"
   },
   {
     "id": "w_291",
     "ar": "فراولة",
     "translit": "Farawla",
     "es": "Fresa",
-    "en": "Strawberry"
+    "en": "Strawberry",
+    "category": "food"
   },
   {
     "id": "w_292",
     "ar": "شارع",
     "translit": "Shari'",
     "es": "Calle",
-    "en": "Street"
+    "en": "Street",
+    "category": "places"
   },
   {
     "id": "w_293",
     "ar": "طالب",
     "translit": "Talib",
     "es": "Estudiante",
-    "en": "Student"
+    "en": "Student",
+    "category": "people"
   },
   {
     "id": "w_294",
     "ar": "سكر نبا ت",
     "translit": "Sukkar nabat",
     "es": "Azúcar",
-    "en": "Sugar"
+    "en": "Sugar",
+    "category": "food"
   },
   {
     "id": "w_295",
     "ar": "الصيف",
     "translit": "Eel-seef",
     "es": "Verano",
-    "en": "Summer"
+    "en": "Summer",
+    "category": "time_numbers"
   },
   {
     "id": "w_296",
     "ar": "شمس",
     "translit": "Shams",
     "es": "Sol",
-    "en": "Sun"
+    "en": "Sun",
+    "category": "general"
   },
   {
     "id": "w_297",
     "ar": "شاي",
     "translit": "Shai",
     "es": "Té",
-    "en": "Tea"
+    "en": "Tea",
+    "category": "food"
   },
   {
     "id": "w_298",
     "ar": "مخالفة",
     "translit": "Mukhalfa",
     "es": "Boleto",
-    "en": "Ticket"
+    "en": "Ticket",
+    "category": "places"
   },
   {
     "id": "w_299",
     "ar": "فوطة",
     "translit": "Foota",
     "es": "Toalla",
-    "en": "Towel"
+    "en": "Towel",
+    "category": "home"
   },
   {
     "id": "w_300",
     "ar": "قطار",
     "translit": "'atar",
     "es": "Tren",
-    "en": "Train"
+    "en": "Train",
+    "category": "places"
   },
   {
     "id": "w_301",
     "ar": "شجر",
     "translit": "Shagar",
     "es": "Árbol",
-    "en": "Tree"
+    "en": "Tree",
+    "category": "general"
   },
   {
     "id": "w_302",
     "ar": "حقيقة",
     "translit": "Haqeeqa",
     "es": "Verdad",
-    "en": "Truth"
+    "en": "Truth",
+    "category": "general"
   },
   {
     "id": "w_303",
     "ar": "عم",
     "translit": "'amm",
     "es": "Tío",
-    "en": "Uncle"
+    "en": "Uncle",
+    "category": "people"
   },
   {
     "id": "w_304",
     "ar": "جمعة",
     "translit": "Gum'a",
     "es": "Universidad",
-    "en": "University"
+    "en": "University",
+    "category": "places"
   }
 ]
