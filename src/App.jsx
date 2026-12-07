@@ -93,6 +93,16 @@ export default function App() {
   );
   const isDebugMode =
     typeof window !== 'undefined' && window.location.search.includes('debug=true');
+  const isLocalTestUser =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') &&
+    !window.location.search.includes('devcoins=0');
+
+  useEffect(() => {
+    if (isLocalTestUser && gameState.coins < 999999) {
+      setGameState((prev) => ({ ...prev, coins: 999999 }));
+    }
+  }, [isLocalTestUser, gameState.coins]);
 
   useEffect(() => {
     let active = true;
