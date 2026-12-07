@@ -31,107 +31,79 @@ export default function HouseMiniMap({
     <>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="pointer-events-auto relative flex flex-col items-center select-none opacity-[0.72] hover:opacity-100 focus-within:opacity-100 active:opacity-100 transition-opacity duration-200"
+        className="pointer-events-auto relative w-[126px] aspect-[360/356] select-none drop-shadow-md"
       >
-        {/* Techo triangular pixel art */}
+        {/* Sprite de la casa 3x3 con hojas y chimenea */}
+        <img
+          src="/assets/ui/minimap_house_frame.png"
+          alt="خريطة البيت"
+          className="w-full h-full object-contain pointer-events-none select-none"
+        />
+
+        {/* Techo clicable para abrir el mapa ampliado */}
         <button
           type="button"
           onClick={() => {
             sfx.click();
             setShowExpandedModal(true);
           }}
-          className="relative cursor-pointer focus:outline-none"
+          style={{ left: '12%', right: '12%', top: '2%', height: '28%' }}
+          className="absolute cursor-pointer bg-transparent focus:outline-none"
           title="خريطة البيت"
-        >
-          <svg
-            viewBox="0 0 112 36"
-            className="w-[108px] h-auto block"
-            style={{ imageRendering: 'pixelated' }}
-          >
-            {hasAvailableSlot && (
-              <g className="animate-pulse">
-                <rect x="10" y="9" width="4" height="8" rx="1.5" fill="#FBBF24" stroke="#78350F" strokeWidth="1.5" transform="rotate(-18 12 13)" />
-                <rect x="18" y="4" width="4" height="9" rx="1.5" fill="#FBBF24" stroke="#78350F" strokeWidth="1.5" transform="rotate(-8 20 8)" />
-              </g>
-            )}
+          aria-label="خريطة البيت"
+        />
 
-            {/* Chimenea gris a la derecha */}
-            <rect x="78" y="5" width="12" height="18" fill="#E5E7EB" stroke="#3B1E0E" strokeWidth="2" />
-            <rect x="76" y="3" width="16" height="4" fill="#9CA3AF" stroke="#3B1E0E" strokeWidth="2" />
-
-            {/* Techo triangular marrón */}
-            <polygon points="6,34 56,5 106,34" fill="rgba(107, 58, 30, 0.72)" stroke="rgba(59, 30, 14, 0.65)" strokeWidth="3" strokeLinejoin="round" />
-            <polyline points="12,32 56,9 100,32" fill="none" stroke="rgba(255, 246, 229, 0.85)" strokeWidth="3" strokeLinejoin="round" />
-          </svg>
-        </button>
-
-        {/* Cuerpo de la casa: 3 pisos x 3 cuartos = 9 slots siempre visibles */}
+        {/* Grilla 3x3 alineada exactamente dentro de las 9 ventanas */}
         <div
-          style={{
-            backgroundColor: 'rgba(90, 50, 26, 0.52)',
-            border: '3px solid rgba(59, 30, 14, 0.65)',
-            backdropFilter: 'blur(2px)',
-            padding: '6px',
-          }}
-          className="-mt-1 rounded-b-lg shadow-lg space-y-1"
+          style={{ left: '15%', right: '15%', top: '31.5%', bottom: '6.5%' }}
+          className="absolute grid grid-cols-3 grid-rows-3 gap-[3px]"
         >
-          {FLOORS_TOP_TO_BOTTOM.map((floorNum, fIdx) => {
-            const rowSlots = HOUSE_SLOTS.filter((s) => s.floor === floorNum);
+          {FLOORS_TOP_TO_BOTTOM.flatMap((floorNum) =>
+            HOUSE_SLOTS.filter((s) => s.floor === floorNum)
+          ).map((slot) => {
+            const built = builtMap.get(slot.id);
+            const isCurrent = activeRoomId === slot.id;
+            const isUnlocked = gameState.level >= slot.requiredLevel;
+            const canAfford = gameState.coins >= slot.cost;
+
+            let spriteSrc = '/assets/ui/minimap_slot_locked.png';
+            let extraClass = 'opacity-90';
+
+            if (isCurrent) {
+              spriteSrc = '/assets/ui/minimap_slot_room.png';
+              extraClass = 'ring-2 ring-[#7ED957] rounded-md brightness-105 scale-[1.03] z-10';
+            } else if (built) {
+              spriteSrc = '/assets/ui/minimap_slot_room.png';
+              extraClass = '';
+            } else if (isUnlocked) {
+              spriteSrc = '/assets/ui/minimap_slot_add.png';
+              extraClass = canAfford ? 'animate-pulse' : '';
+            }
+
             return (
-              <div
-                key={floorNum}
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 28px)',
-                  gap: '4px',
-                }}
-                className={fIdx < 2 ? 'pb-1 border-b border-[#3B1E0E]' : ''}
-              >
-                {rowSlots.map((slot) => {
-                  const built = builtMap.get(slot.id);
-                  const isCurrent = activeRoomId === slot.id;
-                  const isUnlocked = gameState.level >= slot.requiredLevel;
-                  const canAfford = gameState.coins >= slot.cost;
-
-                  let cellStyle = 'bg-[#3E2211]/45 border-[#261308]/55 text-[#D6C2A8]';
-                  let label = '🔒';
-
-                  if (isCurrent) {
-                    cellStyle = 'bg-[#7ED957]/85 border-[#FFF8EB] text-white ring-1 ring-[#ffd04d]';
-                    label = built?.icon || '🌱';
-                  } else if (built) {
-                    cellStyle = 'bg-[#FFF8EB]/80 border-[#3B1E0E]/70 text-[#5A321A]';
-                    label = built?.icon || '🏠';
+              <button
+                key={slot.id}
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  if (isCurrent) return;
+                  if (built) {
+                    onSelectRoom?.(slot.id);
                   } else if (isUnlocked) {
-                    cellStyle = `bg-[#E8E2D5]/85 border-[#5A321A]/75 text-[#16A34A] ${
-                      canAfford ? 'ring-2 ring-[#FBBF24] animate-pulse' : ''
-                    }`;
-                    label = '+';
+                    onRequestBuildRoom?.(slot);
+                  } else {
+                    showLockedNotice(slot);
                   }
-
-                  return (
-                    <button
-                      key={slot.id}
-                      type="button"
-                      onClick={() => {
-                        sfx.click();
-                        if (isCurrent) return;
-                        if (built) {
-                          onSelectRoom?.(slot.id);
-                        } else if (isUnlocked) {
-                          onRequestBuildRoom?.(slot);
-                        } else {
-                          showLockedNotice(slot);
-                        }
-                      }}
-                      className={`w-[28px] h-[28px] rounded border-2 flex items-center justify-center text-xs font-black cursor-pointer transition hover:scale-105 ${cellStyle}`}
-                      title={`${slot.floorNameAr} - ${built?.nameAr || slot.defaultNameAr}`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
+                }}
+                className={`ui-press relative w-full h-full flex items-center justify-center cursor-pointer bg-transparent p-0 ${extraClass}`}
+                title={`${slot.floorNameAr} - ${built?.nameAr || slot.defaultNameAr}`}
+              >
+                <img
+                  src={spriteSrc}
+                  alt={built?.nameAr || slot.defaultNameAr}
+                  className="w-full h-full object-contain pointer-events-none select-none"
+                />
+              </button>
             );
           })}
         </div>
