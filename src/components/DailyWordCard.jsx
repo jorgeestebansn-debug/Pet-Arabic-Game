@@ -90,19 +90,19 @@ export default function DailyWordCard({
         className="w-full h-full object-contain pointer-events-none select-none"
       />
 
-      {/* 1. Encabezado dentro de la franja superior derecha de la estrella */}
+      {/* 1. Encabezado centrado a la derecha de la estrella (sin tocarla) */}
       <div
-        style={{ left: '25%', right: '8%', top: '18.5%', height: '11.5%' }}
-        className="absolute flex items-center justify-between gap-1"
+        style={{ left: '31%', right: '9%', top: '18.5%', height: '12%' }}
+        className="absolute flex items-center justify-center gap-1"
       >
-        <span className="text-[9.5px] font-black text-[#7a4b24] leading-none truncate">
+        <span className="text-[10px] font-black text-[#6b3c17] leading-none truncate tracking-tight">
           {nativeLang === 'en'
             ? 'كلمة اليوم · Word of the Day'
             : 'كلمة اليوم · Palabra del día'}
         </span>
         {justClaimedToast && (
           <span className="text-[8.5px] font-black px-1 py-0.5 rounded-full bg-[#e8f5e9] text-[#2e7d32] shrink-0 animate-bounce">
-            +5🪙
+            +5
           </span>
         )}
       </div>
@@ -148,37 +148,42 @@ export default function DailyWordCard({
         )}
       </button>
 
-      {/* 4. Botón VERDE (izquierda): Guardar / Guardada */}
+      {/* 4. Botón VERDE (izquierda): Audio normal 1.0x (sin emojis) */}
       <button
         type="button"
-        onClick={handleSave}
+        onClick={() => speakWord(1.0)}
         style={{ left: '13.5%', width: '27.0%', top: '76.8%', height: '15.7%' }}
-        className="ui-press absolute flex items-center justify-center font-arabic font-black text-[10px] text-[#1c4610] whitespace-nowrap cursor-pointer bg-transparent"
-        title={isSaved ? 'محفوظة' : 'احفظ'}
+        className="ui-press absolute flex items-center justify-center gap-1 font-arabic font-black text-[11px] text-[#1c4610] whitespace-nowrap cursor-pointer bg-transparent"
+        title="اسمع (1.0x)"
       >
-        {isSaved ? '✓ محفوظة' : '⭐ احفظ'}
+        اسمع
       </button>
 
-      {/* 5. Botón AZUL (centro): Audio lento 0.75x */}
+      {/* 5. Botón AZUL (centro): Audio lento 0.75x (sin emojis) */}
       <button
         type="button"
         onClick={() => speakWord(0.75)}
         style={{ left: '41.8%', width: '25.5%', top: '76.8%', height: '15.7%' }}
-        className="ui-press absolute flex items-center justify-center font-arabic font-black text-[10px] text-[#12385c] whitespace-nowrap cursor-pointer bg-transparent"
+        className="ui-press absolute flex items-center justify-center gap-1 font-arabic font-black text-[11px] text-[#12385c] whitespace-nowrap cursor-pointer bg-transparent"
         title="بالراحة (0.75x)"
       >
-        🐢 بالراحة
+        بالراحة
       </button>
 
-      {/* 6. Botón AMARILLO (derecha): Audio normal 1.0x */}
+      {/* 6. Botón AMARILLO (derecha): Guardar con tu ícono de marcador */}
       <button
         type="button"
-        onClick={() => speakWord(1.0)}
+        onClick={handleSave}
         style={{ left: '69.3%', width: '24.5%', top: '76.8%', height: '15.0%' }}
-        className="ui-press absolute flex items-center justify-center font-arabic font-black text-[10px] text-[#4a2810] whitespace-nowrap cursor-pointer bg-transparent"
-        title="اسمع (1.0x)"
+        className="ui-press absolute flex items-center justify-center gap-0.5 font-arabic font-black text-[10px] text-[#4a2810] whitespace-nowrap cursor-pointer bg-transparent"
+        title={isSaved ? 'محفوظة' : 'احفظ'}
       >
-        🔊 اسمع
+        <img
+          src={isSaved ? '/assets/ui/fx_check.png' : '/assets/ui/icon_bookmark.png'}
+          alt=""
+          className="w-3.5 h-3.5 object-contain pointer-events-none select-none shrink-0"
+        />
+        <span>{isSaved ? 'محفوظة' : 'احفظ'}</span>
       </button>
     </div>
   );
