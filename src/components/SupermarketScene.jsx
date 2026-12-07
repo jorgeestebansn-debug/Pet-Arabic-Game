@@ -14,6 +14,8 @@ export default function SupermarketScene({
   gameState,
   initialFloorId = 'fruits',
   onBuyFurniture,
+  onBuyBackground,
+  onApplyBackground,
   onGoNeighborhood,
   onGoHome,
 }) {
@@ -127,6 +129,8 @@ export default function SupermarketScene({
         <FurnitureStoreScene
           gameState={gameState}
           onBuyFurniture={onBuyFurniture}
+          onBuyBackground={onBuyBackground}
+          onApplyBackground={onApplyBackground}
           onGoHome={onGoHome}
         />
         <div

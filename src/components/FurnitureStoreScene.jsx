@@ -11,6 +11,8 @@ import { sfx } from '../services/sfxService';
 export default function FurnitureStoreScene({
   gameState,
   onBuyFurniture,
+  onBuyBackground,
+  onApplyBackground,
   onGoHome,
 }) {
   const furnitureCatalog = useMemo(
@@ -296,8 +298,10 @@ export default function FurnitureStoreScene({
           <ShopModal
             gameState={gameState}
             mode="panda_furniture"
-            initialCategory="rug"
+            initialCategory="backgrounds"
             onBuyItem={onBuyFurniture}
+            onBuyBackground={onBuyBackground}
+            onApplyBackground={onApplyBackground}
             onClose={() => setShowCatalog(false)}
           />
         </div>

@@ -566,6 +566,33 @@ export default function App() {
                   });
                 });
               }}
+              onBuyBackground={(bg) => {
+                if (gameState.coins < bg.price) return;
+                setGameState((prev) => {
+                  const owned = Array.from(
+                    new Set([...(prev.ownedBackgrounds || ['bg_cozy_wood']), bg.id])
+                  );
+                  const rooms = (prev.houseRooms || []).map((r) =>
+                    r.id === (prev.activeRoomId || 'p1_1')
+                      ? { ...r, backgroundId: bg.id }
+                      : r
+                  );
+                  return applyXpAndCoins(prev, -bg.price, 15, {
+                    ownedBackgrounds: owned,
+                    houseRooms: rooms,
+                  });
+                });
+              }}
+              onApplyBackground={(bgId) => {
+                setGameState((prev) => ({
+                  ...prev,
+                  houseRooms: (prev.houseRooms || []).map((r) =>
+                    r.id === (prev.activeRoomId || 'p1_1')
+                      ? { ...r, backgroundId: bgId }
+                      : r
+                  ),
+                }));
+              }}
               onGoNeighborhood={() => switchSceneWithTransition('neighborhood')}
               onGoHome={() => switchSceneWithTransition('house')}
             />

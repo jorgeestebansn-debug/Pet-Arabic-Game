@@ -33,7 +33,14 @@ export default function ShopModal({
   );
   const [previewItem, setPreviewItem] = useState(null);
 
-  const categories = storeMode === 'furniture' ? FURNITURE_CATEGORIES : PET_SHOP_CATEGORIES;
+  const categories =
+    storeMode === 'furniture'
+      ? isPandaFurniture
+        ? [{ id: 'backgrounds', labelAr: 'خلفيات', icon: '🎨' }, ...FURNITURE_CATEGORIES]
+        : FURNITURE_CATEGORIES
+      : PET_SHOP_CATEGORIES;
+  const isShowingBackgrounds =
+    storeMode === 'backgrounds' || (isPandaFurniture && activeCategory === 'backgrounds');
   const items = SHOP_ITEMS.filter((it) => it.category === activeCategory);
 
   const previewEquippedPet = { ...gameState.equipped };
@@ -155,13 +162,17 @@ export default function ShopModal({
                 className="cozy-card-soft p-2 flex flex-col justify-between gap-1.5"
               >
                 <img
-                  src={`/assets/backgrounds/${bg.id}.png`}
+                  src={`/assets/backgrounds/${bg.id}.png?v=3`}
                   alt={bg.nameAr}
-                  className="w-full aspect-square object-cover rounded-xl border border-[#dfc19a] pixelated"
+                  className="w-full aspect-video object-cover rounded-xl border border-[#dfc19a]"
                 />
-                <div className="font-arabic font-black text-xs text-[#3d2314] truncate">
-                  {bg.nameAr}
-                </div>
+                <ArabicText
+                  ar={bg.nameAr}
+                  translit={bg.translit}
+                  es={bg.descEs}
+                  en={bg.descEn}
+                  variant="card"
+                />
                 {!unlocked ? (
                   <span className="text-[10px] font-arabic font-bold text-[#991b1b]">
                     🔒 مستوى {bg.unlockLevel}
@@ -272,6 +283,67 @@ export default function ShopModal({
         })}
       </div>
 
+      {isShowingBackgrounds && storeMode !== 'backgrounds' ? (
+        <div className="flex-1 min-h-0 overflow-y-auto p-2.5 grid grid-cols-2 gap-2" dir="rtl">
+          {ROOM_BACKGROUNDS.map((bg) => {
+            const owned = (gameState.ownedBackgrounds || ['bg_cozy_wood']).includes(bg.id);
+            const unlocked = gameState.level >= bg.unlockLevel;
+            const canAfford = gameState.coins >= bg.price;
+
+            return (
+              <div
+                key={bg.id}
+                className="cozy-card-soft p-2 flex flex-col justify-between gap-1.5"
+              >
+                <img
+                  src={`/assets/backgrounds/${bg.id}.png?v=3`}
+                  alt={bg.nameAr}
+                  className="w-full aspect-video object-cover rounded-xl border border-[#dfc19a]"
+                />
+                <ArabicText
+                  ar={bg.nameAr}
+                  translit={bg.translit}
+                  es={bg.descEs}
+                  en={bg.descEn}
+                  variant="card"
+                />
+                {!unlocked ? (
+                  <span className="text-[10px] font-arabic font-bold text-[#8a6a4b] text-center py-1">
+                    🔒 مستوى {bg.unlockLevel}
+                  </span>
+                ) : owned ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      onApplyBackground?.(bg.id);
+                    }}
+                    className="cozy-btn cozy-btn-green py-1 text-[11px] font-arabic font-bold"
+                  >
+                    ✓ طبّقها في الأوضة
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={!canAfford}
+                    onClick={() => {
+                      if (!canAfford) return;
+                      sfx.coin();
+                      onBuyBackground?.(bg);
+                    }}
+                    className={`cozy-btn py-1 text-[11px] font-arabic font-bold flex items-center justify-center gap-1 ${
+                      canAfford ? 'cozy-btn-yellow' : 'opacity-50'
+                    }`}
+                  >
+                    <span>🪙 {bg.price}</span>
+                    <span>اشتري</span>
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
       <div className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-2" dir="rtl">
         {items.map((item) => {
           const isFood = item.category === 'food';
@@ -363,6 +435,7 @@ export default function ShopModal({
           );
         })}
       </div>
+      )}
     </div>
   );
 }
