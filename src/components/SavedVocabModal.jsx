@@ -36,6 +36,7 @@ export default function SavedVocabModal({
   const [dictCategory, setDictCategory] = useState('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const dictScrollRef = useRef(null);
+  const catScrollRef = useRef(null);
 
   const words = gameState.savedVocabulary || [];
 
@@ -469,36 +470,66 @@ export default function SavedVocabModal({
               )}
             </div>
 
-            {/* Barra horizontal desplazable de categorías temáticas */}
-            <div className="overflow-x-auto flex items-center gap-1.5 pb-0.5 no-scrollbar">
-              {visibleCategories.map((cat) => {
-                const isActive = dictCategory === cat.id;
-                const count = categoryCounts[cat.id] || 0;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      sfx.click();
-                      setDictCategory(cat.id);
-                      setVisibleCount(PAGE_SIZE);
-                      dictScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`cozy-btn px-2.5 py-1 rounded-xl shrink-0 flex items-center gap-1 ${
-                      isActive ? 'cozy-btn-yellow' : 'bg-[#fffaf0]'
-                    }`}
-                  >
-                    <span className="text-xs leading-none">{cat.icon}</span>
-                    <ArabicText
-                      ar={`${cat.ar} (${count})`}
-                      translit={cat.translit}
-                      es={cat.es}
-                      en={cat.en}
-                      variant="tab"
-                    />
-                  </button>
-                );
-              })}
+            {/* Barra horizontal desplazable de categorías temáticas con flechas y scrollbar visible */}
+            <div className="flex items-center gap-1" dir="ltr">
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  catScrollRef.current?.scrollBy({ left: -170, behavior: 'smooth' });
+                }}
+                className="w-6 h-10 rounded-xl bg-[#f5dfc0] border border-[#cfa87b] text-[#5C2E16] font-black text-xs flex items-center justify-center shrink-0 shadow-sm active:scale-95 cursor-pointer"
+                aria-label="Scroll left"
+              >
+                ◀
+              </button>
+
+              <div
+                ref={catScrollRef}
+                dir="rtl"
+                className="flex-1 min-w-0 overflow-x-scroll flex items-center gap-1.5 pb-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#ead3b0] [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#b57c3e] [&::-webkit-scrollbar-thumb]:rounded-full"
+              >
+                {visibleCategories.map((cat) => {
+                  const isActive = dictCategory === cat.id;
+                  const count = categoryCounts[cat.id] || 0;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        sfx.click();
+                        setDictCategory(cat.id);
+                        setVisibleCount(PAGE_SIZE);
+                        dictScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className={`cozy-btn px-2.5 py-1 rounded-xl shrink-0 flex items-center gap-1 ${
+                        isActive ? 'cozy-btn-yellow' : 'bg-[#fffaf0]'
+                      }`}
+                    >
+                      <span className="text-xs leading-none">{cat.icon}</span>
+                      <ArabicText
+                        ar={`${cat.ar} (${count})`}
+                        translit={cat.translit}
+                        es={cat.es}
+                        en={cat.en}
+                        variant="tab"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  catScrollRef.current?.scrollBy({ left: 170, behavior: 'smooth' });
+                }}
+                className="w-6 h-10 rounded-xl bg-[#f5dfc0] border border-[#cfa87b] text-[#5C2E16] font-black text-xs flex items-center justify-center shrink-0 shadow-sm active:scale-95 cursor-pointer"
+                aria-label="Scroll right"
+              >
+                ▶
+              </button>
             </div>
 
             <div className="flex items-center justify-between text-[10px] font-bold text-[#7a4b26]">
