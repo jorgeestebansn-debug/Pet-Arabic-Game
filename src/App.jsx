@@ -1087,6 +1087,18 @@ export default function App() {
             {activeTab === 'vocab' && (
               <SavedVocabModal
                 gameState={gameState}
+                onSaveWord={(wordObj) => {
+                  setGameState((prev) => {
+                    const list = prev.savedVocabulary || [];
+                    if (list.some((w) => w.id === wordObj.id || w.ar === wordObj.ar)) {
+                      return prev;
+                    }
+                    return {
+                      ...prev,
+                      savedVocabulary: [wordObj, ...list],
+                    };
+                  });
+                }}
                 onToggleMastery={(wordId) => {
                   setGameState((prev) => ({
                     ...prev,
