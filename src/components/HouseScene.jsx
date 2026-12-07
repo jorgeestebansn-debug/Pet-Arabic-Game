@@ -69,7 +69,7 @@ export default function HouseScene({
   const isBlankRoom = activeRoom.backgroundId === 'bg_blank_white';
   const bgSrc = isBlankRoom
     ? null
-    : `/assets/backgrounds/${activeRoom.backgroundId || 'bg_cozy_wood'}.png`;
+    : `/assets/backgrounds/${activeRoom.backgroundId || 'bg_cozy_wood'}.png?v=2`;
 
   const updateCameraForPet = (xPct) => {
     const vp = viewportRef.current;
