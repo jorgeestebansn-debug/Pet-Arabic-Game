@@ -1154,13 +1154,7 @@ export default function App() {
               className="w-10 h-8 object-contain absolute -right-2 -bottom-1 -scale-x-100 pointer-events-none select-none z-0 opacity-90"
             />
 
-            <div
-              className="relative z-10 grid grid-cols-5 px-1.5 pt-1.5 pb-2 items-end bg-no-repeat bg-center drop-shadow-lg"
-              style={{
-                backgroundImage: "url('/assets/ui/nav_dock_bg.png')",
-                backgroundSize: '100% 100%',
-              }}
-            >
+            <div className="relative z-10 grid grid-cols-5 gap-1 px-1.5 pt-1.5 pb-2 items-end bg-gradient-to-b from-[#fff9ed] to-[#f2dec0] border-[2.5px] border-[#b88652] rounded-[24px] shadow-[0_4px_0_#9d7145,0_8px_18px_rgba(45,22,8,0.28)]">
               {[
                 { id: 'home', spriteKey: 'home', ar: 'البيت', translit: 'El-beit', es: 'Casa', en: 'Home' },
                 { id: 'decor', spriteKey: 'decor', ar: 'زينة', translit: 'Zeena', es: 'Decor', en: 'Decor' },
@@ -1184,19 +1178,21 @@ export default function App() {
                       }
                       setActiveTab(tab.id);
                     }}
-                    className={`ui-press relative flex flex-col items-center justify-center cursor-pointer transition-transform ${
-                      isActive ? '-translate-y-1.5 scale-105 home-active-glow' : ''
+                    className={`ui-press relative flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1 px-0.5 cursor-pointer transition-all ${
+                      isActive
+                        ? '-mt-3 bg-gradient-to-b from-[#a8e86b] to-[#68c23b] border-2 border-[#3e7d22] shadow-[0_3px_0_#3e7d22]'
+                        : 'hover:bg-[#ebd3b0]/45'
                     } ${tab.badge > 0 && !isActive ? 'idle-wiggle' : ''}`}
                   >
                     {tab.badge > 0 && (
-                      <span className="min-w-4 h-4 px-1 rounded-full bg-[#e53935] border border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute -top-1 right-1 shadow-sm z-20">
+                      <span className="min-w-4 h-4 px-1 rounded-full bg-[#e53935] border border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute -top-1 right-0.5 shadow-sm z-20">
                         {tab.badge > 99 ? '99+' : tab.badge}
                       </span>
                     )}
                     <img
                       src={iconSrc}
                       alt={tab.ar}
-                      className="w-10 h-9 object-contain pointer-events-none select-none"
+                      className="w-9 h-8 object-contain pointer-events-none select-none drop-shadow-sm"
                     />
                     <ArabicText
                       ar={tab.ar}
