@@ -777,7 +777,7 @@ export default function App() {
                   title="المهام • Missions"
                 >
                   <img
-                    src="/assets/ui/side_card_missions.png"
+                    src="/assets/ui/side_card_missions.png?v=2"
                     alt="المهام Missions"
                     className="w-full h-full object-contain pointer-events-none select-none"
                   />
@@ -793,7 +793,7 @@ export default function App() {
                   title="الحي • Town"
                 >
                   <img
-                    src="/assets/ui/side_card_town.png"
+                    src="/assets/ui/side_card_town.png?v=2"
                     alt="الحي El-haay Town"
                     className="w-full h-full object-contain pointer-events-none select-none"
                   />
@@ -805,11 +805,11 @@ export default function App() {
                     sfx.click();
                     switchSceneWithTransition('market', 'داخلين السوق...');
                   }}
-                  className="ui-press relative w-[66px] h-[80px] cursor-pointer drop-shadow-md"
+                  className="ui-press relative w-[68px] h-[74px] cursor-pointer drop-shadow-md"
                   title="السوق • Market"
                 >
                   <img
-                    src="/assets/ui/side_card_market.png"
+                    src="/assets/ui/side_card_market.png?v=2"
                     alt="السوق Market"
                     className="w-full h-full object-contain pointer-events-none select-none"
                   />
@@ -835,7 +835,7 @@ export default function App() {
                 title="عادات • Habits"
               >
                 <img
-                  src="/assets/ui/side_card_habits.png"
+                  src="/assets/ui/side_card_habits.png?v=2"
                   alt="عادات Habits"
                   className="w-full h-full object-contain pointer-events-none select-none"
                 />
