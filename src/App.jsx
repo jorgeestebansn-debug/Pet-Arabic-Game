@@ -449,6 +449,37 @@ export default function App() {
             />
             <LibraryScene
               gameState={gameState}
+              onBuyBook={(book) => {
+                if (!book || gameState.coins < (book.price || 0)) return false;
+                setGameState((prev) => {
+                  const prevOwned = prev.ownedBooks || [];
+                  if (prevOwned.includes(book.id)) return prev;
+                  return applyXpAndCoins(prev, -(book.price || 0), 10, {
+                    ownedBooks: [...prevOwned, book.id],
+                  });
+                });
+                return true;
+              }}
+              onSaveVocabWord={(wordObj) => {
+                setGameState((prev) => {
+                  const list = prev.savedVocabulary || [];
+                  if (list.some((w) => w.id === wordObj.id || w.ar === wordObj.ar)) {
+                    return prev;
+                  }
+                  return {
+                    ...prev,
+                    savedVocabulary: [wordObj, ...list],
+                  };
+                });
+              }}
+              onRemoveVocabWord={(wordId) => {
+                setGameState((prev) => ({
+                  ...prev,
+                  savedVocabulary: (prev.savedVocabulary || []).filter(
+                    (w) => w.id !== wordId && w.ar !== wordId
+                  ),
+                }));
+              }}
               onCompleteReading={(text) => {
                 setGameState((prev) => {
                   const prevDone = prev.completedReadings || [];

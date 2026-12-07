@@ -5,8 +5,21 @@ import LibraryReaderModal from '../library/LibraryReaderModal';
 import { audioService } from '../../services/audioService';
 import { sfx } from '../../services/sfxService';
 
-function buildArnoobaDialogue({ step = 'greeting', userGender = 'm' }) {
+function buildArnoobaDialogue({ step = 'greeting', book = null, userGender = 'm' }) {
   const isFem = userGender === 'f';
+
+  if (step === 'book_purchased' && book) {
+    return {
+      ar: isFem
+        ? `مبروك عليكي كتاب ${book.title.ar}! استمتعي بالقراية.`
+        : `مبروك عليك كتاب ${book.title.ar}! استمتع بالقراية.`,
+      translit: isFem
+        ? `Mabrook aleiki ketab ${book.title.translit}! Estamte'i bel-qeraya.`
+        : `Mabrook aleik ketab ${book.title.translit}! Estamte' bel-qeraya.`,
+      es: `¡Felicidades por tu libro ${book.title.es}! Disfruta la lectura.`,
+      en: `Congrats on your book ${book.title.en}! Enjoy reading.`,
+    };
+  }
 
   if (step === 'reading_completed') {
     return {
@@ -35,18 +48,26 @@ function buildArnoobaDialogue({ step = 'greeting', userGender = 'm' }) {
 
 export default function LibraryScene({
   gameState,
+  onBuyBook,
+  onSaveVocabWord,
+  onRemoveVocabWord,
   onCompleteReading,
   onGoHome,
 }) {
-  const [dialogueStep, setDialogueStep] = useState('greeting');
+  const [dialogueState, setDialogueState] = useState({ step: 'greeting', book: null });
   const [typedText, setTypedText] = useState('');
   const [showReader, setShowReader] = useState(false);
   const [isJumping, setIsJumping] = useState(false);
   const [bunnySparkles, setBunnySparkles] = useState(false);
 
   const dialogue = useMemo(
-    () => buildArnoobaDialogue({ step: dialogueStep, userGender: gameState.userGender }),
-    [dialogueStep, gameState.userGender]
+    () =>
+      buildArnoobaDialogue({
+        step: dialogueState.step,
+        book: dialogueState.book,
+        userGender: gameState.userGender,
+      }),
+    [dialogueState, gameState.userGender]
   );
 
   useEffect(() => {
@@ -65,7 +86,7 @@ export default function LibraryScene({
     sfx.click();
     setBunnySparkles(true);
     setTimeout(() => setBunnySparkles(false), 1200);
-    setDialogueStep('greeting');
+    setDialogueState({ step: 'greeting', book: null });
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -76,10 +97,27 @@ export default function LibraryScene({
     audioService.playDialogue({ arabic: greet.ar, rate: 1.0 });
   };
 
+  const handleBuyBook = (book) => {
+    const ok = onBuyBook?.(book);
+    if (ok) {
+      setDialogueState({ step: 'book_purchased', book });
+      const msg = buildArnoobaDialogue({
+        step: 'book_purchased',
+        book,
+        userGender: gameState.userGender,
+      });
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      audioService.playDialogue({ arabic: msg.ar, rate: 1.0 });
+    }
+    return ok;
+  };
+
   const handleCompleteReading = (text) => {
     onCompleteReading?.(text);
     setShowReader(false);
-    setDialogueStep('reading_completed');
+    setDialogueState({ step: 'reading_completed', book: null });
     setIsJumping(true);
     setTimeout(() => setIsJumping(false), 1000);
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -210,6 +248,9 @@ export default function LibraryScene({
       {showReader && (
         <LibraryReaderModal
           gameState={gameState}
+          onBuyBook={handleBuyBook}
+          onSaveVocabWord={onSaveVocabWord}
+          onRemoveVocabWord={onRemoveVocabWord}
           onCompleteReading={handleCompleteReading}
           onClose={() => setShowReader(false)}
         />
