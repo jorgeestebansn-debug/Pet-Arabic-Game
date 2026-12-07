@@ -4,6 +4,7 @@ import HouseMiniMap from './HouseMiniMap';
 import ItemPixelIcon from './ItemPixelIcon';
 import BottomChestDrawer from './BottomChestDrawer';
 import { SHOP_ITEMS } from '../data/shopItems';
+import { ROOM_BACKGROUNDS } from '../data/backgrounds';
 import { sfx } from '../services/sfxService';
 
 const DEFAULT_ROOMS = [
@@ -66,10 +67,11 @@ export default function HouseScene({
   const petXRef = useRef(petX);
   petXRef.current = petX;
 
-  const isBlankRoom = activeRoom.backgroundId === 'bg_blank_white';
-  const bgSrc = isBlankRoom
-    ? null
-    : `/assets/backgrounds/${activeRoom.backgroundId || 'bg_cozy_wood'}.png?v=2`;
+  const validBgId = ROOM_BACKGROUNDS.some((b) => b.id === activeRoom.backgroundId)
+    ? activeRoom.backgroundId
+    : 'bg_cozy_wood';
+  const isBlankRoom = false;
+  const bgSrc = `/assets/backgrounds/${validBgId}.png?v=3`;
 
   const updateCameraForPet = (xPct) => {
     const vp = viewportRef.current;
