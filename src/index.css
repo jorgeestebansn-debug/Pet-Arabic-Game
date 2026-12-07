@@ -438,3 +438,44 @@
   background: #c59867;
   border-radius: 9999px;
 }
+
+/* ==================== MICRO-ANIMACIONES UI JUGOSAS ==================== */
+.btn-cozy-bounce {
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.15s ease;
+  will-change: transform;
+}
+
+.btn-cozy-bounce:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.btn-cozy-bounce:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+@keyframes idleWiggle {
+  0%, 84%, 100% {
+    transform: rotate(0deg);
+  }
+  87% {
+    transform: rotate(-2.5deg);
+  }
+  91% {
+    transform: rotate(2.5deg);
+  }
+  95% {
+    transform: rotate(-1.5deg);
+  }
+  98% {
+    transform: rotate(1deg);
+  }
+}
+
+.idle-wiggle {
+  animation: idleWiggle 6s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.home-active-glow {
+  filter: drop-shadow(0 0 10px rgba(132, 224, 96, 0.72)) drop-shadow(0 5px 8px rgba(45, 22, 8, 0.35));
+}

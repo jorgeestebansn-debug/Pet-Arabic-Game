@@ -114,10 +114,14 @@ export default function HudBar({
               sfx.click();
               onOpenSettings?.();
             }}
-            className="cozy-btn w-9 h-9 rounded-2xl flex items-center justify-center p-0 shrink-0"
+            className="btn-cozy-bounce w-10 h-10 flex items-center justify-center p-0 shrink-0 cursor-pointer drop-shadow-md"
             title="إعدادات"
           >
-            <GearIcon className="w-5 h-5" />
+            <img
+              src="/assets/ui/settings_btn.png"
+              alt="إعدادات"
+              className="w-10 h-10 object-contain pointer-events-none select-none"
+            />
           </button>
         </div>
       </div>

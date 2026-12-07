@@ -85,11 +85,18 @@ export default function DailyWordCard({
     <div className="pointer-events-auto w-[224px] sm:w-[236px] max-w-[65%] bg-[#FFFDF5]/95 border-[2.5px] border-[#5C2E16] rounded-2xl shadow-[0_4px_0_rgba(92,46,22,0.22)] px-2.5 py-2 relative z-20">
       {/* Encabezado: كلمة اليوم */}
       <div className="flex items-center justify-between gap-1 pb-1 border-b border-[#ead8bc]">
-        <span className="text-[10px] font-black text-[#8a4f24] leading-tight truncate">
-          {nativeLang === 'en'
-            ? '✨ كلمة اليوم · Word of the Day'
-            : '✨ كلمة اليوم · Palabra del día'}
-        </span>
+        <div className="flex items-center gap-1 min-w-0">
+          <img
+            src="/assets/ui/word_of_day_bookmark.png"
+            alt=""
+            className="w-4 h-5 object-contain shrink-0 pointer-events-none select-none"
+          />
+          <span className="text-[10px] font-black text-[#8a4f24] leading-tight truncate">
+            {nativeLang === 'en'
+              ? 'كلمة اليوم · Word of the Day'
+              : 'كلمة اليوم · Palabra del día'}
+          </span>
+        </div>
         {justClaimedToast && (
           <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-[#e8f5e9] text-[#2e7d32] shrink-0 animate-bounce">
             +5🪙 +10XP
@@ -136,7 +143,7 @@ export default function DailyWordCard({
         <button
           type="button"
           onClick={() => speakWord(1.0)}
-          className="py-1 px-1 rounded-xl bg-[#ffd04d] border-[1.5px] border-[#8a5a18] text-[#3d2314] font-arabic font-black text-[10px] leading-tight shadow-sm active:translate-y-0.5 transition cursor-pointer"
+          className="btn-cozy-bounce py-1 px-1 rounded-xl bg-[#ffd04d] border-[1.5px] border-[#8a5a18] text-[#3d2314] font-arabic font-black text-[10px] leading-tight shadow-sm cursor-pointer"
         >
           🔊 اسمع
         </button>
@@ -144,7 +151,7 @@ export default function DailyWordCard({
         <button
           type="button"
           onClick={() => speakWord(0.75)}
-          className="py-1 px-1 rounded-xl bg-[#cfe8ff] border-[1.5px] border-[#4b80b5] text-[#1d3f63] font-arabic font-black text-[10px] leading-tight shadow-sm active:translate-y-0.5 transition cursor-pointer"
+          className="btn-cozy-bounce py-1 px-1 rounded-xl bg-[#cfe8ff] border-[1.5px] border-[#4b80b5] text-[#1d3f63] font-arabic font-black text-[10px] leading-tight shadow-sm cursor-pointer"
         >
           🐢 بالراحة
         </button>
@@ -152,7 +159,7 @@ export default function DailyWordCard({
         <button
           type="button"
           onClick={handleSave}
-          className={`py-1 px-1 rounded-xl border-[1.5px] font-arabic font-black text-[10px] leading-tight shadow-sm active:translate-y-0.5 transition cursor-pointer ${
+          className={`btn-cozy-bounce py-1 px-1 rounded-xl border-[1.5px] font-arabic font-black text-[10px] leading-tight shadow-sm cursor-pointer ${
             isSaved
               ? 'bg-[#e8f5e9] border-[#4caf50] text-[#2e7d32]'
               : 'bg-[#f5e3c6] border-[#9c6b3b] text-[#4a2810]'

@@ -758,53 +758,10 @@ export default function App() {
               />
             </div>
 
-            {/* أزرار الجنب + الصاحب في النص */}
-            <div className="relative flex items-end justify-center pb-5 pointer-events-auto">
-              {/* العمود الشمال: دردشة "اسألني" فوق "مهمات" */}
-              <div className="absolute left-0 bottom-12 flex flex-col gap-2.5 items-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    switchSceneWithTransition('neighborhood');
-                  }}
-                  className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
-                >
-                  <span className="text-2xl leading-none">🏘️</span>
-                  <ArabicText ar="الحي" translit="El-hayy" es="Barrio" en="Town" variant="button" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => openTutorChatWith('')}
-                  className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
-                  title="اسألني لو مش فاهم كلمة"
-                >
-                  <ChatBubbleIcon className="w-9 h-9" />
-                  <ArabicText ar="اسألني" translit="Es'alni" es="Preguntar" en="Ask" variant="button" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    setMissionsInitialSubTab('habits');
-                    setActiveTab('missions');
-                  }}
-                  className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
-                  title="عادات اليوم والتركيز"
-                >
-                  {(gameState.habits || []).some((h) => !h.completedToday) && (
-                    <span className="min-w-4 h-4 px-1 rounded-full bg-[#4CAF50] border-2 border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute -top-1 -right-1 shadow-sm">
-                      {(gameState.habits || []).filter((h) => !h.completedToday).length}
-                    </span>
-                  )}
-                  <span className="text-2xl leading-none">🌟</span>
-                  <span className="font-arabic font-extrabold text-xs text-[#3d2314]">
-                    عادات
-                  </span>
-                </button>
-
+            {/* أزرار الجنب (Sprites) + الصاحب في النص */}
+            <div className="relative flex items-end justify-center pb-5 pointer-events-none">
+              {/* العمود الشمال: المهام • تعلم (الحي/المكتبة) • السوق */}
+              <div className="absolute left-1 bottom-8 flex flex-col gap-2 items-center z-30 pointer-events-auto">
                 <button
                   type="button"
                   onClick={() => {
@@ -812,31 +769,72 @@ export default function App() {
                     setMissionsInitialSubTab('missions');
                     setActiveTab('missions');
                   }}
-                  className="relative cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
+                  className="btn-cozy-bounce relative w-[66px] h-[78px] cursor-pointer drop-shadow-md"
+                  title="المهام • Missions"
                 >
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#ef4444] border-2 border-[#fff9ee] absolute -top-1 -right-1 shadow-sm" />
-                  <MissionsBoardIcon className="w-9 h-9" />
-                  <span className="font-arabic font-extrabold text-xs text-[#3d2314]">
-                    مهمات
-                  </span>
+                  <img
+                    src="/assets/ui/missions_btn.png"
+                    alt="المهام Missions"
+                    className="w-full h-full object-contain pointer-events-none select-none"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    switchSceneWithTransition('neighborhood');
+                  }}
+                  className="btn-cozy-bounce relative w-[66px] h-[78px] cursor-pointer drop-shadow-md"
+                  title="تعلم في الحي والمكتبة • Learn"
+                >
+                  <img
+                    src="/assets/ui/learn_btn.png"
+                    alt="تعلم Learn"
+                    className="w-full h-full object-contain pointer-events-none select-none"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    switchSceneWithTransition('market', 'داخلين السوق...');
+                  }}
+                  className="btn-cozy-bounce relative w-[66px] h-[78px] cursor-pointer drop-shadow-md"
+                  title="السوق • Market"
+                >
+                  <img
+                    src="/assets/ui/market_btn.png"
+                    alt="السوق Market"
+                    className="w-full h-full object-contain pointer-events-none select-none"
+                  />
                 </button>
               </div>
 
               {/* الصاحب بيتحرك بحرية جوه HouseScene */}
               <div className="w-36 h-36 sm:w-40 sm:h-40 pointer-events-none" />
 
-              {/* اليمين: السوق */}
+              {/* اليمين: عادات (Habits) مع اهتزاز خفيف لو في عادات */}
               <button
                 type="button"
                 onClick={() => {
                   sfx.click();
-                  switchSceneWithTransition('market', 'داخلين السوق...');
+                  setMissionsInitialSubTab('habits');
+                  setActiveTab('missions');
                 }}
-                className="absolute right-0 bottom-12 cozy-card w-[74px] py-2 px-1 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5 transition"
+                className={`btn-cozy-bounce pointer-events-auto absolute right-1 bottom-10 z-30 w-[68px] h-[78px] cursor-pointer drop-shadow-md ${
+                  (gameState.habits || []).some((h) => !h.completedToday)
+                    ? 'idle-wiggle'
+                    : ''
+                }`}
+                title="عادات اليوم والتركيز • Habits"
               >
-                <span className="w-3.5 h-3.5 rounded-full bg-[#ef4444] border-2 border-[#fff9ee] absolute -top-1 -right-1 shadow-sm" />
-                <ShopAwningIcon className="w-9 h-9" />
-                <ArabicText ar="السوق" translit="Es-soo'" es="Mercado" en="Market" variant="button" />
+                <img
+                  src="/assets/ui/habits_btn.png"
+                  alt="عادات Habits"
+                  className="w-full h-full object-contain pointer-events-none select-none"
+                />
               </button>
             </div>
           </main>
@@ -1137,48 +1135,45 @@ export default function App() {
           </div>
         )}
 
-        {/* الشريط السفلي: البيت • زينة • كلماتي • صحبي • دولابي */}
+        {/* الشريط السفلي الجديد بالسبرايتات: البيت • ديكور • كلمات • حيواني • دولابي */}
         {activeTab !== 'inventory' && activeTab !== 'decor' && (
-          <nav className="absolute bottom-2.5 inset-x-2.5 z-30 select-none">
-          <div className="bg-gradient-to-b from-[#fff9ed] to-[#f2dec0] border-[3px] border-[#c49766] rounded-[26px] shadow-[0_5px_0_#9d7145,0_10px_22px_rgba(45,22,8,0.28)] grid grid-cols-5 px-1 py-1 items-end">
-            {dockTabs.map(({ id, label, translit, es, en, Icon, badge }) => {
-              const isActive = activeTab === id;
-
+          <nav className="absolute bottom-2 inset-x-2 z-40 flex justify-around items-end gap-0.5 select-none pointer-events-auto">
+            {[
+              { id: 'home', sprite: '/assets/ui/home_active_btn.png', alt: 'البيت Home', isHome: true },
+              { id: 'decor', sprite: '/assets/ui/decor_btn.png', alt: 'ديكور Decor' },
+              { id: 'vocab', sprite: '/assets/ui/words_btn.png', alt: 'كلمات Words', wiggle: savedVocabCount > 0 },
+              { id: 'pet', sprite: '/assets/ui/pet_btn.png', alt: 'حيواني Pet' },
+              { id: 'inventory', sprite: '/assets/ui/closet_btn.png', alt: 'دولابي Closet' },
+            ].map((tab) => {
+              const isActive = activeTab === tab.id;
               return (
                 <button
-                  key={id}
+                  key={tab.id}
                   type="button"
                   onClick={() => {
                     sfx.click();
-                    setActiveTab(id);
+                    setActiveTab(tab.id);
                   }}
-                  className={`relative flex flex-col items-center justify-center transition-all cursor-pointer ${
-                    isActive
-                      ? '-mt-4 py-2 px-0.5 rounded-[20px] bg-gradient-to-b from-[#ffe47a] to-[#ffc436] border-[3px] border-[#ffffff] outline outline-2 outline-[#d18617] shadow-[0_4px_0_#b56f0c]'
-                      : 'py-1.5 px-0.5 rounded-2xl hover:bg-[#ebd3b0]/45'
-                  }`}
+                  className={`btn-cozy-bounce relative flex items-center justify-center cursor-pointer transition-transform ${
+                    tab.isHome
+                      ? isActive
+                        ? 'w-[22%] max-w-[88px] -translate-y-1.5 scale-105 home-active-glow'
+                        : 'w-[20%] max-w-[78px] drop-shadow-md opacity-90'
+                      : isActive
+                        ? 'w-[20%] max-w-[78px] -translate-y-1.5 scale-105 drop-shadow-lg brightness-105'
+                        : 'w-[19%] max-w-[74px] drop-shadow-md'
+                  } ${tab.wiggle && !isActive ? 'idle-wiggle' : ''}`}
+                  title={tab.alt}
                 >
-                  {badge > 0 && (
-                    <span className="min-w-4 h-4 px-1 rounded-full bg-[#e53935] border border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute top-0.5 right-0.5 shadow-sm z-10">
-                      {badge > 99 ? '99+' : badge}
-                    </span>
-                  )}
-                  {isActive && (
-                    <svg
-                      viewBox="0 0 28 20"
-                      className="w-5 h-4 absolute -top-4 left-1 pointer-events-none"
-                    >
-                      <line x1="6" y1="15" x2="2" y2="6" stroke="#ffd24c" strokeWidth="3.5" strokeLinecap="round" />
-                      <line x1="15" y1="13" x2="16" y2="3" stroke="#ffd24c" strokeWidth="3.5" strokeLinecap="round" />
-                    </svg>
-                  )}
-                  <Icon className="w-7 h-7" />
-                  <ArabicText ar={label} translit={translit} es={es} en={en} variant="nav" />
+                  <img
+                    src={tab.sprite}
+                    alt={tab.alt}
+                    className="w-full h-auto object-contain pointer-events-none select-none"
+                  />
                 </button>
               );
             })}
-          </div>
-        </nav>
+          </nav>
         )}
           </>
         )}
