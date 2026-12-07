@@ -28,6 +28,7 @@ import SettingsModal from './components/SettingsModal';
 import DebugCalibrationPanel from './components/DebugCalibrationPanel';
 import RoomDialogueBubbles from './components/RoomDialogueBubbles';
 import DailyWordCard from './components/DailyWordCard';
+import SavedVocabModal from './components/SavedVocabModal';
 import NeighborhoodModal from './components/NeighborhoodModal';
 import RpgDialogueScene from './components/RpgDialogueScene';
 import LevelUpModal from './components/LevelUpModal';
@@ -393,9 +394,18 @@ export default function App() {
     return <AdoptionScreen onAdopt={handleAdopt} />;
   }
 
+  const VocabBookIcon = ({ className = 'w-7 h-7' }) => (
+    <span className={`${className} flex items-center justify-center text-2xl leading-none`}>
+      📘
+    </span>
+  );
+
+  const savedVocabCount = (gameState.savedVocabulary || []).length;
+
   const dockTabs = [
     { id: 'home', label: 'البيت', translit: 'El-beit', es: 'Casa', en: 'Home', Icon: HouseIcon },
     { id: 'decor', label: 'زينة', translit: 'Zeena', es: 'Decor', en: 'Decor', Icon: SproutIcon },
+    { id: 'vocab', label: 'كلماتي', translit: 'Kelmati', es: 'Palabras', en: 'Words', Icon: VocabBookIcon, badge: savedVocabCount },
     { id: 'pet', label: 'صحبي', translit: 'Sahbi', es: 'Mascota', en: 'Pet', Icon: PawIcon },
     { id: 'inventory', label: 'دولابي', translit: 'Dolabi', es: 'Armario', en: 'Closet', Icon: ChestIcon },
   ];
@@ -1074,6 +1084,31 @@ export default function App() {
               />
             )}
 
+            {activeTab === 'vocab' && (
+              <SavedVocabModal
+                gameState={gameState}
+                onToggleMastery={(wordId) => {
+                  setGameState((prev) => ({
+                    ...prev,
+                    savedVocabulary: (prev.savedVocabulary || []).map((w) =>
+                      w.id === wordId || w.ar === wordId
+                        ? { ...w, mastery: (w.mastery || 0) >= 2 ? 0 : 2 }
+                        : w
+                    ),
+                  }));
+                }}
+                onRemoveWord={(wordId) => {
+                  setGameState((prev) => ({
+                    ...prev,
+                    savedVocabulary: (prev.savedVocabulary || []).filter(
+                      (w) => w.id !== wordId && w.ar !== wordId
+                    ),
+                  }));
+                }}
+                onClose={() => setActiveTab('home')}
+              />
+            )}
+
             {activeTab === 'settings' && (
               <SettingsModal
                 gameState={gameState}
@@ -1090,11 +1125,11 @@ export default function App() {
           </div>
         )}
 
-        {/* الشريط السفلي: البيت • زينة • صحبي • دولابي */}
+        {/* الشريط السفلي: البيت • زينة • كلماتي • صحبي • دولابي */}
         {activeTab !== 'inventory' && activeTab !== 'decor' && (
           <nav className="absolute bottom-2.5 inset-x-2.5 z-30 select-none">
-          <div className="bg-gradient-to-b from-[#fff9ed] to-[#f2dec0] border-[3px] border-[#c49766] rounded-[26px] shadow-[0_5px_0_#9d7145,0_10px_22px_rgba(45,22,8,0.28)] grid grid-cols-4 px-1.5 py-1 items-end">
-            {dockTabs.map(({ id, label, translit, es, en, Icon }) => {
+          <div className="bg-gradient-to-b from-[#fff9ed] to-[#f2dec0] border-[3px] border-[#c49766] rounded-[26px] shadow-[0_5px_0_#9d7145,0_10px_22px_rgba(45,22,8,0.28)] grid grid-cols-5 px-1 py-1 items-end">
+            {dockTabs.map(({ id, label, translit, es, en, Icon, badge }) => {
               const isActive = activeTab === id;
 
               return (
@@ -1107,10 +1142,15 @@ export default function App() {
                   }}
                   className={`relative flex flex-col items-center justify-center transition-all cursor-pointer ${
                     isActive
-                      ? '-mt-4 py-2 px-1 rounded-[20px] bg-gradient-to-b from-[#ffe47a] to-[#ffc436] border-[3px] border-[#ffffff] outline outline-2 outline-[#d18617] shadow-[0_4px_0_#b56f0c]'
-                      : 'py-1.5 px-1 rounded-2xl hover:bg-[#ebd3b0]/45'
+                      ? '-mt-4 py-2 px-0.5 rounded-[20px] bg-gradient-to-b from-[#ffe47a] to-[#ffc436] border-[3px] border-[#ffffff] outline outline-2 outline-[#d18617] shadow-[0_4px_0_#b56f0c]'
+                      : 'py-1.5 px-0.5 rounded-2xl hover:bg-[#ebd3b0]/45'
                   }`}
                 >
+                  {badge > 0 && (
+                    <span className="min-w-4 h-4 px-1 rounded-full bg-[#e53935] border border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute top-0.5 right-0.5 shadow-sm z-10">
+                      {badge > 99 ? '99+' : badge}
+                    </span>
+                  )}
                   {isActive && (
                     <svg
                       viewBox="0 0 28 20"
