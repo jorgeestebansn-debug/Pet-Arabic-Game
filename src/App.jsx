@@ -762,10 +762,10 @@ export default function App() {
               />
             </div>
 
-            {/* أزرار الجنب (أيقونات نظيفة + نص ثلاثي اللغات) + الصاحب في النص */}
+            {/* أزرار الجنب بالسبرايتات الجديدة + الصاحب في النص */}
             <div className="relative flex items-end justify-center pb-5 pointer-events-none">
-              {/* العمود الشمال: المهام • تعلم (الحي/المكتبة) • السوق */}
-              <div className="absolute left-1 bottom-10 flex flex-col gap-2 items-center z-30 pointer-events-auto">
+              {/* العمود الشمال: المهام • الحي (Town) • السوق */}
+              <div className="absolute left-1 bottom-10 flex flex-col gap-1.5 items-center z-30 pointer-events-auto">
                 <button
                   type="button"
                   onClick={() => {
@@ -773,19 +773,13 @@ export default function App() {
                     setMissionsInitialSubTab('missions');
                     setActiveTab('missions');
                   }}
-                  className="ui-press relative cozy-card w-[70px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer drop-shadow-md"
+                  className="ui-press relative w-[66px] h-[80px] cursor-pointer drop-shadow-md"
+                  title="المهام • Missions"
                 >
                   <img
-                    src="/assets/ui/side_missions.png"
-                    alt="المهام"
-                    className="w-8 h-8 object-contain pointer-events-none select-none"
-                  />
-                  <ArabicText
-                    ar="المهام"
-                    translit="El-maham"
-                    es="Misiones"
-                    en="Missions"
-                    variant="nav"
+                    src="/assets/ui/side_card_missions.png"
+                    alt="المهام Missions"
+                    className="w-full h-full object-contain pointer-events-none select-none"
                   />
                 </button>
 
@@ -795,16 +789,26 @@ export default function App() {
                     sfx.click();
                     switchSceneWithTransition('neighborhood');
                   }}
-                  className="ui-press relative cozy-card w-[70px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer drop-shadow-md"
+                  className="ui-press relative w-[66px] h-[80px] cursor-pointer drop-shadow-md"
+                  title="الحي • Town"
                 >
-                  <span className="text-2xl leading-none">🏘️</span>
-                  <ArabicText
-                    ar="الحي"
-                    translit="El-hayy"
-                    es="Barrio"
-                    en="Town"
-                    variant="nav"
+                  <img
+                    src="/assets/ui/side_card_town.png"
+                    alt="الحي Town"
+                    className="w-full h-full object-contain pointer-events-none select-none"
                   />
+                  <div
+                    style={{ bottom: '12%', left: '8%', right: '8%' }}
+                    className="absolute flex items-center justify-center pointer-events-none"
+                  >
+                    <ArabicText
+                      ar="الحي"
+                      translit="El-hayy"
+                      es="Barrio"
+                      en="Town"
+                      variant="nav"
+                    />
+                  </div>
                 </button>
 
                 <button
@@ -813,19 +817,13 @@ export default function App() {
                     sfx.click();
                     switchSceneWithTransition('market', 'داخلين السوق...');
                   }}
-                  className="ui-press relative cozy-card w-[70px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer drop-shadow-md"
+                  className="ui-press relative w-[66px] h-[80px] cursor-pointer drop-shadow-md"
+                  title="السوق • Market"
                 >
                   <img
-                    src="/assets/ui/side_market.png"
-                    alt="السوق"
-                    className="w-8 h-8 object-contain pointer-events-none select-none"
-                  />
-                  <ArabicText
-                    ar="السوق"
-                    translit="Es-soo'"
-                    es="Mercado"
-                    en="Market"
-                    variant="nav"
+                    src="/assets/ui/side_card_market.png"
+                    alt="السوق Market"
+                    className="w-full h-full object-contain pointer-events-none select-none"
                   />
                 </button>
               </div>
@@ -841,30 +839,24 @@ export default function App() {
                   setMissionsInitialSubTab('habits');
                   setActiveTab('missions');
                 }}
-                className={`ui-press pointer-events-auto absolute right-1 bottom-12 z-30 cozy-card w-[70px] py-1.5 px-1 flex flex-col items-center gap-0.5 cursor-pointer drop-shadow-md ${
+                className={`ui-press pointer-events-auto absolute right-1 bottom-12 z-30 w-[66px] h-[80px] cursor-pointer drop-shadow-md ${
                   (gameState.habits || []).some((h) => !h.completedToday)
                     ? 'idle-wiggle'
                     : ''
                 }`}
+                title="عادات • Habits"
               >
                 {(gameState.habits || []).some((h) => !h.completedToday) && (
                   <img
                     src="/assets/ui/badge_dot.png"
                     alt=""
-                    className="w-4 h-4 absolute -top-1 -right-1 pointer-events-none select-none"
+                    className="w-4 h-4 absolute top-0 right-0 pointer-events-none select-none z-10"
                   />
                 )}
                 <img
-                  src="/assets/ui/side_habits.png"
-                  alt="عادات"
-                  className="w-8 h-8 object-contain pointer-events-none select-none"
-                />
-                <ArabicText
-                  ar="عادات"
-                  translit="Adat"
-                  es="Hábitos"
-                  en="Habits"
-                  variant="nav"
+                  src="/assets/ui/side_card_habits.png"
+                  alt="عادات Habits"
+                  className="w-full h-full object-contain pointer-events-none select-none"
                 />
               </button>
             </div>
