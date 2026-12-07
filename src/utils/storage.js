@@ -105,6 +105,7 @@ export const DEFAULT_GAME_STATE = {
   dailyEnergyGoal: 60,
   lastHabitResetDate: getTodayDateStr(),
   dailyBonusClaimedDate: null,
+  lastDailyWordDate: null,
   activeTimer: null,
   visualAids: {
     showArabic: true,

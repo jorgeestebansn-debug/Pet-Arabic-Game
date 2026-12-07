@@ -1,0 +1,2130 @@
+[
+  {
+    "id": "w_001",
+    "ar": "ثاني",
+    "translit": "Thani",
+    "es": "Otra vez",
+    "en": "Again"
+  },
+  {
+    "id": "w_002",
+    "ar": "تملي",
+    "translit": "Tamalli",
+    "es": "Siempre",
+    "en": "Always"
+  },
+  {
+    "id": "w_003",
+    "ar": "إتغاظ",
+    "translit": "Itghaz",
+    "es": "Enojado",
+    "en": "Angry"
+  },
+  {
+    "id": "w_004",
+    "ar": "جاوب",
+    "translit": "Gawib",
+    "es": "Respuesta",
+    "en": "Answer"
+  },
+  {
+    "id": "w_005",
+    "ar": "بتنجان",
+    "translit": "Bitingan",
+    "es": "Berenjena",
+    "en": "Aubergine"
+  },
+  {
+    "id": "w_006",
+    "ar": "طنط",
+    "translit": "Tant",
+    "es": "Tía",
+    "en": "Aunt"
+  },
+  {
+    "id": "w_007",
+    "ar": "مولود",
+    "translit": "Mawlood",
+    "es": "Bebé",
+    "en": "Baby"
+  },
+  {
+    "id": "w_008",
+    "ar": "وراني",
+    "translit": "Warrani",
+    "es": "Espalda",
+    "en": "Back"
+  },
+  {
+    "id": "w_009",
+    "ar": "وحش",
+    "translit": "Wihish",
+    "es": "Malo",
+    "en": "Bad"
+  },
+  {
+    "id": "w_010",
+    "ar": "سبت",
+    "translit": "Sabat",
+    "es": "Canasta",
+    "en": "Basket"
+  },
+  {
+    "id": "w_011",
+    "ar": "إزازة",
+    "translit": "Izaza",
+    "es": "Botella",
+    "en": "Bottle"
+  },
+  {
+    "id": "w_012",
+    "ar": "عيش بلدي",
+    "translit": "'eesh baladi",
+    "es": "Pan",
+    "en": "Bread"
+  },
+  {
+    "id": "w_013",
+    "ar": "فطار",
+    "translit": "Fitar",
+    "es": "Desayuno",
+    "en": "Breakfast"
+  },
+  {
+    "id": "w_014",
+    "ar": "كبري",
+    "translit": "Kubri",
+    "es": "Puente",
+    "en": "Bridge"
+  },
+  {
+    "id": "w_015",
+    "ar": "بص",
+    "translit": "Bass",
+    "es": "Autobús",
+    "en": "Bus"
+  },
+  {
+    "id": "w_016",
+    "ar": "إبل",
+    "translit": "Ibil",
+    "es": "Camello",
+    "en": "Camel"
+  },
+  {
+    "id": "w_017",
+    "ar": "عربية",
+    "translit": "'arabiya",
+    "es": "Coche",
+    "en": "Car"
+  },
+  {
+    "id": "w_018",
+    "ar": "مشاية",
+    "translit": "Mashshaya",
+    "es": "Alfombra",
+    "en": "Carpet"
+  },
+  {
+    "id": "w_019",
+    "ar": "رخص",
+    "translit": "Rikhis",
+    "es": "Barato",
+    "en": "Cheap"
+  },
+  {
+    "id": "w_020",
+    "ar": "فرخة",
+    "translit": "Farkha",
+    "es": "Pollo",
+    "en": "Chicken"
+  },
+  {
+    "id": "w_021",
+    "ar": "نضف",
+    "translit": "Nidif",
+    "es": "Limpio",
+    "en": "Clean"
+  },
+  {
+    "id": "w_022",
+    "ar": "هدوم",
+    "translit": "Hudoom",
+    "es": "Ropa",
+    "en": "Clothes"
+  },
+  {
+    "id": "w_023",
+    "ar": "بلطو",
+    "translit": "Baltw",
+    "es": "Abrigo",
+    "en": "Coat"
+  },
+  {
+    "id": "w_024",
+    "ar": "بن",
+    "translit": "Bunn",
+    "es": "Café",
+    "en": "Coffee"
+  },
+  {
+    "id": "w_025",
+    "ar": "سقع",
+    "translit": "Siqi'",
+    "es": "Frío",
+    "en": "Cold"
+  },
+  {
+    "id": "w_026",
+    "ar": "جه",
+    "translit": "Gih",
+    "es": "Venir",
+    "en": "Come"
+  },
+  {
+    "id": "w_027",
+    "ar": "أجل",
+    "translit": "Agal",
+    "es": "Dátil",
+    "en": "Date"
+  },
+  {
+    "id": "w_028",
+    "ar": "هجر",
+    "translit": "Hagar",
+    "es": "Desierto",
+    "en": "Desert"
+  },
+  {
+    "id": "w_029",
+    "ar": "ميا ة صرف",
+    "translit": "Maya sarf",
+    "es": "Sucio",
+    "en": "Dirty"
+  },
+  {
+    "id": "w_030",
+    "ar": "جرع",
+    "translit": "Gara'",
+    "es": "Bebida",
+    "en": "Drink"
+  },
+  {
+    "id": "w_031",
+    "ar": "سواق",
+    "translit": "Sawwaq",
+    "es": "Conductor",
+    "en": "Driver"
+  },
+  {
+    "id": "w_032",
+    "ar": "ودن",
+    "translit": "Widn",
+    "es": "Oreja",
+    "en": "Ear"
+  },
+  {
+    "id": "w_033",
+    "ar": "بدري",
+    "translit": "Badri",
+    "es": "Temprano",
+    "en": "Early"
+  },
+  {
+    "id": "w_034",
+    "ar": "كل",
+    "translit": "Kal",
+    "es": "Comer",
+    "en": "Eat"
+  },
+  {
+    "id": "w_035",
+    "ar": "غلي",
+    "translit": "Ghili",
+    "es": "Caro",
+    "en": "Expensive"
+  },
+  {
+    "id": "w_036",
+    "ar": "خد با له من",
+    "translit": "Khad bal-uh min",
+    "es": "Ojo",
+    "en": "Eye"
+  },
+  {
+    "id": "w_037",
+    "ar": "وش",
+    "translit": "Wishsh",
+    "es": "Cara",
+    "en": "Face"
+  },
+  {
+    "id": "w_038",
+    "ar": "عيلة",
+    "translit": "'ayla",
+    "es": "Familia",
+    "en": "Family"
+  },
+  {
+    "id": "w_039",
+    "ar": "مقدم",
+    "translit": "Mu'addim",
+    "es": "Rápido",
+    "en": "Fast"
+  },
+  {
+    "id": "w_040",
+    "ar": "ليقي",
+    "translit": "Leeqi",
+    "es": "Encontrar",
+    "en": "Find"
+  },
+  {
+    "id": "w_041",
+    "ar": "والع",
+    "translit": "Wali'",
+    "es": "Fuego",
+    "en": "Fire"
+  },
+  {
+    "id": "w_042",
+    "ar": "صاد",
+    "translit": "Sad",
+    "es": "Pescado",
+    "en": "Fish"
+  },
+  {
+    "id": "w_043",
+    "ar": "أكل",
+    "translit": "Akl",
+    "es": "Comida",
+    "en": "Food"
+  },
+  {
+    "id": "w_044",
+    "ar": "نسي",
+    "translit": "Nisi",
+    "es": "Olvidar",
+    "en": "Forget"
+  },
+  {
+    "id": "w_045",
+    "ar": "فضي",
+    "translit": "Fidi",
+    "es": "Gratis",
+    "en": "Free"
+  },
+  {
+    "id": "w_046",
+    "ar": "طازة",
+    "translit": "Taza",
+    "es": "Fresco",
+    "en": "Fresh"
+  },
+  {
+    "id": "w_047",
+    "ar": "د مه خفيف",
+    "translit": "Damm-uh khafeef",
+    "es": "Gracioso",
+    "en": "Funny"
+  },
+  {
+    "id": "w_048",
+    "ar": "بقشيش",
+    "translit": "Ba'sheesh",
+    "es": "Regalo",
+    "en": "Gift"
+  },
+  {
+    "id": "w_049",
+    "ar": "إدى",
+    "translit": "Idda",
+    "es": "Dar",
+    "en": "Give"
+  },
+  {
+    "id": "w_050",
+    "ar": "إزاز",
+    "translit": "Izaz",
+    "es": "Vaso",
+    "en": "Glass"
+  },
+  {
+    "id": "w_051",
+    "ar": "نضارة",
+    "translit": "Naddara",
+    "es": "Lentes",
+    "en": "Glasses"
+  },
+  {
+    "id": "w_052",
+    "ar": "راح",
+    "translit": "Rah",
+    "es": "Ir",
+    "en": "Go"
+  },
+  {
+    "id": "w_053",
+    "ar": "كويس",
+    "translit": "Kuwayis",
+    "es": "Bueno",
+    "en": "Good"
+  },
+  {
+    "id": "w_054",
+    "ar": "زيتي",
+    "translit": "Zeeti",
+    "es": "Verde",
+    "en": "Green"
+  },
+  {
+    "id": "w_055",
+    "ar": "إيد",
+    "translit": "Iyd",
+    "es": "Mano",
+    "en": "Hand"
+  },
+  {
+    "id": "w_056",
+    "ar": "بسط",
+    "translit": "Basat",
+    "es": "Feliz",
+    "en": "Happy"
+  },
+  {
+    "id": "w_057",
+    "ar": "بجد",
+    "translit": "Bi-gadd",
+    "es": "Duro / Difícil",
+    "en": "Hard"
+  },
+  {
+    "id": "w_058",
+    "ar": "برنيطة",
+    "translit": "Burneeta",
+    "es": "Sombrero",
+    "en": "Hat"
+  },
+  {
+    "id": "w_059",
+    "ar": "راس",
+    "translit": "Ras",
+    "es": "Cabeza",
+    "en": "Head"
+  },
+  {
+    "id": "w_060",
+    "ar": "صبا ح ا لفل",
+    "translit": "Sabah eel-ful",
+    "es": "Hola",
+    "en": "Hello"
+  },
+  {
+    "id": "w_061",
+    "ar": "مستعدة",
+    "translit": "Musta'idda",
+    "es": "Ayudar",
+    "en": "Help"
+  },
+  {
+    "id": "w_062",
+    "ar": "إدي",
+    "translit": "Iddi",
+    "es": "Aquí",
+    "en": "Here"
+  },
+  {
+    "id": "w_063",
+    "ar": "رجا",
+    "translit": "Raga",
+    "es": "Esperanza",
+    "en": "Hope"
+  },
+  {
+    "id": "w_064",
+    "ar": "خيل",
+    "translit": "Kheel",
+    "es": "Caballo",
+    "en": "Horse"
+  },
+  {
+    "id": "w_065",
+    "ar": "سخن",
+    "translit": "Sukhn",
+    "es": "Caliente",
+    "en": "Hot"
+  },
+  {
+    "id": "w_066",
+    "ar": "لوكندة",
+    "translit": "Lookanda",
+    "es": "Hotel",
+    "en": "Hotel"
+  },
+  {
+    "id": "w_067",
+    "ar": "دار",
+    "translit": "Dar",
+    "es": "Casa",
+    "en": "House"
+  },
+  {
+    "id": "w_068",
+    "ar": "إزاي",
+    "translit": "Izzai",
+    "es": "Cómo",
+    "en": "How"
+  },
+  {
+    "id": "w_069",
+    "ar": "جعان",
+    "translit": "Ga'an",
+    "es": "Hambriento",
+    "en": "Hungry"
+  },
+  {
+    "id": "w_070",
+    "ar": "جوز",
+    "translit": "Gooz",
+    "es": "Esposo",
+    "en": "Husband"
+  },
+  {
+    "id": "w_071",
+    "ar": "چاكت",
+    "translit": "Jakitt",
+    "es": "Chaqueta",
+    "en": "Jacket"
+  },
+  {
+    "id": "w_072",
+    "ar": "وظيفة",
+    "translit": "Wazeefa",
+    "es": "Empleo",
+    "en": "Job"
+  },
+  {
+    "id": "w_073",
+    "ar": "إنبساط",
+    "translit": "Inbisat",
+    "es": "Alegría",
+    "en": "Joy"
+  },
+  {
+    "id": "w_074",
+    "ar": "مفتاح",
+    "translit": "Muftah",
+    "es": "Llave",
+    "en": "Key"
+  },
+  {
+    "id": "w_075",
+    "ar": "نوع",
+    "translit": "Noo'",
+    "es": "Amable",
+    "en": "Kind"
+  },
+  {
+    "id": "w_076",
+    "ar": "مطبخ",
+    "translit": "Matbakh",
+    "es": "Cocina",
+    "en": "Kitchen"
+  },
+  {
+    "id": "w_077",
+    "ar": "مطوة",
+    "translit": "Matwa",
+    "es": "Cuchillo",
+    "en": "Knife"
+  },
+  {
+    "id": "w_078",
+    "ar": "لمبة نيون",
+    "translit": "Lamba naywn",
+    "es": "Lámpara",
+    "en": "Lamp"
+  },
+  {
+    "id": "w_079",
+    "ar": "متأخر",
+    "translit": "Mitakhkhar",
+    "es": "Tarde",
+    "en": "Late"
+  },
+  {
+    "id": "w_080",
+    "ar": "إتعلم",
+    "translit": "It'allim",
+    "es": "Aprender",
+    "en": "Learn"
+  },
+  {
+    "id": "w_081",
+    "ar": "ليمون",
+    "translit": "Laymoon",
+    "es": "Limón",
+    "en": "Lemon"
+  },
+  {
+    "id": "w_082",
+    "ar": "ليبيا",
+    "translit": "Leebya",
+    "es": "Biblioteca",
+    "en": "Library"
+  },
+  {
+    "id": "w_083",
+    "ar": "نور",
+    "translit": "Noor",
+    "es": "Luz",
+    "en": "Light"
+  },
+  {
+    "id": "w_084",
+    "ar": "ز يي ما",
+    "translit": "Zayi ma",
+    "es": "Gustar",
+    "en": "Like"
+  },
+  {
+    "id": "w_085",
+    "ar": "سبع",
+    "translit": "Sabb'",
+    "es": "León",
+    "en": "Lion"
+  },
+  {
+    "id": "w_086",
+    "ar": "ساكن",
+    "translit": "Sakin",
+    "es": "Vivir",
+    "en": "Live"
+  },
+  {
+    "id": "w_087",
+    "ar": "عالي",
+    "translit": "'ali",
+    "es": "Ruidoso",
+    "en": "Loud"
+  },
+  {
+    "id": "w_088",
+    "ar": "غرام",
+    "translit": "Gharam",
+    "es": "Amor",
+    "en": "Love"
+  },
+  {
+    "id": "w_089",
+    "ar": "بخت",
+    "translit": "Bakht",
+    "es": "Suerte",
+    "en": "Luck"
+  },
+  {
+    "id": "w_090",
+    "ar": "إتغدا",
+    "translit": "Itghadda",
+    "es": "Almuerzo",
+    "en": "Lunch"
+  },
+  {
+    "id": "w_091",
+    "ar": "خلى",
+    "translit": "Khalla",
+    "es": "Hacer",
+    "en": "Make"
+  },
+  {
+    "id": "w_092",
+    "ar": "يمكن",
+    "translit": "Yimkin",
+    "es": "Quizás",
+    "en": "Maybe"
+  },
+  {
+    "id": "w_093",
+    "ar": "لحمة",
+    "translit": "Lahma",
+    "es": "Carne",
+    "en": "Meat"
+  },
+  {
+    "id": "w_094",
+    "ar": "لبن",
+    "translit": "Laban",
+    "es": "Leche",
+    "en": "Milk"
+  },
+  {
+    "id": "w_095",
+    "ar": "مرايا",
+    "translit": "Miraya",
+    "es": "Espejo",
+    "en": "Mirror"
+  },
+  {
+    "id": "w_096",
+    "ar": "فلوس",
+    "translit": "Filoos",
+    "es": "Dinero",
+    "en": "Money"
+  },
+  {
+    "id": "w_097",
+    "ar": "صبح",
+    "translit": "Subh",
+    "es": "Mañana",
+    "en": "Morning"
+  },
+  {
+    "id": "w_098",
+    "ar": "مامة",
+    "translit": "Mama",
+    "es": "Madre",
+    "en": "Mother"
+  },
+  {
+    "id": "w_099",
+    "ar": "بق",
+    "translit": "Buqq",
+    "es": "Boca",
+    "en": "Mouth"
+  },
+  {
+    "id": "w_100",
+    "ar": "مزيكا",
+    "translit": "Mazzeeka",
+    "es": "Música",
+    "en": "Music"
+  },
+  {
+    "id": "w_101",
+    "ar": "لزوم",
+    "translit": "Luzoom",
+    "es": "Necesitar",
+    "en": "Need"
+  },
+  {
+    "id": "w_102",
+    "ar": "عمر ه ما",
+    "translit": "'umruh ma",
+    "es": "Nunca",
+    "en": "Never"
+  },
+  {
+    "id": "w_103",
+    "ar": "ليلي",
+    "translit": "Layli",
+    "es": "Noche",
+    "en": "Night"
+  },
+  {
+    "id": "w_104",
+    "ar": "مناخير",
+    "translit": "Manakheer",
+    "es": "Nariz",
+    "en": "Nose"
+  },
+  {
+    "id": "w_105",
+    "ar": "كشكول",
+    "translit": "Kashkool",
+    "es": "Cuaderno",
+    "en": "Notebook"
+  },
+  {
+    "id": "w_106",
+    "ar": "دلوقتي",
+    "translit": "Dilwaqti",
+    "es": "Ahora",
+    "en": "Now"
+  },
+  {
+    "id": "w_107",
+    "ar": "قدم",
+    "translit": "Qidim",
+    "es": "Viejo",
+    "en": "Old"
+  },
+  {
+    "id": "w_108",
+    "ar": "فاتح",
+    "translit": "Fatih",
+    "es": "Abrir",
+    "en": "Open"
+  },
+  {
+    "id": "w_109",
+    "ar": "برتقاني",
+    "translit": "Burtuqani",
+    "es": "Naranja",
+    "en": "Orange"
+  },
+  {
+    "id": "w_110",
+    "ar": "ورق",
+    "translit": "Waraq",
+    "es": "Papel",
+    "en": "Paper"
+  },
+  {
+    "id": "w_111",
+    "ar": "بسبور",
+    "translit": "Basboor",
+    "es": "Pasaporte",
+    "en": "Passport"
+  },
+  {
+    "id": "w_112",
+    "ar": "قبض",
+    "translit": "Qabd",
+    "es": "Pagar",
+    "en": "Pay"
+  },
+  {
+    "id": "w_113",
+    "ar": "فارة",
+    "translit": "Fara",
+    "es": "Avión",
+    "en": "Plane"
+  },
+  {
+    "id": "w_114",
+    "ar": "خش",
+    "translit": "Khashsh",
+    "es": "Jugar",
+    "en": "Play"
+  },
+  {
+    "id": "w_115",
+    "ar": "إتفضل",
+    "translit": "Itfaddal",
+    "es": "Por favor",
+    "en": "Please"
+  },
+  {
+    "id": "w_116",
+    "ar": "بإعتدال",
+    "translit": "Bi-i'tidal",
+    "es": "Bonito",
+    "en": "Pretty"
+  },
+  {
+    "id": "w_117",
+    "ar": "تمن",
+    "translit": "Taman",
+    "es": "Precio",
+    "en": "Price"
+  },
+  {
+    "id": "w_118",
+    "ar": "واطي",
+    "translit": "Wati",
+    "es": "Tranquilo",
+    "en": "Quiet"
+  },
+  {
+    "id": "w_119",
+    "ar": "طاب",
+    "translit": "Tab",
+    "es": "Listo",
+    "en": "Ready"
+  },
+  {
+    "id": "w_120",
+    "ar": "إفتكر",
+    "translit": "Iftakar",
+    "es": "Recordar",
+    "en": "Remember"
+  },
+  {
+    "id": "w_121",
+    "ar": "رجوع",
+    "translit": "Rugoo'",
+    "es": "Volver",
+    "en": "Return"
+  },
+  {
+    "id": "w_122",
+    "ar": "رز",
+    "translit": "Ruzz",
+    "es": "Arroz",
+    "en": "Rice"
+  },
+  {
+    "id": "w_123",
+    "ar": "ضرب",
+    "translit": "Darab",
+    "es": "Anillo",
+    "en": "Ring"
+  },
+  {
+    "id": "w_124",
+    "ar": "سكة",
+    "translit": "Sikka",
+    "es": "Camino",
+    "en": "Road"
+  },
+  {
+    "id": "w_125",
+    "ar": "سطح",
+    "translit": "Sath",
+    "es": "Techo",
+    "en": "Roof"
+  },
+  {
+    "id": "w_126",
+    "ar": "أوضة",
+    "translit": "Owda",
+    "es": "Habitación",
+    "en": "Room"
+  },
+  {
+    "id": "w_127",
+    "ar": "جري",
+    "translit": "Giri",
+    "es": "Correr",
+    "en": "Run"
+  },
+  {
+    "id": "w_128",
+    "ar": "زعلان",
+    "translit": "Za'lan",
+    "es": "Triste",
+    "en": "Sad"
+  },
+  {
+    "id": "w_129",
+    "ar": "مملح",
+    "translit": "Mimallah",
+    "es": "Salado",
+    "en": "Salty"
+  },
+  {
+    "id": "w_130",
+    "ar": "كوفيية",
+    "translit": "Koofiyya",
+    "es": "Bufanda",
+    "en": "Scarf"
+  },
+  {
+    "id": "w_131",
+    "ar": "شاف",
+    "translit": "Shaf",
+    "es": "Ver",
+    "en": "See"
+  },
+  {
+    "id": "w_132",
+    "ar": "حكم",
+    "translit": "Hakam",
+    "es": "Oración",
+    "en": "Sentence"
+  },
+  {
+    "id": "w_133",
+    "ar": "ضل",
+    "translit": "Dill",
+    "es": "Sombra",
+    "en": "Shadow"
+  },
+  {
+    "id": "w_134",
+    "ar": "مركب",
+    "translit": "Markib",
+    "es": "Barco",
+    "en": "Ship"
+  },
+  {
+    "id": "w_135",
+    "ar": "بقال",
+    "translit": "Baqqal",
+    "es": "Tienda",
+    "en": "Shop"
+  },
+  {
+    "id": "w_136",
+    "ar": "عيي",
+    "translit": "'iyi",
+    "es": "Enfermo",
+    "en": "Sick"
+  },
+  {
+    "id": "w_137",
+    "ar": "قعد",
+    "translit": "Qa'ad",
+    "es": "Sentarse",
+    "en": "Sit"
+  },
+  {
+    "id": "w_138",
+    "ar": "نام",
+    "translit": "Nam",
+    "es": "Dormir",
+    "en": "Sleep"
+  },
+  {
+    "id": "w_139",
+    "ar": "مأخرة",
+    "translit": "Makhkhara",
+    "es": "Lento",
+    "en": "Slow"
+  },
+  {
+    "id": "w_140",
+    "ar": "صغير",
+    "translit": "Sughayar",
+    "es": "Pequeño",
+    "en": "Small"
+  },
+  {
+    "id": "w_141",
+    "ar": "أوقات",
+    "translit": "Awqat",
+    "es": "A veces",
+    "en": "Sometimes"
+  },
+  {
+    "id": "w_142",
+    "ar": "غنوة",
+    "translit": "Ghinwa",
+    "es": "Canción",
+    "en": "Song"
+  },
+  {
+    "id": "w_143",
+    "ar": "بعد شو يا",
+    "translit": "Ba'd shuwaya",
+    "es": "Pronto",
+    "en": "Soon"
+  },
+  {
+    "id": "w_144",
+    "ar": "كلم",
+    "translit": "Kallim",
+    "es": "Hablar",
+    "en": "Speak"
+  },
+  {
+    "id": "w_145",
+    "ar": "حراق",
+    "translit": "Harraq",
+    "es": "Picante",
+    "en": "Spicy"
+  },
+  {
+    "id": "w_146",
+    "ar": "معلقة",
+    "translit": "Ma'laqa",
+    "es": "Cuchara",
+    "en": "Spoon"
+  },
+  {
+    "id": "w_147",
+    "ar": "سوستة",
+    "translit": "Soosta",
+    "es": "Primavera",
+    "en": "Spring"
+  },
+  {
+    "id": "w_148",
+    "ar": "آقف",
+    "translit": "Eeqaf",
+    "es": "Ponerse de pie",
+    "en": "Stand"
+  },
+  {
+    "id": "w_149",
+    "ar": "محطة ا لقطر",
+    "translit": "Mahattio eel-qatr",
+    "es": "Estación",
+    "en": "Station"
+  },
+  {
+    "id": "w_150",
+    "ar": "حكاية",
+    "translit": "Hikaya",
+    "es": "Historia",
+    "en": "Story"
+  },
+  {
+    "id": "w_151",
+    "ar": "ثقيل",
+    "translit": "Thiqeel",
+    "es": "Fuerte",
+    "en": "Strong"
+  },
+  {
+    "id": "w_152",
+    "ar": "ذاكر",
+    "translit": "Dhakir",
+    "es": "Estudio",
+    "en": "Study"
+  },
+  {
+    "id": "w_153",
+    "ar": "مسكر",
+    "translit": "Misakkar",
+    "es": "Dulce",
+    "en": "Sweet"
+  },
+  {
+    "id": "w_154",
+    "ar": "سفرة",
+    "translit": "Sufra",
+    "es": "Mesa",
+    "en": "Table"
+  },
+  {
+    "id": "w_155",
+    "ar": "وصل",
+    "translit": "Wassal",
+    "es": "Tomar",
+    "en": "Take"
+  },
+  {
+    "id": "w_156",
+    "ar": "مدرس",
+    "translit": "Mudarris",
+    "es": "Maestro",
+    "en": "Teacher"
+  },
+  {
+    "id": "w_157",
+    "ar": "متشكر",
+    "translit": "Mutshakkir",
+    "es": "Gracias",
+    "en": "Thanks"
+  },
+  {
+    "id": "w_158",
+    "ar": "آه",
+    "translit": "Eehu",
+    "es": "Allá",
+    "en": "There"
+  },
+  {
+    "id": "w_159",
+    "ar": "حسب",
+    "translit": "Hasab",
+    "es": "Pensar",
+    "en": "Think"
+  },
+  {
+    "id": "w_160",
+    "ar": "عطشان",
+    "translit": "'atshan",
+    "es": "Sediento",
+    "en": "Thirsty"
+  },
+  {
+    "id": "w_161",
+    "ar": "فتلة",
+    "translit": "Fatla",
+    "es": "Hilo",
+    "en": "Thread"
+  },
+  {
+    "id": "w_162",
+    "ar": "من ز ما ن",
+    "translit": "Min zaman",
+    "es": "Tiempo",
+    "en": "Time"
+  },
+  {
+    "id": "w_163",
+    "ar": "تعب",
+    "translit": "Ti'ib",
+    "es": "Cansado",
+    "en": "Tired"
+  },
+  {
+    "id": "w_164",
+    "ar": "النهارده",
+    "translit": "Eel-nahardah",
+    "es": "Hoy",
+    "en": "Today"
+  },
+  {
+    "id": "w_165",
+    "ar": "قوطة",
+    "translit": "Qoota",
+    "es": "Tomate",
+    "en": "Tomato"
+  },
+  {
+    "id": "w_166",
+    "ar": "بعد بكر ه",
+    "translit": "Ba'd bukrah",
+    "es": "Mañana",
+    "en": "Tomorrow"
+  },
+  {
+    "id": "w_167",
+    "ar": "سفريات",
+    "translit": "Safariyat",
+    "es": "Viajar",
+    "en": "Travel"
+  },
+  {
+    "id": "w_168",
+    "ar": "جولة",
+    "translit": "Gawla",
+    "es": "Viaje",
+    "en": "Trip"
+  },
+  {
+    "id": "w_169",
+    "ar": "فاهم",
+    "translit": "Fahim",
+    "es": "Entender",
+    "en": "Understand"
+  },
+  {
+    "id": "w_170",
+    "ar": "مطار",
+    "translit": "Matar",
+    "es": "Aeropuerto",
+    "en": "Airport"
+  },
+  {
+    "id": "w_171",
+    "ar": "تفاح",
+    "translit": "Tuffah",
+    "es": "Manzana",
+    "en": "Apple"
+  },
+  {
+    "id": "w_172",
+    "ar": "سأل",
+    "translit": "Sal",
+    "es": "Preguntar",
+    "en": "Ask"
+  },
+  {
+    "id": "w_173",
+    "ar": "الخريف",
+    "translit": "Eel-khareef",
+    "es": "Otoño",
+    "en": "Autumn"
+  },
+  {
+    "id": "w_174",
+    "ar": "كيس",
+    "translit": "Kees",
+    "es": "Bolsa / Maleta",
+    "en": "Bag"
+  },
+  {
+    "id": "w_175",
+    "ar": "موز",
+    "translit": "Mooz",
+    "es": "Plátano",
+    "en": "Banana"
+  },
+  {
+    "id": "w_176",
+    "ar": "حمام",
+    "translit": "Hammam",
+    "es": "Baño",
+    "en": "Bathroom"
+  },
+  {
+    "id": "w_177",
+    "ar": "بلاج",
+    "translit": "Bilag",
+    "es": "Playa",
+    "en": "Beach"
+  },
+  {
+    "id": "w_178",
+    "ar": "جميل",
+    "translit": "Gameel",
+    "es": "Hermoso",
+    "en": "Beautiful"
+  },
+  {
+    "id": "w_179",
+    "ar": "سرير",
+    "translit": "Sireer",
+    "es": "Cama",
+    "en": "Bed"
+  },
+  {
+    "id": "w_180",
+    "ar": "حزام",
+    "translit": "Hizam",
+    "es": "Cinturón",
+    "en": "Belt"
+  },
+  {
+    "id": "w_181",
+    "ar": "كبير",
+    "translit": "Kibeer",
+    "es": "Grande",
+    "en": "Big"
+  },
+  {
+    "id": "w_182",
+    "ar": "إسود",
+    "translit": "Iswid",
+    "es": "Negro",
+    "en": "Black"
+  },
+  {
+    "id": "w_183",
+    "ar": "بطانيية",
+    "translit": "Battaniyya",
+    "es": "Manta",
+    "en": "Blanket"
+  },
+  {
+    "id": "w_184",
+    "ar": "كحلي",
+    "translit": "Kuhli",
+    "es": "Azul",
+    "en": "Blue"
+  },
+  {
+    "id": "w_185",
+    "ar": "كتاب",
+    "translit": "Kitab",
+    "es": "Libro",
+    "en": "Book"
+  },
+  {
+    "id": "w_186",
+    "ar": "كرتونة",
+    "translit": "Kartoona",
+    "es": "Caja",
+    "en": "Box"
+  },
+  {
+    "id": "w_187",
+    "ar": "شقيق",
+    "translit": "Sha'ee'",
+    "es": "Hermano",
+    "en": "Brother"
+  },
+  {
+    "id": "w_188",
+    "ar": "بني",
+    "translit": "Bunni",
+    "es": "Marrón",
+    "en": "Brown"
+  },
+  {
+    "id": "w_189",
+    "ar": "مشغول",
+    "translit": "Mashghool",
+    "es": "Ocupado",
+    "en": "Busy"
+  },
+  {
+    "id": "w_190",
+    "ar": "زبدة",
+    "translit": "Zibda",
+    "es": "Mantequilla",
+    "en": "Butter"
+  },
+  {
+    "id": "w_191",
+    "ar": "زرار",
+    "translit": "Zurar",
+    "es": "Botón",
+    "en": "Button"
+  },
+  {
+    "id": "w_192",
+    "ar": "إشترى",
+    "translit": "Ishtara",
+    "es": "Comprar",
+    "en": "Buy"
+  },
+  {
+    "id": "w_193",
+    "ar": "قهوة",
+    "translit": "Qahwa",
+    "es": "Cafetería",
+    "en": "Cafe"
+  },
+  {
+    "id": "w_194",
+    "ar": "قطة",
+    "translit": "Qutta",
+    "es": "Gato",
+    "en": "Cat"
+  },
+  {
+    "id": "w_195",
+    "ar": "كرسي",
+    "translit": "Kursi",
+    "es": "Silla",
+    "en": "Chair"
+  },
+  {
+    "id": "w_196",
+    "ar": "جبنة",
+    "translit": "Gibna",
+    "es": "Queso",
+    "en": "Cheese"
+  },
+  {
+    "id": "w_197",
+    "ar": "طفل",
+    "translit": "Tifl",
+    "es": "Niño",
+    "en": "Child"
+  },
+  {
+    "id": "w_198",
+    "ar": "مدينة",
+    "translit": "Madeena",
+    "es": "Ciudad",
+    "en": "City"
+  },
+  {
+    "id": "w_199",
+    "ar": "ساعة",
+    "translit": "Sa'a",
+    "es": "Reloj de pared",
+    "en": "Clock"
+  },
+  {
+    "id": "w_200",
+    "ar": "قريب",
+    "translit": "Qurayib",
+    "es": "Cerrar",
+    "en": "Close"
+  },
+  {
+    "id": "w_201",
+    "ar": "بلد",
+    "translit": "Balad",
+    "es": "País",
+    "en": "Country"
+  },
+  {
+    "id": "w_202",
+    "ar": "خيار",
+    "translit": "Khiyar",
+    "es": "Pepino",
+    "en": "Cucumber"
+  },
+  {
+    "id": "w_203",
+    "ar": "فنجان",
+    "translit": "Fingan",
+    "es": "Taza",
+    "en": "Cup"
+  },
+  {
+    "id": "w_204",
+    "ar": "بنت",
+    "translit": "Bint",
+    "es": "Hija",
+    "en": "Daughter"
+  },
+  {
+    "id": "w_205",
+    "ar": "يوم",
+    "translit": "Ywm",
+    "es": "Día",
+    "en": "Day"
+  },
+  {
+    "id": "w_206",
+    "ar": "صعب",
+    "translit": "Sa'b",
+    "es": "Difícil",
+    "en": "Difficult"
+  },
+  {
+    "id": "w_207",
+    "ar": "عشاء",
+    "translit": "'asha'",
+    "es": "Cena",
+    "en": "Dinner"
+  },
+  {
+    "id": "w_208",
+    "ar": "دكتور",
+    "translit": "Duktoor",
+    "es": "Doctor",
+    "en": "Doctor"
+  },
+  {
+    "id": "w_209",
+    "ar": "كلب",
+    "translit": "Kalb",
+    "es": "Perro",
+    "en": "Dog"
+  },
+  {
+    "id": "w_210",
+    "ar": "باب",
+    "translit": "Bab",
+    "es": "Puerta",
+    "en": "Door"
+  },
+  {
+    "id": "w_211",
+    "ar": "حلم",
+    "translit": "Hilm",
+    "es": "Sueño",
+    "en": "Dream"
+  },
+  {
+    "id": "w_212",
+    "ar": "تراب",
+    "translit": "Turab",
+    "es": "Tierra",
+    "en": "Earth"
+  },
+  {
+    "id": "w_213",
+    "ar": "سهل",
+    "translit": "Sahl",
+    "es": "Fácil",
+    "en": "Easy"
+  },
+  {
+    "id": "w_214",
+    "ar": "بيض",
+    "translit": "Beed",
+    "es": "Huevo",
+    "en": "Egg"
+  },
+  {
+    "id": "w_215",
+    "ar": "مساء",
+    "translit": "Masa'",
+    "es": "Tarde / Noche",
+    "en": "Evening"
+  },
+  {
+    "id": "w_216",
+    "ar": "بعيد",
+    "translit": "Ba'eed",
+    "es": "Lejos",
+    "en": "Far"
+  },
+  {
+    "id": "w_217",
+    "ar": "أب",
+    "translit": "Abb",
+    "es": "Padre",
+    "en": "Father"
+  },
+  {
+    "id": "w_218",
+    "ar": "دور",
+    "translit": "Door",
+    "es": "Piso",
+    "en": "Floor"
+  },
+  {
+    "id": "w_219",
+    "ar": "ورد",
+    "translit": "Ward",
+    "es": "Flor",
+    "en": "Flower"
+  },
+  {
+    "id": "w_220",
+    "ar": "برجلي",
+    "translit": "Bi-rigli",
+    "es": "Pie",
+    "en": "Foot"
+  },
+  {
+    "id": "w_221",
+    "ar": "شوكة",
+    "translit": "Shooka",
+    "es": "Tenedor",
+    "en": "Fork"
+  },
+  {
+    "id": "w_222",
+    "ar": "صاحب",
+    "translit": "Sahib",
+    "es": "Amigo",
+    "en": "Friend"
+  },
+  {
+    "id": "w_223",
+    "ar": "فاكهة",
+    "translit": "Fakha",
+    "es": "Fruta",
+    "en": "Fruit"
+  },
+  {
+    "id": "w_224",
+    "ar": "جنينة",
+    "translit": "Gineena",
+    "es": "Jardín",
+    "en": "Garden"
+  },
+  {
+    "id": "w_225",
+    "ar": "ثوم",
+    "translit": "Thoom",
+    "es": "Ajo",
+    "en": "Garlic"
+  },
+  {
+    "id": "w_226",
+    "ar": "ذهب",
+    "translit": "Dhahab",
+    "es": "Oro",
+    "en": "Gold"
+  },
+  {
+    "id": "w_227",
+    "ar": "ودع",
+    "translit": "Wadda'",
+    "es": "Adiós",
+    "en": "Goodbye"
+  },
+  {
+    "id": "w_228",
+    "ar": "جد",
+    "translit": "Gidd",
+    "es": "Abuelo",
+    "en": "Grandfather"
+  },
+  {
+    "id": "w_229",
+    "ar": "جدة",
+    "translit": "Gidda",
+    "es": "Abuela",
+    "en": "Grandmother"
+  },
+  {
+    "id": "w_230",
+    "ar": "عنب",
+    "translit": "'inab",
+    "es": "Uva",
+    "en": "Grape"
+  },
+  {
+    "id": "w_231",
+    "ar": "صحي",
+    "translit": "Sihhi",
+    "es": "Saludable",
+    "en": "Healthy"
+  },
+  {
+    "id": "w_232",
+    "ar": "سمع",
+    "translit": "Simi'",
+    "es": "Oír",
+    "en": "Hear"
+  },
+  {
+    "id": "w_233",
+    "ar": "قلب",
+    "translit": "Qalb",
+    "es": "Corazón",
+    "en": "Heart"
+  },
+  {
+    "id": "w_234",
+    "ar": "بيت",
+    "translit": "Biyt",
+    "es": "Hogar",
+    "en": "Home"
+  },
+  {
+    "id": "w_235",
+    "ar": "عسل نحل",
+    "translit": "'asal nahl",
+    "es": "Miel",
+    "en": "Honey"
+  },
+  {
+    "id": "w_236",
+    "ar": "مستشفى",
+    "translit": "Mustashfa",
+    "es": "Hospital",
+    "en": "Hospital"
+  },
+  {
+    "id": "w_237",
+    "ar": "فكرة",
+    "translit": "Fikra",
+    "es": "Idea",
+    "en": "Idea"
+  },
+  {
+    "id": "w_238",
+    "ar": "جزيرة",
+    "translit": "Gizeera",
+    "es": "Isla",
+    "en": "Island"
+  },
+  {
+    "id": "w_239",
+    "ar": "عصير",
+    "translit": "'aseer",
+    "es": "Jugo",
+    "en": "Juice"
+  },
+  {
+    "id": "w_240",
+    "ar": "عرف",
+    "translit": "'arraf",
+    "es": "Saber",
+    "en": "Know"
+  },
+  {
+    "id": "w_241",
+    "ar": "لغة",
+    "translit": "Lugha",
+    "es": "Idioma",
+    "en": "Language"
+  },
+  {
+    "id": "w_242",
+    "ar": "درس",
+    "translit": "Dars",
+    "es": "Lección",
+    "en": "Lesson"
+  },
+  {
+    "id": "w_243",
+    "ar": "مانجو",
+    "translit": "Mangw",
+    "es": "Mango",
+    "en": "Mango"
+  },
+  {
+    "id": "w_244",
+    "ar": "خريطة",
+    "translit": "Khareeta",
+    "es": "Mapa",
+    "en": "Map"
+  },
+  {
+    "id": "w_245",
+    "ar": "سوق",
+    "translit": "Sooq",
+    "es": "Mercado",
+    "en": "Market"
+  },
+  {
+    "id": "w_246",
+    "ar": "نعناع",
+    "translit": "Ni'na'",
+    "es": "Menta",
+    "en": "Mint"
+  },
+  {
+    "id": "w_247",
+    "ar": "دقيقة",
+    "translit": "Diqeeqa",
+    "es": "Minuto",
+    "en": "Minute"
+  },
+  {
+    "id": "w_248",
+    "ar": "شهر",
+    "translit": "Shahr",
+    "es": "Mes",
+    "en": "Month"
+  },
+  {
+    "id": "w_249",
+    "ar": "قمر",
+    "translit": "'amar",
+    "es": "Luna",
+    "en": "Moon"
+  },
+  {
+    "id": "w_250",
+    "ar": "جبل",
+    "translit": "Gabal",
+    "es": "Montaña",
+    "en": "Mountain"
+  },
+  {
+    "id": "w_251",
+    "ar": "جديد لنج",
+    "translit": "Gideed lang",
+    "es": "Nuevo",
+    "en": "New"
+  },
+  {
+    "id": "w_252",
+    "ar": "لطيف",
+    "translit": "Lateef",
+    "es": "Agradable",
+    "en": "Nice"
+  },
+  {
+    "id": "w_253",
+    "ar": "مكتب",
+    "translit": "Maktab",
+    "es": "Oficina",
+    "en": "Office"
+  },
+  {
+    "id": "w_254",
+    "ar": "زيت",
+    "translit": "Zeet",
+    "es": "Aceite",
+    "en": "Oil"
+  },
+  {
+    "id": "w_255",
+    "ar": "بصل",
+    "translit": "Basal",
+    "es": "Cebolla",
+    "en": "Onion"
+  },
+  {
+    "id": "w_256",
+    "ar": "صالح",
+    "translit": "Salih",
+    "es": "Paz",
+    "en": "Peace"
+  },
+  {
+    "id": "w_257",
+    "ar": "قلم جا ف",
+    "translit": "Qalam gaff",
+    "es": "Pluma / Lápiz",
+    "en": "Pen"
+  },
+  {
+    "id": "w_258",
+    "ar": "فلفل إسو د",
+    "translit": "Filfil iswid",
+    "es": "Pimiento",
+    "en": "Pepper"
+  },
+  {
+    "id": "w_259",
+    "ar": "تليفون",
+    "translit": "Tileefoon",
+    "es": "Teléfono",
+    "en": "Phone"
+  },
+  {
+    "id": "w_260",
+    "ar": "مخدة",
+    "translit": "Makhadda",
+    "es": "Almohada",
+    "en": "Pillow"
+  },
+  {
+    "id": "w_261",
+    "ar": "طبق",
+    "translit": "Tabaq",
+    "es": "Plato",
+    "en": "Plate"
+  },
+  {
+    "id": "w_262",
+    "ar": "جيب",
+    "translit": "Geeb",
+    "es": "Bolsillo",
+    "en": "Pocket"
+  },
+  {
+    "id": "w_263",
+    "ar": "بطاطس",
+    "translit": "Batatis",
+    "es": "Papa",
+    "en": "Potato"
+  },
+  {
+    "id": "w_264",
+    "ar": "مشكلة",
+    "translit": "Mushkila",
+    "es": "Problema",
+    "en": "Problem"
+  },
+  {
+    "id": "w_265",
+    "ar": "سوٴال",
+    "translit": "Soocal",
+    "es": "Pregunta",
+    "en": "Question"
+  },
+  {
+    "id": "w_266",
+    "ar": "أرنب",
+    "translit": "Arnab",
+    "es": "Conejo",
+    "en": "Rabbit"
+  },
+  {
+    "id": "w_267",
+    "ar": "مطر",
+    "translit": "Matar",
+    "es": "Lluvia",
+    "en": "Rain"
+  },
+  {
+    "id": "w_268",
+    "ar": "قرا",
+    "translit": "Qara",
+    "es": "Leer",
+    "en": "Read"
+  },
+  {
+    "id": "w_269",
+    "ar": "أحمر",
+    "translit": "Ahmar",
+    "es": "Rojo",
+    "en": "Red"
+  },
+  {
+    "id": "w_270",
+    "ar": "مطعم",
+    "translit": "Mat'am",
+    "es": "Restaurante",
+    "en": "Restaurant"
+  },
+  {
+    "id": "w_271",
+    "ar": "نهر",
+    "translit": "Nahr",
+    "es": "Río",
+    "en": "River"
+  },
+  {
+    "id": "w_272",
+    "ar": "سلطة",
+    "translit": "Salata",
+    "es": "Ensalada",
+    "en": "Salad"
+  },
+  {
+    "id": "w_273",
+    "ar": "ملح",
+    "translit": "Malh",
+    "es": "Sal",
+    "en": "Salt"
+  },
+  {
+    "id": "w_274",
+    "ar": "قال",
+    "translit": "Qal",
+    "es": "Decir",
+    "en": "Say"
+  },
+  {
+    "id": "w_275",
+    "ar": "مدرسة",
+    "translit": "Madrasa",
+    "es": "Escuela",
+    "en": "School"
+  },
+  {
+    "id": "w_276",
+    "ar": "بحر",
+    "translit": "Bahr",
+    "es": "Mar",
+    "en": "Sea"
+  },
+  {
+    "id": "w_277",
+    "ar": "باع",
+    "translit": "Ba'",
+    "es": "Vender",
+    "en": "Sell"
+  },
+  {
+    "id": "w_278",
+    "ar": "قميص",
+    "translit": "Qamees",
+    "es": "Camisa",
+    "en": "Shirt"
+  },
+  {
+    "id": "w_279",
+    "ar": "فضة",
+    "translit": "Fadda",
+    "es": "Plata",
+    "en": "Silver"
+  },
+  {
+    "id": "w_280",
+    "ar": "أخت",
+    "translit": "Okht",
+    "es": "Hermana",
+    "en": "Sister"
+  },
+  {
+    "id": "w_281",
+    "ar": "سماء",
+    "translit": "Sama'",
+    "es": "Cielo",
+    "en": "Sky"
+  },
+  {
+    "id": "w_282",
+    "ar": "شاطر",
+    "translit": "Shatir",
+    "es": "Inteligente",
+    "en": "Smart"
+  },
+  {
+    "id": "w_283",
+    "ar": "إبتسامة",
+    "translit": "Ibtisama",
+    "es": "Sonrisa",
+    "en": "Smile"
+  },
+  {
+    "id": "w_284",
+    "ar": "صابون",
+    "translit": "Saboon",
+    "es": "Jabón",
+    "en": "Soap"
+  },
+  {
+    "id": "w_285",
+    "ar": "حل",
+    "translit": "Hall",
+    "es": "Solución",
+    "en": "Solution"
+  },
+  {
+    "id": "w_286",
+    "ar": "إبن",
+    "translit": "Ibn",
+    "es": "Hijo",
+    "en": "Son"
+  },
+  {
+    "id": "w_287",
+    "ar": "متأسف",
+    "translit": "Mutassif",
+    "es": "Lo siento",
+    "en": "Sorry"
+  },
+  {
+    "id": "w_288",
+    "ar": "شوربة",
+    "translit": "Shoorba",
+    "es": "Sopa",
+    "en": "Soup"
+  },
+  {
+    "id": "w_289",
+    "ar": "ميدان",
+    "translit": "Meedan",
+    "es": "Plaza",
+    "en": "Square"
+  },
+  {
+    "id": "w_290",
+    "ar": "نجم",
+    "translit": "Nigm",
+    "es": "Estrella",
+    "en": "Star"
+  },
+  {
+    "id": "w_291",
+    "ar": "فراولة",
+    "translit": "Farawla",
+    "es": "Fresa",
+    "en": "Strawberry"
+  },
+  {
+    "id": "w_292",
+    "ar": "شارع",
+    "translit": "Shari'",
+    "es": "Calle",
+    "en": "Street"
+  },
+  {
+    "id": "w_293",
+    "ar": "طالب",
+    "translit": "Talib",
+    "es": "Estudiante",
+    "en": "Student"
+  },
+  {
+    "id": "w_294",
+    "ar": "سكر نبا ت",
+    "translit": "Sukkar nabat",
+    "es": "Azúcar",
+    "en": "Sugar"
+  },
+  {
+    "id": "w_295",
+    "ar": "الصيف",
+    "translit": "Eel-seef",
+    "es": "Verano",
+    "en": "Summer"
+  },
+  {
+    "id": "w_296",
+    "ar": "شمس",
+    "translit": "Shams",
+    "es": "Sol",
+    "en": "Sun"
+  },
+  {
+    "id": "w_297",
+    "ar": "شاي",
+    "translit": "Shai",
+    "es": "Té",
+    "en": "Tea"
+  },
+  {
+    "id": "w_298",
+    "ar": "مخالفة",
+    "translit": "Mukhalfa",
+    "es": "Boleto",
+    "en": "Ticket"
+  },
+  {
+    "id": "w_299",
+    "ar": "فوطة",
+    "translit": "Foota",
+    "es": "Toalla",
+    "en": "Towel"
+  },
+  {
+    "id": "w_300",
+    "ar": "قطار",
+    "translit": "'atar",
+    "es": "Tren",
+    "en": "Train"
+  },
+  {
+    "id": "w_301",
+    "ar": "شجر",
+    "translit": "Shagar",
+    "es": "Árbol",
+    "en": "Tree"
+  },
+  {
+    "id": "w_302",
+    "ar": "حقيقة",
+    "translit": "Haqeeqa",
+    "es": "Verdad",
+    "en": "Truth"
+  },
+  {
+    "id": "w_303",
+    "ar": "عم",
+    "translit": "'amm",
+    "es": "Tío",
+    "en": "Uncle"
+  },
+  {
+    "id": "w_304",
+    "ar": "جمعة",
+    "translit": "Gum'a",
+    "es": "Universidad",
+    "en": "University"
+  }
+]

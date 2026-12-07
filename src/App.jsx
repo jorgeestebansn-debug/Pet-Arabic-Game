@@ -27,6 +27,7 @@ import FreeChatModal from './components/FreeChatModal';
 import SettingsModal from './components/SettingsModal';
 import DebugCalibrationPanel from './components/DebugCalibrationPanel';
 import RoomDialogueBubbles from './components/RoomDialogueBubbles';
+import DailyWordCard from './components/DailyWordCard';
 import NeighborhoodModal from './components/NeighborhoodModal';
 import RpgDialogueScene from './components/RpgDialogueScene';
 import LevelUpModal from './components/LevelUpModal';
@@ -720,12 +721,30 @@ export default function App() {
 
         {activeTab === 'home' && (
           <main className="relative z-10 flex-1 flex flex-col justify-between pt-[76px] pb-[98px] px-3 pointer-events-none">
-            {/* Globos flotantes de diálogo RPG en la habitación */}
-            <div className="pointer-events-auto w-full">
-              <RoomDialogueBubbles
-                activeRoomDialogue={showRoomBubble ? activeRoomDialogue : null}
-                studyLanguage={gameState.settings?.studyLanguage || 'es'}
-                onAskAboutText={(txt) => openTutorChatWith(txt)}
+            {/* Palabra del día (كلمة اليوم) en la esquina superior izquierda */}
+            <div className="pointer-events-auto w-full flex justify-start">
+              <DailyWordCard
+                gameState={gameState}
+                onSaveVocabWord={(wordObj) => {
+                  setGameState((prev) => {
+                    const list = prev.savedVocabulary || [];
+                    if (list.some((w) => w.id === wordObj.id || w.ar === wordObj.ar)) {
+                      return prev;
+                    }
+                    return {
+                      ...prev,
+                      savedVocabulary: [wordObj, ...list],
+                    };
+                  });
+                }}
+                onClaimDailyWordReward={(dateKey) => {
+                  setGameState((prev) => {
+                    if (prev.lastDailyWordDate === dateKey) return prev;
+                    return applyXpAndCoins(prev, 5, 10, {
+                      lastDailyWordDate: dateKey,
+                    });
+                  });
+                }}
               />
             </div>
 
