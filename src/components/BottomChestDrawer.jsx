@@ -5,6 +5,28 @@ import { ROOM_BACKGROUNDS } from '../data/backgrounds';
 import ItemPixelIcon from './ItemPixelIcon';
 import { sfx } from '../services/sfxService';
 
+const FURNITURE_SUBTABS = [
+  { id: 'all', label: '✨ الكل' },
+  { id: 'furnitureLeft', label: '🛏️ سراير' },
+  { id: 'window', label: '🪟 شبابيك' },
+  { id: 'ceilingLamp', label: '💡 السقف' },
+  { id: 'wallDecor', label: '🪴 الحيطة' },
+  { id: 'rug', label: '🧶 سجاجيد' },
+  { id: 'furnitureRight', label: '🏮 الركن' },
+];
+
+const CLOTHES_SUBTABS = [
+  { id: 'all', label: '✨ الكل' },
+  { id: 'head', label: '🧢 الراس' },
+  { id: 'torso', label: '👕 الهدوم' },
+  { id: 'legs', label: '🩳 البنطلون' },
+  { id: 'feet', label: '👟 الكوتشي' },
+  { id: 'eyes', label: '👓 العيون' },
+  { id: 'neck', label: '🧣 الرقبة' },
+  { id: 'back', label: '🎒 الضهر' },
+  { id: 'extra', label: '⭐ إكسسوار' },
+];
+
 export default function BottomChestDrawer({
   gameState,
   activeBackgroundId,
@@ -16,6 +38,8 @@ export default function BottomChestDrawer({
   onClose,
 }) {
   const [tab, setTab] = useState('furniture'); // 'furniture' | 'backgrounds' | 'clothes'
+  const [furnitureSubTab, setFurnitureSubTab] = useState('all');
+  const [clothesSubTab, setClothesSubTab] = useState('all');
   const [dragGhost, setDragGhost] = useState(null); // { item, clientX, clientY }
   const drawerRef = useRef(null);
   const dragRef = useRef(null);
@@ -44,6 +68,22 @@ export default function BottomChestDrawer({
       .filter((it) => it.available > 0);
   }, [ownedIds, allPlacedIds]);
 
+  const filteredFurnitureItems = useMemo(
+    () =>
+      furnitureSubTab === 'all'
+        ? furnitureItems
+        : furnitureItems.filter((it) => it.category === furnitureSubTab),
+    [furnitureItems, furnitureSubTab]
+  );
+
+  const furnitureCountsByCat = useMemo(() => {
+    const counts = { all: furnitureItems.length };
+    for (const it of furnitureItems) {
+      counts[it.category] = (counts[it.category] || 0) + 1;
+    }
+    return counts;
+  }, [furnitureItems]);
+
   const clothesItems = useMemo(
     () =>
       SHOP_ITEMS.filter(
@@ -51,6 +91,22 @@ export default function BottomChestDrawer({
       ),
     [ownedIds]
   );
+
+  const filteredClothesItems = useMemo(
+    () =>
+      clothesSubTab === 'all'
+        ? clothesItems
+        : clothesItems.filter((it) => it.category === clothesSubTab),
+    [clothesItems, clothesSubTab]
+  );
+
+  const clothesCountsByCat = useMemo(() => {
+    const counts = { all: clothesItems.length };
+    for (const it of clothesItems) {
+      counts[it.category] = (counts[it.category] || 0) + 1;
+    }
+    return counts;
+  }, [clothesItems]);
 
   const ownedBackgrounds = useMemo(
     () =>
@@ -164,6 +220,77 @@ export default function BottomChestDrawer({
           </button>
         </div>
 
+        {/* Sub-secciones debajo de las 3 secciones principales */}
+        {tab === 'furniture' && (
+          <div className="flex items-center gap-1 px-2.5 pt-1.5 pb-1 overflow-x-auto border-b border-[#e8cfa9]/70 shrink-0">
+            {FURNITURE_SUBTABS.map((sub) => {
+              const count = furnitureCountsByCat[sub.id] || 0;
+              const active = furnitureSubTab === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setFurnitureSubTab(sub.id);
+                  }}
+                  className={`shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black font-arabic border transition-colors ${
+                    active
+                      ? 'bg-[#8A5A2B] border-[#5E3716] text-[#FFF8EB]'
+                      : 'bg-[#fffaf0]/90 border-[#dfc19a] text-[#6e492e]'
+                  }`}
+                >
+                  {sub.label}
+                  {count > 0 && (
+                    <span
+                      className={`mr-1 text-[9px] font-bold ${
+                        active ? 'text-[#ffd04d]' : 'text-[#9a6b3f]'
+                      }`}
+                    >
+                      ({count})
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {tab === 'clothes' && (
+          <div className="flex items-center gap-1 px-2.5 pt-1.5 pb-1 overflow-x-auto border-b border-[#e8cfa9]/70 shrink-0">
+            {CLOTHES_SUBTABS.map((sub) => {
+              const count = clothesCountsByCat[sub.id] || 0;
+              const active = clothesSubTab === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setClothesSubTab(sub.id);
+                  }}
+                  className={`shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-black font-arabic border transition-colors ${
+                    active
+                      ? 'bg-[#8A5A2B] border-[#5E3716] text-[#FFF8EB]'
+                      : 'bg-[#fffaf0]/90 border-[#dfc19a] text-[#6e492e]'
+                  }`}
+                >
+                  {sub.label}
+                  {count > 0 && (
+                    <span
+                      className={`mr-1 text-[9px] font-bold ${
+                        active ? 'text-[#ffd04d]' : 'text-[#9a6b3f]'
+                      }`}
+                    >
+                      ({count})
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <div className="px-3 pt-1 text-[10px] font-arabic font-bold text-[#7B4B28]">
           {guideText}
         </div>
@@ -171,12 +298,14 @@ export default function BottomChestDrawer({
         {/* Fila horizontal deslizable */}
         <div className="flex items-center gap-2 px-3 py-2 overflow-x-auto">
           {tab === 'furniture' &&
-            (furnitureItems.length === 0 ? (
+            (filteredFurnitureItems.length === 0 ? (
               <div className="w-full py-4 text-center text-xs font-arabic font-bold text-[#7B5A42]">
-                مفيش أثاث متاح دلوقتي — اشتري من السوق!
+                {furnitureSubTab === 'all'
+                  ? 'مفيش أثاث متاح دلوقتي — اشتري من السوق!'
+                  : 'مفيش حاجة في القسم ده دلوقتي — اشتري من السوق!'}
               </div>
             ) : (
-              furnitureItems.map((item) => (
+              filteredFurnitureItems.map((item) => (
                 <div
                   key={item.id}
                   onPointerDown={(e) => {
@@ -241,12 +370,14 @@ export default function BottomChestDrawer({
             })}
 
           {tab === 'clothes' &&
-            (clothesItems.length === 0 ? (
+            (filteredClothesItems.length === 0 ? (
               <div className="w-full py-4 text-center text-xs font-arabic font-bold text-[#7B5A42]">
-                مفيش هدوم لسه — اشتري من السوق!
+                {clothesSubTab === 'all'
+                  ? 'مفيش هدوم لسه — اشتري من السوق!'
+                  : 'مفيش هدوم في القسم ده لسه — اشتري من السوق!'}
               </div>
             ) : (
-              clothesItems.map((item) => {
+              filteredClothesItems.map((item) => {
                 const equipped = gameState.equipped?.[item.slot] === item.id;
                 return (
                   <button
