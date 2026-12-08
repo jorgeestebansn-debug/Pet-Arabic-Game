@@ -104,6 +104,78 @@ export default function App() {
     }
   }, [isLocalTestUser, gameState.coins]);
 
+  const [bedStates, setBedStates] = useState(() => {
+    try {
+      const raw = window.localStorage.getItem('bedStates');
+      const parsed = raw ? JSON.parse(raw) : gameState.bedStates || {};
+      const cleaned = {};
+      for (const [k, v] of Object.entries(parsed || {})) {
+        cleaned[k] = v === 'sleeping' ? 'messy' : v;
+      }
+      return cleaned;
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      const toSave = {};
+      for (const [k, v] of Object.entries(bedStates)) {
+        toSave[k] = v === 'sleeping' ? 'messy' : v;
+      }
+      window.localStorage.setItem('bedStates', JSON.stringify(toSave));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [bedStates]);
+
+  const handleSetBedState = (bedKey, nextState) => {
+    setBedStates((prev) => ({ ...prev, [bedKey]: nextState }));
+    if (nextState !== 'sleeping') {
+      setGameState((prev) => ({
+        ...prev,
+        bedStates: { ...(prev.bedStates || {}), [bedKey]: nextState },
+      }));
+    }
+  };
+
+  const handleBedRestComplete = (bedKey) => {
+    handleSetBedState(bedKey, 'messy');
+    setGameState((prev) => ({
+      ...prev,
+      bedStates: { ...(prev.bedStates || {}), [bedKey]: 'messy' },
+      stats: {
+        ...prev.stats,
+        energy: Math.min(100, (prev.stats?.energy ?? 60) + 25),
+        happiness: Math.min(100, (prev.stats?.happiness ?? 70) + 8),
+      },
+    }));
+  };
+
+  const handleMakeBedComplete = (bedKey) => {
+    handleSetBedState(bedKey, 'neat');
+    const today = new Date().toISOString().slice(0, 10);
+    let awardedXp = false;
+    try {
+      const lastDate = window.localStorage.getItem('lastMakeBedDate');
+      if (lastDate !== today) {
+        window.localStorage.setItem('lastMakeBedDate', today);
+        awardedXp = true;
+      }
+    } catch {
+      // ignore
+    }
+    if (awardedXp) {
+      setGameState((prev) =>
+        applyXpAndCoins(prev, 0, 5, {
+          bedStates: { ...(prev.bedStates || {}), [bedKey]: 'neat' },
+        })
+      );
+    }
+    return { awardedXp };
+  };
+
   useEffect(() => {
     let active = true;
     loadCloudSave().then((cloudState) => {
@@ -652,6 +724,10 @@ export default function App() {
           <>
             <HouseScene
               gameState={gameState}
+              bedStates={bedStates}
+              onSetBedState={handleSetBedState}
+              onBedRestComplete={handleBedRestComplete}
+              onMakeBedComplete={handleMakeBedComplete}
               activeRoomAnim={activeRoomAnim}
               roomMood={roomMood}
               debugOverrides={isDebugMode ? debugOverrides : null}

@@ -14,6 +14,51 @@ const DEFAULT_ROOMS = [
 const MIN_X = 12;
 const MAX_X = 88;
 
+const BED_UI_TEXT = {
+  useBed: {
+    ar: 'أنام شوية',
+    translit: 'Anam shwayya',
+    es: 'Usar la cama',
+    en: 'Use bed',
+  },
+  makeBed: {
+    ar: 'أروّق السرير',
+    translit: "Arawwa' el-sereer",
+    es: 'Ordenar la cama',
+    en: 'Make the bed',
+  },
+  alreadyNeat: {
+    ar: 'السرير متروق',
+    translit: "El-sereer metrawwe'",
+    es: 'Ya está tendida',
+    en: 'Already made',
+  },
+  niceRoom: {
+    ar: 'كده الأوضة أحلى!',
+    translit: 'Keda el-ooda ahla!',
+    es: '¡Así el cuarto se ve mejor!',
+    en: 'The room looks nicer now!',
+  },
+};
+
+function speakBedAr(arabicText) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(arabicText);
+    utter.lang = 'ar-EG';
+    utter.rate = 0.92;
+    const voices = window.speechSynthesis.getVoices?.() || [];
+    const arVoice =
+      voices.find((v) => v.lang?.toLowerCase() === 'ar-eg') ||
+      voices.find((v) => v.lang?.toLowerCase().startsWith('ar'));
+    if (arVoice) utter.voice = arVoice;
+    window.speechSynthesis.speak(utter);
+  } catch {
+    // ignore speech errors
+  }
+}
+
 function getRoomBaseWidth(item) {
   if (!item) return 120;
   if (item.roomWidth) return item.roomWidth;
@@ -29,6 +74,10 @@ function getRoomBaseWidth(item) {
 
 export default function HouseScene({
   gameState,
+  bedStates = {},
+  onSetBedState,
+  onBedRestComplete,
+  onMakeBedComplete,
   activeRoomAnim,
   roomMood,
   debugOverrides,
@@ -56,6 +105,82 @@ export default function HouseScene({
   const [isWalking, setIsWalking] = useState(false);
   const [dustPuffs, setDustPuffs] = useState([]);
   const [cameraX, setCameraX] = useState(0);
+
+  // Estado interactivo de camas (menú, descanso, acomodo y destellos)
+  const [activeBedMenuId, setActiveBedMenuId] = useState(null);
+  const [sleepingBedId, setSleepingBedId] = useState(null);
+  const [fluffingBedId, setFluffingBedId] = useState(null);
+  const [sparkleBedId, setSparkleBedId] = useState(null);
+  const [isPetJumping, setIsPetJumping] = useState(false);
+  const [bedToast, setBedToast] = useState(null);
+  const sleepTimerRef = useRef(null);
+  const toastTimerRef = useRef(null);
+
+  useEffect(() => {
+    if (isEditMode) {
+      setActiveBedMenuId(null);
+    }
+  }, [isEditMode]);
+
+  useEffect(() => {
+    return () => {
+      if (sleepTimerRef.current) clearTimeout(sleepTimerRef.current);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const wakeUpFromBed = (instId) => {
+    if (sleepTimerRef.current) {
+      clearTimeout(sleepTimerRef.current);
+      sleepTimerRef.current = null;
+    }
+    setSleepingBedId(null);
+    onBedRestComplete?.(instId);
+    sfx.correct();
+    setIsPetJumping(true);
+    setTimeout(() => setIsPetJumping(false), 520);
+  };
+
+  const handleUseBed = (inst) => {
+    if (sleepingBedId) return;
+    sfx.click();
+    speakBedAr(BED_UI_TEXT.useBed.ar);
+    setActiveBedMenuId(null);
+    setTargetX(null);
+    setIsWalking(false);
+    const bedX = Math.max(MIN_X, Math.min(MAX_X, inst.x));
+    setPetX(bedX);
+    setSleepingBedId(inst.instanceId);
+    onSetBedState?.(inst.instanceId, 'sleeping');
+    if (sleepTimerRef.current) clearTimeout(sleepTimerRef.current);
+    sleepTimerRef.current = setTimeout(() => {
+      wakeUpFromBed(inst.instanceId);
+    }, 2500);
+  };
+
+  const handleMakeBed = (inst) => {
+    const currentState = bedStates[inst.instanceId] || 'neat';
+    if (currentState !== 'messy') return;
+    sfx.click();
+    speakBedAr(BED_UI_TEXT.makeBed.ar);
+    setActiveBedMenuId(null);
+    setFluffingBedId(inst.instanceId);
+    setSparkleBedId(inst.instanceId);
+
+    setTimeout(() => {
+      const res = onMakeBedComplete?.(inst.instanceId);
+      sfx.correct();
+      setBedToast({
+        ...BED_UI_TEXT.niceRoom,
+        awardedXp: Boolean(res?.awardedXp),
+      });
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = setTimeout(() => setBedToast(null), 2600);
+    }, 210);
+
+    setTimeout(() => setFluffingBedId(null), 440);
+    setTimeout(() => setSparkleBedId(null), 620);
+  };
 
   // Drag & Drop state (desde baúl o reubicando mueble)
   const [selectedInstanceId, setSelectedInstanceId] = useState(null);
@@ -173,6 +298,13 @@ export default function HouseScene({
   }, []);
 
   const handleStageClick = (e) => {
+    if (activeBedMenuId) {
+      setActiveBedMenuId(null);
+    }
+    if (sleepingBedId) {
+      wakeUpFromBed(sleepingBedId);
+      return;
+    }
     if (isEditMode) {
       setSelectedInstanceId(null);
       return;
@@ -319,20 +451,30 @@ export default function HouseScene({
         {placedItems.map((inst) => {
           const item = SHOP_ITEMS.find((i) => i.id === inst.itemId);
           if (!item) return null;
+          const isBed = Boolean(item.messySprite);
+          const bedState = isBed ? bedStates[inst.instanceId] || 'neat' : null;
+          const isThisBedSleeping = sleepingBedId === inst.instanceId;
+          const isThisBedFluffing = fluffingBedId === inst.instanceId;
+          const isThisBedSparkling = sparkleBedId === inst.instanceId;
+          const isBedMenuOpen = !isEditMode && isBed && activeBedMenuId === inst.instanceId;
           const isSelected = isEditMode && selectedInstanceId === inst.instanceId;
           const zIdx = isSelected
             ? 50
-            : isEditMode
-              ? 25
-              : inst.layer === 'front'
-                ? 22
-                : item.category === 'rug'
-                  ? 8
-                  : 12;
+            : isBedMenuOpen
+              ? 40
+              : isEditMode
+                ? 25
+                : inst.layer === 'front'
+                  ? 22
+                  : item.category === 'rug'
+                    ? 8
+                    : 12;
           const baseW = getRoomBaseWidth(item);
           const itemScale = inst.scale ?? 1;
           const renderSize = Math.round(baseW * itemScale);
           const barBelow = inst.y < 26;
+          const bedSpriteSrc =
+            isBed && bedState === 'messy' ? item.messySprite : item.image;
 
           return (
             <div
@@ -346,6 +488,18 @@ export default function HouseScene({
               onClick={(e) => {
                 e.stopPropagation();
                 if (!isEditMode) {
+                  if (isBed) {
+                    if (isThisBedSleeping) {
+                      wakeUpFromBed(inst.instanceId);
+                      return;
+                    }
+                    sfx.click();
+                    setActiveBedMenuId((prev) =>
+                      prev === inst.instanceId ? null : inst.instanceId
+                    );
+                    return;
+                  }
+                  setActiveBedMenuId(null);
                   setTargetX(Math.max(MIN_X, Math.min(MAX_X, inst.x)));
                   onPetTap?.();
                 } else {
@@ -367,6 +521,138 @@ export default function HouseScene({
                 isEditMode ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
               } ${isSelected ? 'ring-2 ring-dashed ring-[#ffd04d] rounded-xl bg-[#ffd04d]/10' : ''}`}
             >
+              {/* Menú compacto encima de la cama (3 capas sincronizadas + TTS ar-EG) */}
+              {isBedMenuOpen && (
+                <div
+                  dir="rtl"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ zIndex: 40 }}
+                  className="pointer-events-auto absolute left-1/2 -translate-x-1/2 -top-2 -translate-y-full w-[216px] rounded-2xl bg-[#FFF8EB] border-[2.5px] border-[#8A5A2B] shadow-[0_10px_24px_rgba(45,22,8,0.34)] p-2 flex flex-col gap-1.5"
+                >
+                  {/* Opción 1: Usar la cama */}
+                  {!sleepingBedId && (
+                    <div className="flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-[#fff2cc] to-[#ffe19c] border border-[#c88d3a] px-2 py-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleUseBed(inst)}
+                        className="flex-1 text-right leading-tight cursor-pointer"
+                      >
+                        <div className="font-arabic font-black text-[13px] text-[#3d2314]">
+                          🛏️ {BED_UI_TEXT.useBed.ar}
+                        </div>
+                        <div className="text-[10px] font-bold text-[#7B4B28] italic">
+                          {BED_UI_TEXT.useBed.translit}
+                        </div>
+                        <div className="text-[9px] font-semibold text-[#5e3c23]">
+                          {BED_UI_TEXT.useBed.es} · {BED_UI_TEXT.useBed.en}
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          speakBedAr(BED_UI_TEXT.useBed.ar);
+                        }}
+                        aria-label="Escuchar árabe"
+                        className="shrink-0 w-7 h-7 rounded-full bg-[#FFF8EB] border border-[#c88d3a] flex items-center justify-center text-xs hover:scale-105 active:scale-95"
+                      >
+                        🔊
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Opción 2: Ordenar la cama (habilitada si messy, deshabilitada si neat) */}
+                  {(() => {
+                    const isMessy = bedState === 'messy';
+                    const opt = isMessy ? BED_UI_TEXT.makeBed : BED_UI_TEXT.alreadyNeat;
+                    return (
+                      <div
+                        className={`flex items-center gap-1.5 rounded-xl border px-2 py-1.5 ${
+                          isMessy
+                            ? 'bg-gradient-to-b from-[#e8f9e5] to-[#ccf0c7] border-[#4d9c48]'
+                            : 'bg-[#f4ecdf] border-[#d6c2a8] opacity-75'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          disabled={!isMessy}
+                          onClick={() => handleMakeBed(inst)}
+                          className={`flex-1 text-right leading-tight ${
+                            isMessy ? 'cursor-pointer' : 'cursor-not-allowed'
+                          }`}
+                        >
+                          <div className="font-arabic font-black text-[13px] text-[#3d2314]">
+                            {isMessy ? '✨' : '✓'} {opt.ar}
+                          </div>
+                          <div className="text-[10px] font-bold text-[#7B4B28] italic">
+                            {opt.translit}
+                          </div>
+                          <div className="text-[9px] font-semibold text-[#5e3c23]">
+                            {opt.es} · {opt.en}
+                          </div>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            speakBedAr(opt.ar);
+                          }}
+                          aria-label="Escuchar árabe"
+                          className="shrink-0 w-7 h-7 rounded-full bg-[#FFF8EB] border border-[#c49766] flex items-center justify-center text-xs hover:scale-105 active:scale-95"
+                        >
+                          🔊
+                        </button>
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
+
+              {/* Zzz flotando despacio al dormir */}
+              {isThisBedSleeping && (
+                <div className="pointer-events-none absolute left-1/2 top-[12%] -translate-x-1/2 z-30 flex items-center gap-1">
+                  <span className="anim-zzz-float font-black text-base text-[#fef08a] drop-shadow-[0_2px_2px_rgba(30,20,60,0.85)]">
+                    Z
+                  </span>
+                  <span
+                    style={{ animationDelay: '0.55s' }}
+                    className="anim-zzz-float font-black text-xl text-[#fde047] drop-shadow-[0_2px_2px_rgba(30,20,60,0.85)]"
+                  >
+                    z
+                  </span>
+                  <span
+                    style={{ animationDelay: '1.1s' }}
+                    className="anim-zzz-float font-black text-sm text-[#fef9c3] drop-shadow-[0_2px_2px_rgba(30,20,60,0.85)]"
+                  >
+                    z
+                  </span>
+                </div>
+              )}
+
+              {/* Destellos al terminar de ordenar la cama (600ms, pointer-events-none) */}
+              {isThisBedSparkling && (
+                <div className="pointer-events-none absolute inset-0 z-30">
+                  <img
+                    src="/assets/ui/fx_sparkles.png"
+                    alt=""
+                    className="anim-bed-sparkle absolute left-[18%] top-[28%] w-8 h-8 object-contain"
+                  />
+                  <img
+                    src="/assets/ui/fx_star.png"
+                    alt=""
+                    style={{ animationDelay: '90ms' }}
+                    className="anim-bed-sparkle absolute right-[18%] top-[24%] w-7 h-7 object-contain"
+                  />
+                  <img
+                    src="/assets/ui/fx_sparkles.png"
+                    alt=""
+                    style={{ animationDelay: '160ms' }}
+                    className="anim-bed-sparkle absolute left-1/2 -translate-x-1/2 top-[16%] w-9 h-9 object-contain"
+                  />
+                </div>
+              )}
+
               {isSelected && (
                 <div
                   onPointerDown={(e) => e.stopPropagation()}
@@ -445,10 +731,30 @@ export default function HouseScene({
               )}
 
               <div
-                className="w-full h-full pointer-events-none"
+                className={`relative w-full h-full pointer-events-none flex items-end justify-center ${
+                  isThisBedFluffing
+                    ? 'anim-bed-fluff'
+                    : isThisBedSleeping
+                      ? 'anim-bed-breathe'
+                      : ''
+                }`}
                 style={{ transform: inst.flipped ? 'scaleX(-1)' : undefined }}
               >
-                <ItemPixelIcon itemId={item.id} className="w-full h-full" />
+                {isBed && (
+                  <div
+                    className="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[84%] h-[14%] rounded-full bg-[#2B1508]/28 blur-[2px] pointer-events-none"
+                  />
+                )}
+                {isBed ? (
+                  <img
+                    src={bedSpriteSrc}
+                    alt={item.nameAr || ''}
+                    draggable={false}
+                    className="w-full h-full object-contain object-bottom pixelated select-none"
+                  />
+                ) : (
+                  <ItemPixelIcon itemId={item.id} className="w-full h-full" />
+                )}
               </div>
             </div>
           );
@@ -478,62 +784,113 @@ export default function HouseScene({
           />
         ))}
 
-        {/* Sombra ovalada */}
-        <div
-          style={{
-            left: `${petX}%`,
-            bottom: '15.5%',
-            transform: 'translateX(-50%)',
-          }}
-          className={`absolute z-10 w-16 h-3.5 rounded-full bg-[#3a1d0d]/30 pointer-events-none ${
-            isWalking ? 'anim-shadow-hop' : ''
-          }`}
-        />
-
-        {/* Capa 1: Posición horizontal únicamente */}
-        <div
-          style={{
-            left: `${petX}%`,
-            bottom: '16%',
-            zIndex: 15,
-          }}
-          onClick={(e) => {
-            e.stopPropagation();
-            onPetTap?.();
-          }}
-          className="pet-position-layer absolute cursor-pointer"
-        >
-          {/* Capa 2: Dirección (scaleX) únicamente */}
+        {/* Sombra ovalada (oculta mientras duerme en la cama) */}
+        {!sleepingBedId && (
           <div
             style={{
-              transform: `translateX(-50%) scaleX(${facing === 'left' ? -1 : 1})`,
+              left: `${petX}%`,
+              bottom: '15.5%',
+              transform: 'translateX(-50%)',
             }}
-            className="pet-flip-layer"
-          >
-            {/* Capa 3: Animación CSS únicamente (sin inline transform) */}
+            className={`absolute z-10 w-16 h-3.5 rounded-full bg-[#3a1d0d]/30 pointer-events-none ${
+              isWalking ? 'anim-shadow-hop' : ''
+            }`}
+          />
+        )}
+
+        {/* Capa 1: Posición horizontal únicamente */}
+        {(() => {
+          const sleepingBedInst = sleepingBedId
+            ? placedItems.find((p) => p.instanceId === sleepingBedId)
+            : null;
+          const petBottomStyle = sleepingBedInst
+            ? { top: `${Math.max(12, sleepingBedInst.y + 2)}%` }
+            : { bottom: '16%' };
+          return (
             <div
-              className={`pet-anim-layer ${
-                isWalking
-                  ? 'pet-walk'
-                  : activeRoomAnim === 'happy'
-                    ? 'pet-happy'
-                    : 'pet-idle'
-              }`}
-            >
-              <PetAvatar
-                petId={gameState.petId}
-                equipped={gameState.equipped}
-                animation={activeRoomAnim}
-                thoughtIcon={
-                  roomMood === 'hungry' ? '🥙' : roomMood === 'sleepy' ? '💤' : null
+              style={{
+                left: `${sleepingBedInst ? sleepingBedInst.x : petX}%`,
+                ...petBottomStyle,
+                zIndex: sleepingBedInst ? 20 : 15,
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (sleepingBedId) {
+                  wakeUpFromBed(sleepingBedId);
+                  return;
                 }
-                sizeClass="w-36 h-36 sm:w-44 sm:h-44"
-                debugOverrides={debugOverrides}
-              />
+                onPetTap?.();
+              }}
+              className="pet-position-layer absolute cursor-pointer"
+            >
+              {/* Capa 2: Dirección (scaleX) únicamente */}
+              <div
+                style={{
+                  transform: sleepingBedInst
+                    ? `translate(-50%, -58%) scale(0.92) scaleX(${facing === 'left' ? -1 : 1})`
+                    : `translateX(-50%) scaleX(${facing === 'left' ? -1 : 1})`,
+                }}
+                className="pet-flip-layer"
+              >
+                {/* Capa 3: Animación CSS únicamente (sin inline transform) */}
+                <div
+                  className={`pet-anim-layer ${
+                    isPetJumping
+                      ? 'character-jump'
+                      : sleepingBedInst
+                        ? 'anim-bed-breathe'
+                        : isWalking
+                          ? 'pet-walk'
+                          : activeRoomAnim === 'happy'
+                            ? 'pet-happy'
+                            : 'pet-idle'
+                  }`}
+                >
+                  <PetAvatar
+                    petId={gameState.petId}
+                    equipped={gameState.equipped}
+                    animation={sleepingBedInst ? 'idle' : activeRoomAnim}
+                    thoughtIcon={
+                      sleepingBedInst
+                        ? null
+                        : roomMood === 'hungry'
+                          ? '🥙'
+                          : roomMood === 'sleepy'
+                            ? '💤'
+                            : null
+                    }
+                    sizeClass="w-36 h-36 sm:w-44 sm:h-44"
+                    debugOverrides={debugOverrides}
+                  />
+                </div>
+              </div>
             </div>
+          );
+        })()}
+      </div>
+
+      {/* Aviso flotante al terminar de ordenar la cama */}
+      {bedToast && (
+        <div
+          dir="rtl"
+          className="pointer-events-none absolute top-[18%] left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-2xl bg-[#FFF8EB]/95 border-2 border-[#4d9c48] shadow-[0_8px_20px_rgba(45,22,8,0.28)] text-center"
+        >
+          <div className="font-arabic font-black text-sm text-[#2d5a27]">
+            ✨ {bedToast.ar}
+            {bedToast.awardedXp && (
+              <span className="mr-1.5 px-1.5 py-0.5 rounded-full bg-[#ffd04d] text-[#3d2314] text-[10px] font-black">
+                +5 XP
+              </span>
+            )}
+          </div>
+          <div className="text-[10px] font-bold text-[#7B4B28] italic">
+            {bedToast.translit}
+          </div>
+          <div className="text-[10px] font-semibold text-[#5e3c23]">
+            {bedToast.es} · {bedToast.en}
           </div>
         </div>
-      </div>
+      )}
 
       {/* Mini-mapa casita pixel art fijo en esquina superior derecha */}
       <div

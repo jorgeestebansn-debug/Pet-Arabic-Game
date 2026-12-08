@@ -486,3 +486,97 @@
 .ui-press:active:not(:disabled) {
   transform: scale(0.93);
 }
+
+/* ==================== CAMAS INTERACTIVAS (USAR / ORDENAR) ==================== */
+@keyframes zzz-float {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 4px) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -36px) scale(1.15);
+  }
+}
+
+.anim-zzz-float {
+  animation: zzz-float 2.2s ease-out infinite;
+}
+
+@keyframes bed-breathe {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1, 1.025);
+  }
+}
+
+.anim-bed-breathe {
+  animation: bed-breathe 2.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes bed-fluff {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.04, 0.96);
+  }
+  65% {
+    transform: scale(0.98, 1.03);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+.anim-bed-fluff {
+  animation: bed-fluff 420ms ease-in-out;
+  transform-origin: center bottom;
+}
+
+@keyframes bed-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(6px) rotate(-12deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.12) translateY(-6px) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.75) translateY(-18px) rotate(22deg);
+  }
+}
+
+.anim-bed-sparkle {
+  animation: bed-sparkle 600ms ease-out forwards;
+}
+
+@keyframes character-jump-kf {
+  0% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  30% {
+    transform: translateY(-18px) scale(0.96, 1.06);
+  }
+  65% {
+    transform: translateY(0px) scale(1.05, 0.94);
+  }
+  100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+}
+
+.character-jump {
+  animation: character-jump-kf 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}

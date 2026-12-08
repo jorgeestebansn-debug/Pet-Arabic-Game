@@ -206,6 +206,7 @@ export const SHOP_ITEMS = [
     unlockLevel: 1,
     roomWidth: 215,
     image: '/assets/beds/bed_wood_blue.png',
+    messySprite: '/assets/furniture/beds/bed_classic_wood_blue_messy.png',
   },
   {
     id: 'bed_cream_gold',
@@ -216,6 +217,7 @@ export const SHOP_ITEMS = [
     unlockLevel: 1,
     roomWidth: 215,
     image: '/assets/beds/bed_cream_gold.png',
+    messySprite: '/assets/furniture/beds/bed_cream_mustard_messy.png',
   },
   {
     id: 'bed_charcoal_royal',
@@ -226,6 +228,7 @@ export const SHOP_ITEMS = [
     unlockLevel: 1,
     roomWidth: 220,
     image: '/assets/beds/bed_charcoal_royal.png',
+    messySprite: '/assets/furniture/beds/bed_charcoal_navy_messy.png',
   },
   {
     id: 'bed_arch_green',
@@ -236,6 +239,7 @@ export const SHOP_ITEMS = [
     unlockLevel: 1,
     roomWidth: 215,
     image: '/assets/beds/bed_arch_green.png',
+    messySprite: '/assets/furniture/beds/bed_arched_wood_green_messy.png',
   },
   {
     id: 'bed_led_navy',
@@ -246,6 +250,7 @@ export const SHOP_ITEMS = [
     unlockLevel: 1,
     roomWidth: 220,
     image: '/assets/beds/bed_led_navy.png',
+    messySprite: '/assets/furniture/beds/bed_led_wood_plum_messy.png',
   },
   {
     id: 'bed_pink_heart',
@@ -256,6 +261,7 @@ export const SHOP_ITEMS = [
     unlockLevel: 1,
     roomWidth: 215,
     image: '/assets/beds/bed_pink_heart.png',
+    messySprite: '/assets/furniture/beds/bed_cream_pink_heart_messy.png',
   },
   {
     id: 'bed_silver_blue',
@@ -266,6 +272,7 @@ export const SHOP_ITEMS = [
     unlockLevel: 1,
     roomWidth: 215,
     image: '/assets/beds/bed_silver_blue.png',
+    messySprite: '/assets/furniture/beds/bed_lavender_blue_messy.png',
   },
   {
     id: 'bed_slatted_green',
@@ -276,6 +283,7 @@ export const SHOP_ITEMS = [
     unlockLevel: 1,
     roomWidth: 215,
     image: '/assets/beds/bed_slatted_green.png',
+    messySprite: '/assets/furniture/beds/bed_slatted_wood_olive_messy.png',
   },
   {
     id: 'bed_modern_led',
@@ -286,6 +294,7 @@ export const SHOP_ITEMS = [
     unlockLevel: 1,
     roomWidth: 220,
     image: '/assets/beds/bed_modern_led.png',
+    messySprite: '/assets/furniture/beds/bed_asymmetric_led_blue_messy.png',
   },
   {
     id: 'rug_kilim',
