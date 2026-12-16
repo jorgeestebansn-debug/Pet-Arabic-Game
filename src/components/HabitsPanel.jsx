@@ -32,7 +32,7 @@ export default function HabitsPanel({
 
   const habits = gameState.habits || [];
   const dailyEnergy = gameState.dailyEnergy || 0;
-  const dailyGoal = gameState.dailyEnergyGoal || 60;
+  const dailyGoal = 100;
   const energyPct = Math.min(100, Math.round((dailyEnergy / dailyGoal) * 100));
   const todayStr = getTodayDateStr();
   const dailyGoalReached = dailyEnergy >= dailyGoal;
@@ -128,16 +128,16 @@ export default function HabitsPanel({
                     dailyGoalReached ? 'animate-bounce' : ''
                   }`}
                 />
-                <div className="relative h-9 w-auto shrink-0">
+                <div className="relative h-10 w-auto shrink-0">
                   <img
-                    src="/assets/ui/energy/energy_header_pill.png"
+                    src="/assets/ui/energy/energy_header_pill.png?v=2"
                     alt=""
                     draggable={false}
-                    className="h-9 w-auto object-contain select-none pointer-events-none"
+                    className="h-10 w-auto object-contain select-none pointer-events-none"
                   />
                   <span
                     dir="ltr"
-                    className="absolute left-2 inset-y-0 w-[28%] flex items-center justify-start pl-1 text-[9.5px] font-extrabold text-[#4A2B13] tabular-nums whitespace-nowrap pointer-events-none"
+                    className="absolute inset-x-0 bottom-[2px] flex items-center justify-center text-[9.5px] font-extrabold text-[#4A2B13] tabular-nums whitespace-nowrap pointer-events-none"
                   >
                     {dailyEnergy} / {dailyGoal}
                   </span>
