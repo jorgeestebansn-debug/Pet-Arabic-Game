@@ -137,7 +137,7 @@ export default function HabitsPanel({
                   />
                   <span
                     dir="ltr"
-                    className="absolute left-2 inset-y-0 w-[31%] flex items-center justify-center text-[10px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight whitespace-nowrap scale-95 pointer-events-none"
+                    className="absolute left-2 inset-y-0 w-[28%] flex items-center justify-start pl-1 text-[9.5px] font-extrabold text-[#4A2B13] tabular-nums whitespace-nowrap pointer-events-none"
                   >
                     {dailyEnergy} / {dailyGoal}
                   </span>

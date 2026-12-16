@@ -482,9 +482,9 @@ export default function MissionsModal({
         </button>
 
         {/* Área interior segura (respetando borde superior y huella inferior) */}
-        <div className="relative z-10 flex flex-col h-full mx-auto w-[88%] pt-[74px] pb-[64px] overflow-hidden" dir="rtl">
-          {/* 3 botones superiores con sprites (activo / inactivo) y animación */}
-          <div className="shrink-0 grid grid-cols-3 gap-1.5 items-end mb-2">
+        <div className="relative z-10 flex flex-col h-full mx-auto w-[88%] pt-[52px] pb-[64px] overflow-hidden" dir="rtl">
+          {/* Bloque 1: Cabecera fija arriba (3 pestañas) */}
+          <div className="shrink-0 z-20 grid grid-cols-3 gap-1.5 items-end mb-2">
           {[
             {
               id: 'habits',
