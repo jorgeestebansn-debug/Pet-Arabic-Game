@@ -131,19 +131,21 @@ export default function HabitsPanel({
                 }`}
               />
 
-              <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
-                <img
-                  src="/assets/ui/energy/energy_header_pill.png?v=3"
-                  alt="طاقة النهاردة"
-                  draggable={false}
-                  className="h-[44px] sm:h-[48px] w-auto max-w-full object-contain select-none pointer-events-none"
-                />
-                <div
-                  dir="ltr"
-                  className="mt-0.5 flex items-center justify-center gap-1 text-[12px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight leading-none"
-                >
-                  <span>{dailyEnergy} / {dailyGoal}</span>
-                  <span className="text-[11px]">⚡</span>
+              <div className="flex-1 min-w-0 flex items-center justify-center">
+                <div className="relative inline-flex items-center justify-center h-[46px] sm:h-[50px]">
+                  <img
+                    src="/assets/ui/energy/energy_header_pill.png?v=4"
+                    alt="طاقة النهاردة"
+                    draggable={false}
+                    className="h-full w-auto max-w-full object-contain select-none pointer-events-none"
+                  />
+                  <div
+                    dir="ltr"
+                    className="absolute inset-x-0 bottom-[6px] flex items-center justify-center gap-1 text-[11px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight leading-none pointer-events-none"
+                  >
+                    <span>{dailyEnergy} / {dailyGoal}</span>
+                    <span className="text-[10px]">⚡</span>
+                  </div>
                 </div>
               </div>
 
