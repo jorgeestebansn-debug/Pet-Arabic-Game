@@ -96,8 +96,8 @@ export default function HabitsPanel({
   };
 
   return (
-    <div className="space-y-2.5" dir="rtl">
-      {/* Barra de Energía del Día */}
+    <div className="flex flex-col flex-1 min-h-0" dir="rtl">
+      {/* Barra de Energía del Día (fija arriba, fuera del scroll) */}
       {(() => {
         const PEEK_SPRITES = {
           fox: '/assets/ui/energy/peek_fox.png',
@@ -117,7 +117,7 @@ export default function HabitsPanel({
         const barSrc = `/assets/ui/energy/bar_${String(barStep).padStart(2, '0')}.png`;
 
         return (
-          <div className="bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-2.5 flex flex-col gap-2">
+          <div className="shrink-0 mb-2 bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-2.5 flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
                 <img
@@ -137,7 +137,7 @@ export default function HabitsPanel({
                   />
                   <span
                     dir="ltr"
-                    className="absolute left-2.5 inset-y-0 w-[36%] flex items-center justify-center text-[11px] font-extrabold text-[#4A2B13] tabular-nums whitespace-nowrap pointer-events-none"
+                    className="absolute left-2 inset-y-0 w-[31%] flex items-center justify-center text-[10px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight whitespace-nowrap scale-95 pointer-events-none"
                   >
                     {dailyEnergy} / {dailyGoal}
                   </span>
@@ -190,6 +190,9 @@ export default function HabitsPanel({
           </div>
         );
       })()}
+
+      {/* Lista desplazable de hábitos */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-0.5 space-y-2">
 
       {celebrateMsg && (
         <div className="cozy-card-soft bg-[#E8F5E9] border-[#81C784] px-3 py-1.5 text-center font-arabic font-black text-xs text-[#2E7D32] animate-fade-in-bounce">
@@ -292,6 +295,8 @@ export default function HabitsPanel({
       </div>
 
       {/* Modal Agregar Hábito */}
+      </div>
+
       {showAddModal && (
         <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3">
           <div className="cozy-card w-full max-w-[360px] max-h-[84vh] flex flex-col overflow-hidden animate-fade-in-bounce">

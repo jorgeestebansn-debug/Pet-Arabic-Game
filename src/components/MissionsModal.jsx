@@ -538,8 +538,14 @@ export default function MissionsModal({
           })}
         </div>
 
-          {/* Zona desplazable */}
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-1 space-y-2">
+          {/* Zona desplazable (en عادات اليوم la tarjeta de energía queda fija arriba dentro de HabitsPanel) */}
+          <div
+            className={
+              missionSubTab === 'habits'
+                ? 'flex-1 min-h-0 flex flex-col overflow-hidden'
+                : 'flex-1 min-h-0 overflow-y-auto overscroll-contain px-1 space-y-2'
+            }
+          >
             {missionSubTab === 'habits' ? (
               <HabitsPanel
                 gameState={gameState}
