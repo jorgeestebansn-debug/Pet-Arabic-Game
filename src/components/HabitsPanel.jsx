@@ -127,18 +127,18 @@ export default function HabitsPanel({
                   dailyGoalReached ? 'animate-bounce' : ''
                 }`}
               />
-              <div className="relative inline-flex items-center shrink-0">
+              <div className="relative inline-flex items-center shrink-0 h-[44px]">
                 <img
-                  src="/assets/ui/energy/energy_header_pill.png?v=2"
-                  alt=""
+                  src="/assets/ui/energy/energy_header_pill.png?v=3"
+                  alt="طاقة النهاردة"
                   draggable={false}
-                  className="h-[42px] w-auto shrink-0 select-none pointer-events-none"
+                  className="h-full w-auto object-contain select-none pointer-events-none"
                 />
                 <span
                   dir="ltr"
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-[31%] flex items-center justify-center text-[11px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight whitespace-nowrap pointer-events-none"
+                  className="absolute left-[10%] top-1/2 -translate-y-1/2 w-[26%] flex items-center justify-center text-[11px] font-black text-[#4A2B13] tabular-nums tracking-tight whitespace-nowrap pointer-events-none"
                 >
-                  {dailyEnergy} / {dailyGoal}
+                  {dailyEnergy}/{dailyGoal}
                 </span>
               </div>
 
