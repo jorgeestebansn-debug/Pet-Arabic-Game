@@ -450,17 +450,17 @@ export default function MissionsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-3"
+      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3"
       onClick={() => {
         sfx.click();
         onClose();
       }}
     >
       <div
-        className="relative w-full max-w-[390px] h-[84vh] max-h-[720px] flex flex-col"
+        className="relative w-[94%] max-w-[375px] h-[82vh] max-h-[680px] mx-auto flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Marco principal (incluye las 3 pestañas integradas arriba) */}
+        {/* Marco principal */}
         <img
           src="/assets/ui/missions_modal_frame.png"
           alt=""
@@ -476,13 +476,15 @@ export default function MissionsModal({
             onClose();
           }}
           aria-label="إغلاق"
-          className="ui-press absolute top-2 left-2 z-30 w-8 h-8 rounded-full bg-[#FFF3D6] border-2 border-[#8B5324] text-[#4A2B13] font-bold shadow-sm flex items-center justify-center cursor-pointer"
+          className="ui-press absolute top-3 left-3 z-30 w-8 h-8 rounded-full bg-[#FFF3D6] border-2 border-[#8B5324] text-[#4A2B13] font-bold shadow-sm flex items-center justify-center cursor-pointer"
         >
           ✕
         </button>
 
-        {/* 3 botones superiores con sprites (activo / inactivo) y animación */}
-        <div className="relative z-20 px-[18px] pt-[12px] shrink-0 grid grid-cols-3 gap-1.5 items-end" dir="rtl">
+        {/* Área interior segura (respetando borde superior y huella inferior) */}
+        <div className="relative z-10 flex flex-col h-full mx-auto w-[88%] pt-[74px] pb-[64px] overflow-hidden" dir="rtl">
+          {/* 3 botones superiores con sprites (activo / inactivo) y animación */}
+          <div className="shrink-0 grid grid-cols-3 gap-1.5 items-end mb-2">
           {[
             {
               id: 'habits',
@@ -536,10 +538,8 @@ export default function MissionsModal({
           })}
         </div>
 
-        {/* Área interior útil calibrada debajo de los 3 botones */}
-        <div className="relative z-10 flex flex-col flex-1 min-h-0 pt-[6px] pb-[28px] px-[22px] overflow-hidden" dir="rtl">
           {/* Zona desplazable */}
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 space-y-2">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-1 space-y-2">
             {missionSubTab === 'habits' ? (
               <HabitsPanel
                 gameState={gameState}

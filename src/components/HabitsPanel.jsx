@@ -124,20 +124,20 @@ export default function HabitsPanel({
                   src={peekSrc}
                   alt=""
                   draggable={false}
-                  className={`w-11 h-11 object-contain -mt-1 drop-shadow-sm shrink-0 select-none ${
+                  className={`w-10 h-10 object-contain -mt-1 drop-shadow-sm shrink-0 select-none ${
                     dailyGoalReached ? 'animate-bounce' : ''
                   }`}
                 />
-                <div className="relative h-10 shrink-0">
+                <div className="relative h-9 w-auto shrink-0">
                   <img
                     src="/assets/ui/energy/energy_header_pill.png"
                     alt=""
                     draggable={false}
-                    className="h-10 w-auto object-contain select-none pointer-events-none"
+                    className="h-9 w-auto object-contain select-none pointer-events-none"
                   />
                   <span
                     dir="ltr"
-                    className="absolute left-[10%] top-1/2 -translate-y-1/2 font-mono text-[11px] font-black text-[#4A2B13] pointer-events-none"
+                    className="absolute left-2.5 inset-y-0 w-[36%] flex items-center justify-center text-[11px] font-extrabold text-[#4A2B13] tabular-nums whitespace-nowrap pointer-events-none"
                   >
                     {dailyEnergy} / {dailyGoal}
                   </span>
