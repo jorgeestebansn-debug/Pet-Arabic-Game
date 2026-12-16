@@ -98,64 +98,98 @@ export default function HabitsPanel({
   return (
     <div className="space-y-2.5" dir="rtl">
       {/* Barra de Energía del Día */}
-      <div className="cozy-card-soft p-3 space-y-2">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <img
-              src={pet.sprite}
-              alt=""
-              className={`w-9 h-9 object-contain pixelated ${
-                dailyGoalReached ? 'animate-bounce' : ''
-              }`}
-            />
-            <div>
-              <div className="font-arabic font-black text-xs text-[#3d2314]">
-                ⚡ طاقة النهاردة
+      {(() => {
+        const PEEK_SPRITES = {
+          fox: '/assets/ui/energy/peek_fox.png',
+          cat: '/assets/ui/energy/peek_cat.png',
+          rabbit: '/assets/ui/energy/peek_rabbit.png',
+          panda: '/assets/ui/energy/peek_panda.png',
+          penguin: '/assets/ui/energy/peek_penguin.png',
+          deer: '/assets/ui/energy/peek_deer.png',
+          raccoon: '/assets/ui/energy/peek_raccoon.png',
+          squirrel: '/assets/ui/energy/peek_squirrel.png',
+          bluebird: '/assets/ui/energy/peek_bird.png',
+          bird: '/assets/ui/energy/peek_bird.png',
+        };
+        const peekSrc = PEEK_SPRITES[gameState.petId] || '/assets/ui/energy/peek_fox.png';
+        const ratio = Math.max(0, Math.min(1, dailyGoal > 0 ? dailyEnergy / dailyGoal : 0));
+        const barStep = dailyEnergy <= 0 ? 0 : Math.max(1, Math.min(12, Math.round(ratio * 12)));
+        const barSrc = `/assets/ui/energy/bar_${String(barStep).padStart(2, '0')}.png`;
+
+        return (
+          <div className="bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-2.5 flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <img
+                  src={peekSrc}
+                  alt=""
+                  draggable={false}
+                  className={`w-11 h-11 object-contain -mt-1 drop-shadow-sm shrink-0 select-none ${
+                    dailyGoalReached ? 'animate-bounce' : ''
+                  }`}
+                />
+                <div className="relative h-10 shrink-0">
+                  <img
+                    src="/assets/ui/energy/energy_header_pill.png"
+                    alt=""
+                    draggable={false}
+                    className="h-10 w-auto object-contain select-none pointer-events-none"
+                  />
+                  <span
+                    dir="ltr"
+                    className="absolute left-[10%] top-1/2 -translate-y-1/2 font-mono text-[11px] font-black text-[#4A2B13] pointer-events-none"
+                  >
+                    {dailyEnergy} / {dailyGoal}
+                  </span>
+                </div>
               </div>
-              <div className="font-mono text-[11px] font-bold text-[#9C5C1E]">
-                {dailyEnergy} / {dailyGoal} ⚡
-              </div>
+
+              {dailyGoalReached && !bonusClaimed ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.levelUp();
+                    onClaimDailyBonus?.();
+                  }}
+                  className="cozy-btn cozy-btn-yellow px-3 py-1.5 rounded-xl text-xs font-black font-arabic animate-pulse shrink-0"
+                >
+                  🎁 افتح الهدية (+35 XP)
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sfx.click();
+                    setShowAddModal(true);
+                  }}
+                  aria-label="إضافة عادة"
+                  className="ui-press shrink-0 cursor-pointer"
+                >
+                  <img
+                    src="/assets/ui/energy/btn_add_habit.png"
+                    alt="+ إضافة عادة"
+                    draggable={false}
+                    className="h-10 w-auto object-contain select-none"
+                  />
+                </button>
+              )}
             </div>
+
+            <img
+              src={barSrc}
+              alt=""
+              draggable={false}
+              className="w-full h-5 object-fill select-none pointer-events-none"
+            />
+
+            {dailyGoalReached && !bonusClaimed && (
+              <div className="text-[10px] font-arabic font-bold text-[#2E7D32]">
+                🎉 كملت هدف الطاقة النهاردة! افتح الصندوق عشان تاخد المكافأة!
+              </div>
+            )}
           </div>
-
-          {dailyGoalReached && !bonusClaimed ? (
-            <button
-              type="button"
-              onClick={() => {
-                sfx.levelUp();
-                onClaimDailyBonus?.();
-              }}
-              className="cozy-btn cozy-btn-yellow px-3 py-1.5 rounded-xl text-xs font-black font-arabic animate-pulse"
-            >
-              🎁 افتح الهدية (+35 XP)
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                sfx.click();
-                setShowAddModal(true);
-              }}
-              className="cozy-btn cozy-btn-green px-3 py-1.5 rounded-xl text-xs font-black font-arabic"
-            >
-              + إضافة عادة
-            </button>
-          )}
-        </div>
-
-        <div className="w-full h-3 rounded-full bg-[#e6d5bc] border border-[#c8a176] overflow-hidden">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#f59e0b] to-[#84cc16] transition-all duration-300"
-            style={{ width: `${energyPct}%` }}
-          />
-        </div>
-
-        {dailyGoalReached && !bonusClaimed && (
-          <div className="text-[10px] font-arabic font-bold text-[#2E7D32]">
-            🎉 كملت هدف الطاقة النهاردة! افتح الصندوق عشان تاخد المكافأة!
-          </div>
-        )}
-      </div>
+        );
+      })()}
 
       {celebrateMsg && (
         <div className="cozy-card-soft bg-[#E8F5E9] border-[#81C784] px-3 py-1.5 text-center font-arabic font-black text-xs text-[#2E7D32] animate-fade-in-bounce">
