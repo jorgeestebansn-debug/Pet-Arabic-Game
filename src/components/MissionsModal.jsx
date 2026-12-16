@@ -449,160 +449,184 @@ export default function MissionsModal({
   }
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col cozy-card overflow-hidden">
-      <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#f5dfc0] border-b-2 border-[#dfc19a] shrink-0" dir="rtl">
-        <h2 className="font-arabic font-extrabold text-sm text-[#3d2314]">
-          📋 المهمات والكلمات
-        </h2>
+    <div
+      className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-3"
+      onClick={() => {
+        sfx.click();
+        onClose();
+      }}
+    >
+      <div
+        className="relative w-full max-w-[390px] h-[84vh] max-h-[720px] flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Marco principal (ya incluye el título المهام والكلمات arriba) */}
+        <img
+          src="/assets/ui/missions_modal_frame.png"
+          alt=""
+          draggable={false}
+          className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
+        />
+
+        {/* Botón de cerrar ✕ en esquina superior izquierda sin tapar la píldora central */}
         <button
           type="button"
           onClick={() => {
             sfx.click();
             onClose();
           }}
-          className="cozy-btn font-arabic px-2.5 py-1 text-xs rounded-xl"
+          aria-label="إغلاق"
+          className="ui-press absolute top-3 left-3 z-20 w-9 h-9 rounded-full bg-[#FFF3D6] border-2 border-[#8B5324] text-[#4A2B13] font-bold shadow-sm flex items-center justify-center cursor-pointer"
         >
-          ✕ رجوع
+          ✕
         </button>
-      </div>
 
-      <div className="grid grid-cols-3 gap-1.5 px-3 py-2 bg-[#faecd5] border-b border-[#dfc19a] shrink-0" dir="rtl">
-        <button
-          type="button"
-          onClick={() => {
-            sfx.click();
-            setMissionSubTab('habits');
-          }}
-          className={`py-1.5 px-1.5 rounded-xl text-[11px] font-black font-arabic border-2 transition ${
-            missionSubTab === 'habits'
-              ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
-              : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
-          }`}
-        >
-          🌟 عادات اليوم
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            sfx.click();
-            setMissionSubTab('missions');
-          }}
-          className={`py-1.5 px-1.5 rounded-xl text-[11px] font-black font-arabic border-2 transition ${
-            missionSubTab === 'missions'
-              ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
-              : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
-          }`}
-        >
-          📋 مهمات الحي
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            sfx.click();
-            setMissionSubTab('vocab');
-          }}
-          className={`py-1.5 px-1.5 rounded-xl text-[11px] font-black font-arabic border-2 transition ${
-            missionSubTab === 'vocab'
-              ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
-              : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
-          }`}
-        >
-          📚 كلمات ({(gameState.learnedVocab || []).length}/{VOCAB_ITEMS.length})
-        </button>
-      </div>
-
-      <div className="flex-1 min-h-0 overflow-y-auto p-2.5 space-y-2.5" dir="rtl">
-        {missionSubTab === 'habits' ? (
-          <HabitsPanel
-            gameState={gameState}
-            onCompleteHabit={onCompleteHabit}
-            onStartTimer={onStartTimer}
-            onAddHabit={onAddHabit}
-            onDeleteHabit={onDeleteHabit}
-            onClaimDailyBonus={onClaimDailyBonus}
-          />
-        ) : missionSubTab === 'vocab' ? (
-          <VocabPanel
-            gameState={gameState}
-            onLearnVocab={onLearnVocab}
-            onAskAboutText={onAskAboutText}
-          />
-        ) : (
-          LEVELS.map((lvl) => {
-          const isUnlocked = gameState.level >= lvl.unlockLevel;
-          return (
-            <div
-              key={lvl.level}
-              className={`p-3 rounded-2xl border-2 ${
-                isUnlocked
-                  ? 'bg-[#fffaf0] border-[#dfc19a]'
-                  : 'bg-[#efe0c9]/70 border-[#d5b790] opacity-75'
+        {/* Área interior útil calibrada */}
+        <div className="relative z-10 flex flex-col h-full pt-[66px] pb-[28px] px-[22px] overflow-hidden" dir="rtl">
+          {/* Barra fija de 3 pestañas */}
+          <div className="shrink-0 grid grid-cols-3 gap-1.5 mb-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                sfx.click();
+                setMissionSubTab('habits');
+              }}
+              className={`ui-press flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[10.5px] font-black font-arabic border-2 transition-all cursor-pointer ${
+                missionSubTab === 'habits'
+                  ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] text-[#4A2B13] -translate-y-0.5 shadow-sm'
+                  : 'bg-[#FFF6E0] border-[#C49A6C] text-[#5C3818]'
               }`}
             >
-              <div className="flex items-center justify-between gap-1.5 mb-1">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <span
-                    className={`font-arabic font-extrabold text-[11px] px-2 py-0.5 rounded-full shrink-0 ${
+              <img src="/assets/ui/tab_habits_icon.png" alt="" className="w-4 h-4 object-contain shrink-0 pointer-events-none" />
+              <span className="truncate">عادات اليوم</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sfx.click();
+                setMissionSubTab('missions');
+              }}
+              className={`ui-press flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[10.5px] font-black font-arabic border-2 transition-all cursor-pointer ${
+                missionSubTab === 'missions'
+                  ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] text-[#4A2B13] -translate-y-0.5 shadow-sm'
+                  : 'bg-[#FFF6E0] border-[#C49A6C] text-[#5C3818]'
+              }`}
+            >
+              <img src="/assets/ui/tab_missions_icon.png" alt="" className="w-4 h-4 object-contain shrink-0 pointer-events-none" />
+              <span className="truncate">مهمات الحي</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sfx.click();
+                setMissionSubTab('vocab');
+              }}
+              className={`ui-press flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[10.5px] font-black font-arabic border-2 transition-all cursor-pointer ${
+                missionSubTab === 'vocab'
+                  ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] text-[#4A2B13] -translate-y-0.5 shadow-sm'
+                  : 'bg-[#FFF6E0] border-[#C49A6C] text-[#5C3818]'
+              }`}
+            >
+              <img src="/assets/ui/tab_words_icon.png" alt="" className="w-4 h-4 object-contain shrink-0 pointer-events-none" />
+              <span className="truncate">كلمات ({(gameState.learnedVocab || []).length}/{VOCAB_ITEMS.length})</span>
+            </button>
+          </div>
+
+          {/* Zona desplazable */}
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 space-y-2">
+            {missionSubTab === 'habits' ? (
+              <HabitsPanel
+                gameState={gameState}
+                onCompleteHabit={onCompleteHabit}
+                onStartTimer={onStartTimer}
+                onAddHabit={onAddHabit}
+                onDeleteHabit={onDeleteHabit}
+                onClaimDailyBonus={onClaimDailyBonus}
+              />
+            ) : missionSubTab === 'vocab' ? (
+              <VocabPanel
+                gameState={gameState}
+                onLearnVocab={onLearnVocab}
+                onAskAboutText={onAskAboutText}
+              />
+            ) : (
+              LEVELS.map((lvl) => {
+                const isUnlocked = gameState.level >= lvl.unlockLevel;
+                return (
+                  <div
+                    key={lvl.level}
+                    className={`p-2.5 rounded-2xl border-2 ${
                       isUnlocked
-                        ? 'bg-[#ffd04d] text-[#4a2810] border border-[#c98317]'
-                        : 'bg-[#d6c2a8] text-[#6b533b]'
+                        ? 'bg-[#fffaf0] border-[#dfc19a]'
+                        : 'bg-[#efe0c9]/70 border-[#d5b790] opacity-75'
                     }`}
                   >
-                    مستوى {lvl.level}
-                  </span>
-                  <h3 className="font-arabic font-extrabold text-xs text-[#3d2314] truncate">
-                    {lvl.titleAr}
-                  </h3>
-                </div>
-                {!isUnlocked && (
-                  <span className="font-arabic text-[10px] text-[#991b1b] font-bold shrink-0">
-                    🔒 مستوى {lvl.unlockLevel}
-                  </span>
-                )}
-              </div>
-
-              <p className="font-arabic text-[11px] text-[#6e492e] mb-2 leading-snug">
-                {lvl.topicsAr}
-              </p>
-
-              <div className="space-y-1.5">
-                {lvl.missions.map((m) => {
-                  const done = gameState.completedMissions.includes(m.id);
-                  return (
-                    <div
-                      key={m.id}
-                      className="cozy-card-soft p-2.5 flex items-center justify-between gap-2"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1">
-                          {done && <span className="text-[#16a34a] font-bold text-xs">✓</span>}
-                          <span className="font-arabic font-extrabold text-xs text-[#3d2314] truncate">
-                            {m.titleAr}
-                          </span>
-                        </div>
-                        <p className="text-[10px] font-arabic font-bold text-[#5a3214] flex items-center gap-1 mt-0.5">
-                          <CoinIcon className="w-3.5 h-3.5" />
-                          <span>+{m.rewardCoins} جنيه</span>
-                          <span>• +{m.rewardXp} XP</span>
-                        </p>
+                    <div className="flex items-center justify-between gap-1.5 mb-1">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span
+                          className={`font-arabic font-extrabold text-[10.5px] px-2 py-0.5 rounded-full shrink-0 ${
+                            isUnlocked
+                              ? 'bg-[#ffd04d] text-[#4a2810] border border-[#c98317]'
+                              : 'bg-[#d6c2a8] text-[#6b533b]'
+                          }`}
+                        >
+                          مستوى {lvl.level}
+                        </span>
+                        <h3 className="font-arabic font-extrabold text-xs text-[#3d2314] truncate">
+                          {lvl.titleAr}
+                        </h3>
                       </div>
-
-                      <button
-                        type="button"
-                        disabled={!isUnlocked}
-                        onClick={() => startMission(m)}
-                        className="cozy-btn cozy-btn-green font-arabic px-3 py-1.5 text-xs rounded-xl shrink-0"
-                      >
-                        {done ? 'تاني' : 'ابدأ ◀'}
-                      </button>
+                      {!isUnlocked && (
+                        <span className="font-arabic text-[10px] text-[#991b1b] font-bold shrink-0">
+                          🔒 مستوى {lvl.unlockLevel}
+                        </span>
+                      )}
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })
-        )}
+
+                    <p className="font-arabic text-[10.5px] text-[#6e492e] mb-2 leading-snug">
+                      {lvl.topicsAr}
+                    </p>
+
+                    <div className="space-y-1.5">
+                      {lvl.missions.map((m) => {
+                        const done = gameState.completedMissions.includes(m.id);
+                        return (
+                          <div
+                            key={m.id}
+                            className="cozy-card-soft p-2.5 flex items-center justify-between gap-2"
+                          >
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1">
+                                {done && <span className="text-[#16a34a] font-bold text-xs">✓</span>}
+                                <span className="font-arabic font-extrabold text-xs text-[#3d2314] truncate">
+                                  {m.titleAr}
+                                </span>
+                              </div>
+                              <p className="text-[10px] font-arabic font-bold text-[#5a3214] flex items-center gap-1 mt-0.5">
+                                <CoinIcon className="w-3.5 h-3.5" />
+                                <span>+{m.rewardCoins} جنيه</span>
+                                <span>• +{m.rewardXp} XP</span>
+                              </p>
+                            </div>
+
+                            <button
+                              type="button"
+                              disabled={!isUnlocked}
+                              onClick={() => startMission(m)}
+                              className="cozy-btn cozy-btn-green font-arabic px-2.5 py-1 text-xs rounded-xl shrink-0"
+                            >
+                              {done ? 'تاني' : 'ابدأ ◀'}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
