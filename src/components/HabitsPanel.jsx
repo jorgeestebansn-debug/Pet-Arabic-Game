@@ -112,9 +112,12 @@ export default function HabitsPanel({
           bird: '/assets/ui/energy/peek_bird.png',
         };
         const peekSrc = PEEK_SPRITES[gameState.petId] || '/assets/ui/energy/peek_fox.png';
-        const ratio = Math.max(0, Math.min(1, dailyGoal > 0 ? dailyEnergy / dailyGoal : 0));
-        const barStep = dailyEnergy <= 0 ? 0 : Math.max(1, Math.min(12, Math.round(ratio * 12)));
-        const barSrc = `/assets/ui/energy/bar_${String(barStep).padStart(2, '0')}.png`;
+        const energyRatio = dailyGoal > 0 ? Math.max(0, Math.min(1, dailyEnergy / dailyGoal)) : 0;
+        const barIndex =
+          dailyEnergy <= 0
+            ? 0
+            : Math.max(1, Math.min(9, Math.round(energyRatio * 9)));
+        const barSrc = `/assets/ui/energy/bar_0${barIndex}.png?v=2`;
 
         return (
           <div className="bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl px-3 py-2.5 flex flex-col gap-2 shrink-0 mb-2">
