@@ -117,29 +117,31 @@ export default function HabitsPanel({
         const barSrc = `/assets/ui/energy/bar_${String(barStep).padStart(2, '0')}.png`;
 
         return (
-          <div className="shrink-0 mb-2 bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-2 flex flex-col gap-1.5">
-            <div className="flex items-center justify-center gap-2.5 w-full">
+          <div className="bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl px-3 py-2.5 flex flex-col gap-2 shrink-0 mb-2">
+            <div className="flex items-center justify-between gap-2 w-full">
               <img
                 src={peekSrc}
                 alt=""
                 draggable={false}
-                className={`w-11 h-11 shrink-0 object-contain -mt-1 drop-shadow-sm select-none ${
+                className={`w-12 h-12 shrink-0 object-contain drop-shadow-sm select-none ${
                   dailyGoalReached ? 'animate-bounce' : ''
                 }`}
               />
-              <div className="relative inline-flex items-center shrink-0 h-[44px]">
+
+              <div className="flex-1 min-w-0 flex flex-col items-center justify-center">
                 <img
                   src="/assets/ui/energy/energy_header_pill.png?v=3"
                   alt="طاقة النهاردة"
                   draggable={false}
-                  className="h-full w-auto object-contain select-none pointer-events-none"
+                  className="h-[44px] sm:h-[48px] w-auto max-w-full object-contain select-none pointer-events-none"
                 />
-                <span
+                <div
                   dir="ltr"
-                  className="absolute left-[6%] top-1/2 -translate-y-1/2 w-[22%] flex items-center justify-center text-[10px] font-black text-[#4A2B13] tabular-nums tracking-tight whitespace-nowrap pointer-events-none"
+                  className="mt-0.5 flex items-center justify-center gap-1 text-[12px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight leading-none"
                 >
-                  {dailyEnergy}/{dailyGoal}
-                </span>
+                  <span>{dailyEnergy} / {dailyGoal}</span>
+                  <span className="text-[11px]">⚡</span>
+                </div>
               </div>
 
               {dailyGoalReached && !bonusClaimed ? (
@@ -167,7 +169,7 @@ export default function HabitsPanel({
                     src="/assets/ui/energy/btn_add_habit.png"
                     alt="+ إضافة عادة"
                     draggable={false}
-                    className="h-10 w-auto shrink-0 object-contain select-none"
+                    className="h-[42px] w-auto shrink-0 object-contain select-none"
                   />
                 </button>
               )}
@@ -177,7 +179,7 @@ export default function HabitsPanel({
               src={barSrc}
               alt=""
               draggable={false}
-              className="w-full h-[22px] object-fill select-none pointer-events-none"
+              className="w-full h-5 object-fill select-none pointer-events-none"
             />
 
             {dailyGoalReached && !bonusClaimed && (
