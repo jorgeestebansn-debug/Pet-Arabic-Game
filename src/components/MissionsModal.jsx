@@ -481,62 +481,63 @@ export default function MissionsModal({
           ✕
         </button>
 
-        {/* 3 zonas clicables conservadas en el código para los botones que se enviarán después */}
-        {false && (
-          <div className="absolute top-[6%] inset-x-[6%] h-[11%] z-20 grid grid-cols-3 gap-1 items-end pb-1">
-            <button
-              type="button"
-              onClick={() => {
-                sfx.click();
-                setMissionSubTab('habits');
-              }}
-              className={`h-full flex items-end justify-center pb-1.5 rounded-xl font-arabic font-black text-[10.5px] cursor-pointer transition-opacity ${
-                missionSubTab === 'habits'
-                  ? 'text-[#4A2B13] opacity-100'
-                  : 'text-[#7B4B28] opacity-80 hover:opacity-100'
-              }`}
-            >
-              <span className={`px-2 py-0.5 rounded-full ${missionSubTab === 'habits' ? 'bg-[#FFE066]/90 ring-1 ring-[#8B5324]' : ''}`}>
-                عادات اليوم
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.click();
-                setMissionSubTab('missions');
-              }}
-              className={`h-full flex items-end justify-center pb-1.5 rounded-xl font-arabic font-black text-[10.5px] cursor-pointer transition-opacity ${
-                missionSubTab === 'missions'
-                  ? 'text-[#4A2B13] opacity-100'
-                  : 'text-[#7B4B28] opacity-80 hover:opacity-100'
-              }`}
-            >
-              <span className={`px-2 py-0.5 rounded-full ${missionSubTab === 'missions' ? 'bg-[#FFE066]/90 ring-1 ring-[#8B5324]' : ''}`}>
-                مهمات الحي
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.click();
-                setMissionSubTab('vocab');
-              }}
-              className={`h-full flex items-end justify-center pb-1.5 rounded-xl font-arabic font-black text-[10.5px] cursor-pointer transition-opacity ${
-                missionSubTab === 'vocab'
-                  ? 'text-[#4A2B13] opacity-100'
-                  : 'text-[#7B4B28] opacity-80 hover:opacity-100'
-              }`}
-            >
-              <span className={`px-2 py-0.5 rounded-full ${missionSubTab === 'vocab' ? 'bg-[#FFE066]/90 ring-1 ring-[#8B5324]' : ''}`}>
-                كلمات ({(gameState.learnedVocab || []).length}/{VOCAB_ITEMS.length})
-              </span>
-            </button>
-          </div>
-        )}
+        {/* 3 botones superiores con sprites (activo / inactivo) y animación */}
+        <div className="relative z-20 px-[18px] pt-[12px] shrink-0 grid grid-cols-3 gap-1.5 items-end" dir="rtl">
+          {[
+            {
+              id: 'habits',
+              label: 'عادات اليوم',
+              activeImg: '/assets/ui/tab_habits_active.png',
+              inactiveImg: '/assets/ui/tab_habits_inactive.png',
+            },
+            {
+              id: 'missions',
+              label: 'مهمات الحي',
+              activeImg: '/assets/ui/tab_missions_active.png',
+              inactiveImg: '/assets/ui/tab_missions_inactive.png',
+            },
+            {
+              id: 'vocab',
+              label: `كلمات (${(gameState.learnedVocab || []).length}/${VOCAB_ITEMS.length})`,
+              activeImg: '/assets/ui/tab_words_active.png',
+              inactiveImg: '/assets/ui/tab_words_inactive.png',
+            },
+          ].map((t) => {
+            const isActive = missionSubTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  sfx.click();
+                  setMissionSubTab(t.id);
+                }}
+                className={`ui-press relative flex items-end justify-center cursor-pointer transition-all duration-200 ${
+                  isActive
+                    ? '-translate-y-1 scale-[1.04] drop-shadow-[0_4px_8px_rgba(139,83,36,0.28)]'
+                    : 'opacity-90 hover:opacity-100 hover:-translate-y-0.5'
+                }`}
+              >
+                <img
+                  src={isActive ? t.activeImg : t.inactiveImg}
+                  alt={t.label}
+                  draggable={false}
+                  className="w-full h-[64px] object-contain pointer-events-none select-none"
+                />
+                <span
+                  className={`absolute bottom-[8px] inset-x-[12%] text-center font-arabic font-black text-[10px] leading-none truncate pointer-events-none ${
+                    isActive ? 'text-[#4A2B13]' : 'text-[#6e492e]'
+                  }`}
+                >
+                  {t.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-        {/* Área interior útil calibrada dentro del nuevo recuadro */}
-        <div className="relative z-10 flex flex-col h-full pt-[48px] pb-[28px] px-[22px] overflow-hidden" dir="rtl">
+        {/* Área interior útil calibrada debajo de los 3 botones */}
+        <div className="relative z-10 flex flex-col flex-1 min-h-0 pt-[6px] pb-[28px] px-[22px] overflow-hidden" dir="rtl">
           {/* Zona desplazable */}
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 space-y-2">
             {missionSubTab === 'habits' ? (
