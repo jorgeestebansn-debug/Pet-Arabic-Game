@@ -460,7 +460,7 @@ export default function MissionsModal({
         className="relative w-full max-w-[390px] h-[84vh] max-h-[720px] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Marco principal (ya incluye el título المهام والكلمات arriba) */}
+        {/* Marco principal (incluye las 3 pestañas integradas arriba) */}
         <img
           src="/assets/ui/missions_modal_frame.png"
           alt=""
@@ -468,7 +468,7 @@ export default function MissionsModal({
           className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
         />
 
-        {/* Botón de cerrar ✕ en esquina superior izquierda sin tapar la píldora central */}
+        {/* Botón de cerrar ✕ en esquina superior izquierda */}
         <button
           type="button"
           onClick={() => {
@@ -476,62 +476,65 @@ export default function MissionsModal({
             onClose();
           }}
           aria-label="إغلاق"
-          className="ui-press absolute top-3 left-3 z-20 w-9 h-9 rounded-full bg-[#FFF3D6] border-2 border-[#8B5324] text-[#4A2B13] font-bold shadow-sm flex items-center justify-center cursor-pointer"
+          className="ui-press absolute top-2 left-2 z-30 w-8 h-8 rounded-full bg-[#FFF3D6] border-2 border-[#8B5324] text-[#4A2B13] font-bold shadow-sm flex items-center justify-center cursor-pointer"
         >
           ✕
         </button>
 
-        {/* Área interior útil calibrada */}
-        <div className="relative z-10 flex flex-col h-full pt-[66px] pb-[28px] px-[22px] overflow-hidden" dir="rtl">
-          {/* Barra fija de 3 pestañas */}
-          <div className="shrink-0 grid grid-cols-3 gap-1.5 mb-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                sfx.click();
-                setMissionSubTab('habits');
-              }}
-              className={`ui-press flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[10.5px] font-black font-arabic border-2 transition-all cursor-pointer ${
-                missionSubTab === 'habits'
-                  ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] text-[#4A2B13] -translate-y-0.5 shadow-sm'
-                  : 'bg-[#FFF6E0] border-[#C49A6C] text-[#5C3818]'
-              }`}
-            >
-              <img src="/assets/ui/tab_habits_icon.png" alt="" className="w-4 h-4 object-contain shrink-0 pointer-events-none" />
-              <span className="truncate">عادات اليوم</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.click();
-                setMissionSubTab('missions');
-              }}
-              className={`ui-press flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[10.5px] font-black font-arabic border-2 transition-all cursor-pointer ${
-                missionSubTab === 'missions'
-                  ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] text-[#4A2B13] -translate-y-0.5 shadow-sm'
-                  : 'bg-[#FFF6E0] border-[#C49A6C] text-[#5C3818]'
-              }`}
-            >
-              <img src="/assets/ui/tab_missions_icon.png" alt="" className="w-4 h-4 object-contain shrink-0 pointer-events-none" />
-              <span className="truncate">مهمات الحي</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                sfx.click();
-                setMissionSubTab('vocab');
-              }}
-              className={`ui-press flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-xl text-[10.5px] font-black font-arabic border-2 transition-all cursor-pointer ${
-                missionSubTab === 'vocab'
-                  ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] text-[#4A2B13] -translate-y-0.5 shadow-sm'
-                  : 'bg-[#FFF6E0] border-[#C49A6C] text-[#5C3818]'
-              }`}
-            >
-              <img src="/assets/ui/tab_words_icon.png" alt="" className="w-4 h-4 object-contain shrink-0 pointer-events-none" />
-              <span className="truncate">كلمات ({(gameState.learnedVocab || []).length}/{VOCAB_ITEMS.length})</span>
-            </button>
-          </div>
+        {/* 3 zonas clicables alineadas exactamente sobre las 3 pestañas del sprite */}
+        <div className="absolute top-[6%] inset-x-[6%] h-[11%] z-20 grid grid-cols-3 gap-1 items-end pb-1">
+          <button
+            type="button"
+            onClick={() => {
+              sfx.click();
+              setMissionSubTab('habits');
+            }}
+            className={`h-full flex items-end justify-center pb-1.5 rounded-xl font-arabic font-black text-[10.5px] cursor-pointer transition-opacity ${
+              missionSubTab === 'habits'
+                ? 'text-[#4A2B13] opacity-100'
+                : 'text-[#7B4B28] opacity-80 hover:opacity-100'
+            }`}
+          >
+            <span className={`px-2 py-0.5 rounded-full ${missionSubTab === 'habits' ? 'bg-[#FFE066]/90 ring-1 ring-[#8B5324]' : ''}`}>
+              عادات اليوم
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              sfx.click();
+              setMissionSubTab('missions');
+            }}
+            className={`h-full flex items-end justify-center pb-1.5 rounded-xl font-arabic font-black text-[10.5px] cursor-pointer transition-opacity ${
+              missionSubTab === 'missions'
+                ? 'text-[#4A2B13] opacity-100'
+                : 'text-[#7B4B28] opacity-80 hover:opacity-100'
+            }`}
+          >
+            <span className={`px-2 py-0.5 rounded-full ${missionSubTab === 'missions' ? 'bg-[#FFE066]/90 ring-1 ring-[#8B5324]' : ''}`}>
+              مهمات الحي
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              sfx.click();
+              setMissionSubTab('vocab');
+            }}
+            className={`h-full flex items-end justify-center pb-1.5 rounded-xl font-arabic font-black text-[10.5px] cursor-pointer transition-opacity ${
+              missionSubTab === 'vocab'
+                ? 'text-[#4A2B13] opacity-100'
+                : 'text-[#7B4B28] opacity-80 hover:opacity-100'
+            }`}
+          >
+            <span className={`px-2 py-0.5 rounded-full ${missionSubTab === 'vocab' ? 'bg-[#FFE066]/90 ring-1 ring-[#8B5324]' : ''}`}>
+              كلمات ({(gameState.learnedVocab || []).length}/{VOCAB_ITEMS.length})
+            </span>
+          </button>
+        </div>
 
+        {/* Área interior útil calibrada debajo de las pestañas del marco */}
+        <div className="relative z-10 flex flex-col h-full pt-[118px] pb-[28px] px-[22px] overflow-hidden" dir="rtl">
           {/* Zona desplazable */}
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 space-y-2">
             {missionSubTab === 'habits' ? (
