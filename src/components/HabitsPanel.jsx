@@ -117,7 +117,7 @@ export default function HabitsPanel({
         const barSrc = `/assets/ui/energy/bar_${String(barStep).padStart(2, '0')}.png`;
 
         return (
-          <div className="shrink-0 mb-2 bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-2.5 flex flex-col gap-2">
+          <div className="shrink-0 mb-2 bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-2 flex flex-col gap-1.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 min-w-0">
                 <img
@@ -137,7 +137,7 @@ export default function HabitsPanel({
                   />
                   <span
                     dir="ltr"
-                    className="absolute inset-x-0 bottom-[2px] flex items-center justify-center text-[9.5px] font-extrabold text-[#4A2B13] tabular-nums whitespace-nowrap pointer-events-none"
+                    className="absolute inset-x-0 bottom-[5px] flex items-center justify-center text-[9px] font-extrabold text-[#4A2B13] tabular-nums leading-none whitespace-nowrap pointer-events-none"
                   >
                     {dailyEnergy} / {dailyGoal}
                   </span>
@@ -179,7 +179,7 @@ export default function HabitsPanel({
               src={barSrc}
               alt=""
               draggable={false}
-              className="w-full h-5 object-fill select-none pointer-events-none"
+              className="w-full h-[22px] object-fill select-none pointer-events-none"
             />
 
             {dailyGoalReached && !bonusClaimed && (
