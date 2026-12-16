@@ -496,7 +496,7 @@ export default function MissionsModal({
               id: 'missions',
               label: 'مهمات الحي',
               activeImg: '/assets/ui/tab_missions_active.png',
-              inactiveImg: '/assets/ui/tab_missions_inactive.png',
+              inactiveImg: '/assets/ui/tab_missions_inactive.png?v=2',
             },
             {
               id: 'vocab',
