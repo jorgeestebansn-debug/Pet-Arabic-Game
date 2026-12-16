@@ -118,30 +118,28 @@ export default function HabitsPanel({
 
         return (
           <div className="shrink-0 mb-2 bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-2 flex flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 min-w-0">
+            <div className="flex items-center justify-center gap-2.5 w-full">
+              <img
+                src={peekSrc}
+                alt=""
+                draggable={false}
+                className={`w-11 h-11 shrink-0 object-contain -mt-1 drop-shadow-sm select-none ${
+                  dailyGoalReached ? 'animate-bounce' : ''
+                }`}
+              />
+              <div className="relative inline-flex items-center shrink-0">
                 <img
-                  src={peekSrc}
+                  src="/assets/ui/energy/energy_header_pill.png?v=2"
                   alt=""
                   draggable={false}
-                  className={`w-10 h-10 object-contain -mt-1 drop-shadow-sm shrink-0 select-none ${
-                    dailyGoalReached ? 'animate-bounce' : ''
-                  }`}
+                  className="h-[42px] w-auto shrink-0 select-none pointer-events-none"
                 />
-                <div className="relative h-10 w-auto shrink-0">
-                  <img
-                    src="/assets/ui/energy/energy_header_pill.png?v=2"
-                    alt=""
-                    draggable={false}
-                    className="h-10 w-auto object-contain select-none pointer-events-none"
-                  />
-                  <span
-                    dir="ltr"
-                    className="absolute inset-x-0 bottom-[5px] flex items-center justify-center text-[9px] font-extrabold text-[#4A2B13] tabular-nums leading-none whitespace-nowrap pointer-events-none"
-                  >
-                    {dailyEnergy} / {dailyGoal}
-                  </span>
-                </div>
+                <span
+                  dir="ltr"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-[31%] flex items-center justify-center text-[11px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight whitespace-nowrap pointer-events-none"
+                >
+                  {dailyEnergy} / {dailyGoal}
+                </span>
               </div>
 
               {dailyGoalReached && !bonusClaimed ? (
@@ -169,7 +167,7 @@ export default function HabitsPanel({
                     src="/assets/ui/energy/btn_add_habit.png"
                     alt="+ إضافة عادة"
                     draggable={false}
-                    className="h-10 w-auto object-contain select-none"
+                    className="h-10 w-auto shrink-0 object-contain select-none"
                   />
                 </button>
               )}
