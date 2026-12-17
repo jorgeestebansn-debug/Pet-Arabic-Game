@@ -367,7 +367,7 @@ export default function HabitsPanel({
                     setShowAddModal(false);
                   }}
                   aria-label="إغلاق"
-                  className="ui-press absolute top-[34px] left-[22px] z-30 w-8 h-8 cursor-pointer"
+                  className="ui-press absolute top-[44px] left-[22px] z-30 w-8 h-8 cursor-pointer"
                 >
                   <img
                     src="/assets/ui/add_habit/btn_close.png"
@@ -379,7 +379,7 @@ export default function HabitsPanel({
 
                 {/* Área interior útil centrada dentro de la zona crema (compensando hojas verdes a la izq/arriba) */}
                 <div
-                  className="relative z-10 flex flex-col h-full pl-[42px] pr-[24px] pt-[52px] pb-[22px] overflow-hidden"
+                  className="relative z-10 flex flex-col h-full pl-[42px] pr-[24px] pt-[78px] pb-[28px] overflow-hidden"
                   dir="rtl"
                 >
                   {/* 1. Título superior bajado y centrado */}
