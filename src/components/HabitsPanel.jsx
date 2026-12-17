@@ -492,6 +492,42 @@ export default function HabitsPanel({
                         {SUGGESTED_HABITS.filter((s) => s.category === selectedCat).map((s) => {
                           const added = existingIds.has(s.id);
                           const sprite = EMOJI_TO_SPRITE[s.icon];
+
+                          if (s.addCardSprite && s.addedCardSprite) {
+                            return added ? (
+                              <div key={s.id} className="block w-full select-none">
+                                <img
+                                  src={s.addedCardSprite}
+                                  alt={s.titleAr}
+                                  draggable={false}
+                                  className="w-full h-auto object-contain select-none pointer-events-none"
+                                />
+                              </div>
+                            ) : (
+                              <button
+                                key={s.id}
+                                type="button"
+                                onClick={() => {
+                                  sfx.correct();
+                                  onAddHabit?.({
+                                    ...s,
+                                    iconSprite: sprite || null,
+                                    completedToday: false,
+                                    streak: 0,
+                                  });
+                                }}
+                                className="ui-press block w-full cursor-pointer"
+                              >
+                                <img
+                                  src={s.addCardSprite}
+                                  alt={s.titleAr}
+                                  draggable={false}
+                                  className="w-full h-auto object-contain select-none"
+                                />
+                              </button>
+                            );
+                          }
+
                           return (
                             <div
                               key={s.id}
