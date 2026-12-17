@@ -4,6 +4,8 @@ import { getPetById } from '../data/pets';
 import { getTodayDateStr } from '../utils/storage';
 import { audioService } from '../services/audioService';
 import { sfx } from '../services/sfxService';
+import ArabicText from './common/ArabicText';
+import { useLanguage } from '../context/LanguageContext';
 
 const CUSTOM_ICONS = ['⭐', '📚', '💧', '🧘', '🏃', '🛏️', '🍳', '🎧', '✍️', '🌿'];
 const DURATION_PRESETS = [5, 10, 15, 25, 30, 45, 60];
@@ -40,7 +42,8 @@ export default function HabitsPanel({
 
   const pet = getPetById(gameState.petId);
   const isUserF = gameState.userGender === 'f';
-  const isEn = gameState.settings?.studyLanguage === 'en';
+  const { nativeLang, showTranslit, showTranslation } = useLanguage();
+  const isEn = nativeLang === 'en';
 
   const getHabitTitle = (h) => {
     if (!isEn) return h.titleEs;
@@ -303,45 +306,62 @@ export default function HabitsPanel({
 
       {showAddModal && (
         <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="cozy-card w-full max-w-[360px] max-h-[84vh] flex flex-col overflow-hidden animate-fade-in-bounce">
-            <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#f5dfc0] border-b-2 border-[#dfc19a]">
-              <h3 className="font-arabic font-black text-sm text-[#3d2314]">
-                ✨ إضافة عادة جديدة
-              </h3>
+          <div className="cozy-card w-full max-w-[360px] max-h-[86vh] flex flex-col overflow-hidden animate-fade-in-bounce">
+            <div className="flex items-center justify-between px-3.5 py-2 bg-[#f5dfc0] border-b-2 border-[#dfc19a]">
+              <ArabicText
+                ar="✨ إضافة عادة جديدة"
+                translit="Edafet ada gedeeda"
+                es="Agregar nuevo hábito"
+                en="Add new habit"
+                variant="header"
+                className="items-start text-right"
+              />
               <button
                 type="button"
                 onClick={() => {
                   sfx.click();
                   setShowAddModal(false);
                 }}
-                className="cozy-btn px-2 py-0.5 text-xs rounded-lg"
+                className="cozy-btn px-2 py-0.5 text-xs rounded-lg shrink-0"
               >
                 ✕
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 p-2.5 bg-[#faecd5] border-b border-[#dfc19a]">
+            <div className="grid grid-cols-2 gap-1.5 p-2 bg-[#faecd5] border-b border-[#dfc19a]">
               <button
                 type="button"
                 onClick={() => setAddMode('suggested')}
-                className={`py-1.5 rounded-xl text-xs font-black font-arabic border-2 ${
+                className={`py-1.5 px-2 rounded-xl border-2 cursor-pointer ${
                   addMode === 'suggested'
-                    ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
-                    : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
+                    ? 'bg-[#ffd04d] border-[#8A5A2B]'
+                    : 'bg-[#fffaf0] border-[#dfc19a]'
                 }`}
               >
-                📋 عادات جاهزة
+                <ArabicText
+                  ar="📋 عادات جاهزة"
+                  translit="Adat gahza"
+                  es="Hábitos listos"
+                  en="Preset habits"
+                  variant="button"
+                />
               </button>
               <button
                 type="button"
                 onClick={() => setAddMode('custom')}
-                className={`py-1.5 rounded-xl text-xs font-black font-arabic border-2 ${
+                className={`py-1.5 px-2 rounded-xl border-2 cursor-pointer ${
                   addMode === 'custom'
-                    ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
-                    : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e]'
+                    ? 'bg-[#ffd04d] border-[#8A5A2B]'
+                    : 'bg-[#fffaf0] border-[#dfc19a]'
                 }`}
               >
-                ✏️ عادة خاصة بيك
+                <ArabicText
+                  ar="✏️ عادة خاصة بيك"
+                  translit="Ada khassa beek"
+                  es="Tu propio hábito"
+                  en="Custom habit"
+                  variant="button"
+                />
               </button>
             </div>
 
@@ -354,13 +374,19 @@ export default function HabitsPanel({
                         key={cat.id}
                         type="button"
                         onClick={() => setSelectedCat(cat.id)}
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-black font-arabic whitespace-nowrap border ${
+                        className={`px-2.5 py-1 rounded-2xl whitespace-nowrap border-2 shrink-0 cursor-pointer ${
                           selectedCat === cat.id
-                            ? 'bg-[#7B4B28] border-[#4A3222] text-white'
-                            : 'bg-[#FFF5DE] border-[#D6B48A] text-[#5E402D]'
+                            ? 'bg-[#ffd04d] border-[#8A5A2B]'
+                            : 'bg-[#FFF5DE] border-[#D6B48A]'
                         }`}
                       >
-                        {cat.icon} {cat.labelAr}
+                        <ArabicText
+                          ar={`${cat.icon} ${cat.labelAr}`}
+                          translit={cat.translit}
+                          es={cat.labelEs}
+                          en={cat.labelEn}
+                          variant="tab"
+                        />
                       </button>
                     ))}
                   </div>
@@ -374,21 +400,34 @@ export default function HabitsPanel({
                           className="cozy-card-soft p-2.5 flex items-center justify-between gap-2"
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="text-xl">{s.icon}</span>
+                            <span className="text-xl shrink-0">{s.icon}</span>
                             <div className="min-w-0">
-                              <div className="text-xs font-black text-[#3d2314] truncate" dir="ltr">
-                                {isEn ? s.titleEn || s.titleEs : s.titleEs}
-                              </div>
-                              <div className="font-arabic text-[11px] font-bold text-[#7B4B28] truncate">
+                              <div className="font-arabic text-xs font-extrabold text-[#3d2314] truncate">
                                 {s.titleAr}
                               </div>
+                              {showTranslit && s.translit && (
+                                <div className="text-[10px] font-semibold text-[#8a4f24] truncate" dir="ltr">
+                                  {s.translit}
+                                </div>
+                              )}
+                              {showTranslation && (
+                                <div className="text-[11px] font-bold text-[#5c3920] truncate" dir="ltr">
+                                  {isEn ? s.titleEn || s.titleEs : s.titleEs}
+                                </div>
+                              )}
                             </div>
                           </div>
 
                           {added ? (
-                            <span className="text-[10px] font-arabic font-black text-[#2E7D32] px-2">
-                              ✓ موجودة
-                            </span>
+                            <div className="px-2 shrink-0">
+                              <ArabicText
+                                ar="✓ موجودة"
+                                translit="Mawgooda"
+                                es="Agregado"
+                                en="Added"
+                                variant="tab"
+                              />
+                            </div>
                           ) : (
                             <button
                               type="button"
@@ -397,9 +436,15 @@ export default function HabitsPanel({
                                 onAddHabit?.({ ...s, completedToday: false, streak: 0 });
                                 setShowAddModal(false);
                               }}
-                              className="cozy-btn cozy-btn-green px-2.5 py-1 rounded-xl text-[11px] font-black font-arabic shrink-0"
+                              className="cozy-btn cozy-btn-green px-2.5 py-1 rounded-xl shrink-0 cursor-pointer"
                             >
-                              + أضف
+                              <ArabicText
+                                ar="+ أضف"
+                                translit="Deef"
+                                es="Agregar"
+                                en="Add"
+                                variant="button"
+                              />
                             </button>
                           )}
                         </div>
@@ -410,8 +455,15 @@ export default function HabitsPanel({
               ) : (
                 <form onSubmit={handleCreateCustom} className="space-y-2.5">
                   <div>
-                    <label className="block font-arabic font-bold text-xs text-[#5E402D] mb-1">
-                      اسم العادة *
+                    <label className="block mb-1">
+                      <ArabicText
+                        ar="اسم العادة *"
+                        translit="Esm el-ada"
+                        es="Nombre del hábito *"
+                        en="Habit name *"
+                        variant="header"
+                        className="items-start text-right"
+                      />
                     </label>
                     <input
                       type="text"
@@ -425,21 +477,39 @@ export default function HabitsPanel({
                   </div>
 
                   <div>
-                    <label className="block font-arabic font-bold text-xs text-[#5E402D] mb-1">
-                      جملة بالمصري (اختياري)
+                    <label className="block mb-1">
+                      <ArabicText
+                        ar="جملة بالمصري (اختياري)"
+                        translit="Gomla bel-masri (ekhtiyari)"
+                        es="Frase en árabe egipcio (opcional)"
+                        en="Egyptian Arabic phrase (optional)"
+                        variant="header"
+                        className="items-start text-right"
+                      />
                     </label>
                     <input
                       type="text"
                       value={titleAr}
                       onChange={(e) => setTitleAr(e.target.value)}
-                      placeholder="مثال: أذاكر الأفعال"
+                      placeholder={
+                        isEn
+                          ? "مثال: أذاكر الأفعال (e.g. Azaker el-af'al)"
+                          : "مثال: أذاكر الأفعال (Ej. Azaker el-af'al)"
+                      }
                       className="w-full bg-[#FFF9ED] border-2 border-[#C8A176] rounded-xl px-3 py-1.5 text-xs font-bold text-[#3d2314] font-arabic"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-arabic font-bold text-xs text-[#5E402D] mb-1">
-                      الأيقونة:
+                    <label className="block mb-1">
+                      <ArabicText
+                        ar="الأيقونة:"
+                        translit="El-ayqona"
+                        es="Ícono:"
+                        en="Icon:"
+                        variant="header"
+                        className="items-start text-right"
+                      />
                     </label>
                     <div className="flex flex-wrap gap-1.5">
                       {CUSTOM_ICONS.map((ic) => (
@@ -447,7 +517,7 @@ export default function HabitsPanel({
                           key={ic}
                           type="button"
                           onClick={() => setIcon(ic)}
-                          className={`w-8 h-8 rounded-xl border-2 text-sm ${
+                          className={`w-8 h-8 rounded-xl border-2 text-sm cursor-pointer ${
                             icon === ic ? 'bg-[#ffd04d] border-[#5C2E16]' : 'bg-[#FFF9ED] border-[#dfc19a]'
                           }`}
                         >
@@ -461,24 +531,36 @@ export default function HabitsPanel({
                     <button
                       type="button"
                       onClick={() => setHabitType('check')}
-                      className={`py-1.5 rounded-xl border-2 text-xs font-black font-arabic ${
+                      className={`py-1.5 px-2 rounded-xl border-2 cursor-pointer ${
                         habitType === 'check'
-                          ? 'bg-[#88D16B] border-[#2E5A1E] text-white'
-                          : 'bg-[#FFF9ED] border-[#dfc19a] text-[#5E402D]'
+                          ? 'bg-[#b5eb86] border-[#2E5A1E]'
+                          : 'bg-[#FFF9ED] border-[#dfc19a]'
                       }`}
                     >
-                      ✓ علامة سريعة
+                      <ArabicText
+                        ar="✓ علامة سريعة"
+                        translit="Alama saree'a"
+                        es="Marca rápida"
+                        en="Quick check"
+                        variant="button"
+                      />
                     </button>
                     <button
                       type="button"
                       onClick={() => setHabitType('timer')}
-                      className={`py-1.5 rounded-xl border-2 text-xs font-black font-arabic ${
+                      className={`py-1.5 px-2 rounded-xl border-2 cursor-pointer ${
                         habitType === 'timer'
-                          ? 'bg-[#ffd04d] border-[#8A5A2B] text-[#3d2314]'
-                          : 'bg-[#FFF9ED] border-[#dfc19a] text-[#5E402D]'
+                          ? 'bg-[#ffd04d] border-[#8A5A2B]'
+                          : 'bg-[#FFF9ED] border-[#dfc19a]'
                       }`}
                     >
-                      ⏱️ مؤقت تركيز
+                      <ArabicText
+                        ar="⏱️ مؤقت تركيز"
+                        translit="Mo'aqqat tarkeez"
+                        es="Temporizador"
+                        en="Focus timer"
+                        variant="button"
+                      />
                     </button>
                   </div>
 
@@ -490,13 +572,19 @@ export default function HabitsPanel({
                             key={m}
                             type="button"
                             onClick={() => setDurationMinutes(m)}
-                            className={`px-2 py-1 rounded-lg border text-xs font-bold ${
+                            className={`px-2 py-1 rounded-lg border-2 cursor-pointer ${
                               Number(durationMinutes) === m
-                                ? 'bg-[#7B4B28] text-white border-[#3d2314]'
-                                : 'bg-[#FFF9ED] text-[#3d2314] border-[#dfc19a]'
+                                ? 'bg-[#ffd04d] border-[#8A5A2B]'
+                                : 'bg-[#FFF9ED] border-[#dfc19a]'
                             }`}
                           >
-                            {m} د
+                            <ArabicText
+                              ar={`${m} د`}
+                              translit={`${m} d`}
+                              es={`${m} min`}
+                              en={`${m} min`}
+                              variant="tab"
+                            />
                           </button>
                         ))}
                       </div>
@@ -511,20 +599,33 @@ export default function HabitsPanel({
                     </div>
                   )}
 
-                  <label className="flex items-center gap-2 text-xs font-arabic font-bold text-[#5E402D]">
+                  <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={isDaily}
                       onChange={(e) => setIsDaily(e.target.checked)}
                     />
-                    تتكرر كل يوم
+                    <ArabicText
+                      ar="تتكرر كل يوم"
+                      translit="Tetkarrar kol youm"
+                      es="Se repite cada día"
+                      en="Repeats every day"
+                      variant="header"
+                      className="items-start text-right"
+                    />
                   </label>
 
                   <button
                     type="submit"
-                    className="cozy-btn cozy-btn-green w-full py-2 rounded-xl text-xs font-black font-arabic"
+                    className="cozy-btn cozy-btn-green w-full py-2 rounded-xl cursor-pointer"
                   >
-                    ✓ حفظ العادة
+                    <ArabicText
+                      ar="✓ حفظ العادة"
+                      translit="Hefz el-ada"
+                      es="Guardar hábito"
+                      en="Save habit"
+                      variant="button"
+                    />
                   </button>
                 </form>
               )}

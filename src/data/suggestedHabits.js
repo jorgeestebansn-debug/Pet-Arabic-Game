@@ -1,8 +1,36 @@
 export const HABIT_CATEGORIES = [
-  { id: 'study', labelAr: 'مذاكرة وعربي', icon: '📚' },
-  { id: 'selfcare', labelAr: 'عناية بنفسي', icon: '💧' },
-  { id: 'home', labelAr: 'البيت واليوم', icon: '🏠' },
-  { id: 'focus', labelAr: 'تركيز وراحة', icon: '🧘' },
+  {
+    id: 'study',
+    labelAr: 'مذاكرة وعربي',
+    translit: 'Mozakra w arabi',
+    labelEs: 'Estudio y árabe',
+    labelEn: 'Study & Arabic',
+    icon: '📚',
+  },
+  {
+    id: 'selfcare',
+    labelAr: 'عناية بنفسي',
+    translit: 'Enaya be-nafsi',
+    labelEs: 'Cuidado personal',
+    labelEn: 'Self-care',
+    icon: '💧',
+  },
+  {
+    id: 'home',
+    labelAr: 'البيت واليوم',
+    translit: 'El-beit wel-youm',
+    labelEs: 'Casa y rutina',
+    labelEn: 'Home & routine',
+    icon: '🏠',
+  },
+  {
+    id: 'focus',
+    labelAr: 'تركيز وراحة',
+    translit: 'Tarkeez w raha',
+    labelEs: 'Enfoque y descanso',
+    labelEn: 'Focus & rest',
+    icon: '🧘',
+  },
 ];
 
 export const SUGGESTED_HABITS = [
