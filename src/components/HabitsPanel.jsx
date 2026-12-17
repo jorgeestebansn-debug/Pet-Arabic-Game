@@ -341,18 +341,14 @@ export default function HabitsPanel({
 
           return ReactDOM.createPortal(
             <div
-              className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-2.5"
+              className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3"
               onClick={() => {
                 sfx.click();
                 setShowAddModal(false);
               }}
             >
               <div
-                className={`relative w-[94%] max-w-[375px] flex flex-col animate-fade-in-bounce ${
-                  addMode === 'suggested'
-                    ? 'h-[82vh] max-h-[580px]'
-                    : 'h-auto max-h-[92vh]'
-                }`}
+                className="relative w-[92%] max-w-[360px] h-[78vh] max-h-[600px] min-h-[495px] mx-auto flex flex-col justify-between overflow-hidden animate-fade-in-bounce"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Marco crema con hojas verdes */}
@@ -363,7 +359,7 @@ export default function HabitsPanel({
                   className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
                 />
 
-                {/* Botón cerrar limpio sin superposición */}
+                {/* Botón cerrar limpio alineado sobre la esquina superior izquierda del marco de madera */}
                 <button
                   type="button"
                   onClick={() => {
@@ -371,7 +367,7 @@ export default function HabitsPanel({
                     setShowAddModal(false);
                   }}
                   aria-label="إغلاق"
-                  className="ui-press absolute top-2.5 left-2.5 z-30 w-8 h-8 cursor-pointer"
+                  className="ui-press absolute top-[34px] left-[22px] z-30 w-8 h-8 cursor-pointer"
                 >
                   <img
                     src="/assets/ui/add_habit/btn_close.png"
@@ -381,35 +377,35 @@ export default function HabitsPanel({
                   />
                 </button>
 
-                {/* Área interior útil encuadrada dentro de la zona crema */}
+                {/* Área interior útil centrada dentro de la zona crema (compensando hojas verdes a la izq/arriba) */}
                 <div
-                  className="relative z-10 flex flex-col h-full pt-[48px] pb-[20px] px-[22px] overflow-hidden"
+                  className="relative z-10 flex flex-col h-full pl-[42px] pr-[24px] pt-[52px] pb-[22px] overflow-hidden"
                   dir="rtl"
                 >
-                  {/* 1. Encabezado fijo compacto (2 líneas) */}
+                  {/* 1. Título superior bajado y centrado */}
                   <div className="shrink-0 text-center mb-1.5">
-                    <div className="font-arabic text-[15px] font-black text-[#4A2B13] leading-tight">
-                      ✨ إضافة عادة جديدة
+                    <div className="font-arabic text-[14px] font-black text-[#4A2B13] leading-tight mb-0.5">
+                      ✨ إضافة عادة جديدة ✨
                     </div>
                     {subLine('Edafet ada gedeeda', 'Agregar hábito', 'Add new habit') && (
                       <div
                         dir="ltr"
-                        className="text-[10px] font-semibold text-[#7A543E] leading-tight mt-0.5"
+                        className="text-[9px] font-semibold text-[#7A543E] leading-tight"
                       >
                         {subLine('Edafet ada gedeeda', 'Agregar hábito', 'Add new habit')}
                       </div>
                     )}
                   </div>
 
-                  {/* 2. Pestañas fijas compactas */}
-                  <div className="shrink-0 grid grid-cols-2 gap-1.5 mb-2">
+                  {/* 2. Pestañas superiores contenidas */}
+                  <div className="shrink-0 grid grid-cols-2 gap-2 mb-2 w-[94%] mx-auto">
                     <button
                       type="button"
                       onClick={() => {
                         sfx.click();
                         setAddMode('custom');
                       }}
-                      className={`ui-press py-1 px-2 rounded-xl border-2 flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                      className={`ui-press min-h-8 py-0.5 px-1.5 rounded-xl border-2 flex items-center justify-center gap-1 cursor-pointer transition-all ${
                         addMode === 'custom'
                           ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] shadow-sm'
                           : 'bg-[#FFF6E0] border-[#C49A6C]'
@@ -419,15 +415,15 @@ export default function HabitsPanel({
                         src="/assets/ui/add_habit/icon_edit.png"
                         alt=""
                         draggable={false}
-                        className="w-4 h-4 object-contain shrink-0 pointer-events-none"
+                        className="w-3.5 h-3.5 object-contain shrink-0 pointer-events-none"
                       />
                       <div className="text-center leading-tight min-w-0">
-                        <div className="font-arabic text-[12px] font-bold text-[#4A2B13] truncate">
+                        <div className="font-arabic text-[11px] font-bold text-[#4A2B13] truncate">
                           عادة خاصة بيك
                         </div>
-                        {subLine('Ada khassa beek', 'Hábito propio', 'Custom habit') && (
-                          <div dir="ltr" className="text-[8.5px] font-semibold text-[#7A543E] truncate">
-                            {subLine('Ada khassa beek', 'Hábito propio', 'Custom habit')}
+                        {subLine('Ada khassa beek', 'Propio', 'Custom') && (
+                          <div dir="ltr" className="text-[8px] font-semibold text-[#7A543E] truncate">
+                            {subLine('Ada khassa beek', 'Propio', 'Custom')}
                           </div>
                         )}
                       </div>
@@ -439,7 +435,7 @@ export default function HabitsPanel({
                         sfx.click();
                         setAddMode('suggested');
                       }}
-                      className={`ui-press py-1 px-2 rounded-xl border-2 flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                      className={`ui-press min-h-8 py-0.5 px-1.5 rounded-xl border-2 flex items-center justify-center gap-1 cursor-pointer transition-all ${
                         addMode === 'suggested'
                           ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] shadow-sm'
                           : 'bg-[#FFF6E0] border-[#C49A6C]'
@@ -449,15 +445,15 @@ export default function HabitsPanel({
                         src="/assets/ui/add_habit/icon_calendar.png"
                         alt=""
                         draggable={false}
-                        className="w-4 h-4 object-contain shrink-0 pointer-events-none"
+                        className="w-3.5 h-3.5 object-contain shrink-0 pointer-events-none"
                       />
                       <div className="text-center leading-tight min-w-0">
-                        <div className="font-arabic text-[12px] font-bold text-[#4A2B13] truncate">
+                        <div className="font-arabic text-[11px] font-bold text-[#4A2B13] truncate">
                           عادات جاهزة
                         </div>
-                        {subLine('Adat gahza', 'Hábitos listos', 'Preset habits') && (
-                          <div dir="ltr" className="text-[8.5px] font-semibold text-[#7A543E] truncate">
-                            {subLine('Adat gahza', 'Hábitos listos', 'Preset habits')}
+                        {subLine('Adat gahza', 'Listos', 'Preset habits') && (
+                          <div dir="ltr" className="text-[8px] font-semibold text-[#7A543E] truncate">
+                            {subLine('Adat gahza', 'Listos', 'Preset habits')}
                           </div>
                         )}
                       </div>
@@ -465,7 +461,7 @@ export default function HabitsPanel({
                   </div>
 
                   {addMode === 'suggested' ? (
-                    <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-0.5 space-y-1.5">
+                    <div className="flex-1 min-h-0 w-[94%] mx-auto overflow-y-auto overscroll-contain pr-0.5 space-y-1.5">
                       <div className="flex gap-1.5 overflow-x-auto pb-1">
                         {HABIT_CATEGORIES.map((cat) => (
                           <button
@@ -475,7 +471,7 @@ export default function HabitsPanel({
                               sfx.click();
                               setSelectedCat(cat.id);
                             }}
-                            className={`px-2.5 py-1 rounded-2xl whitespace-nowrap border-2 shrink-0 cursor-pointer ${
+                            className={`px-2 py-0.5 rounded-2xl whitespace-nowrap border-2 shrink-0 cursor-pointer ${
                               selectedCat === cat.id
                                 ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324]'
                                 : 'bg-[#FFF6E0] border-[#C49A6C]'
@@ -499,7 +495,7 @@ export default function HabitsPanel({
                           return (
                             <div
                               key={s.id}
-                              className="bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-2 flex items-center justify-between gap-2"
+                              className="bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-1.5 flex items-center justify-between gap-2"
                             >
                               <div className="flex items-center gap-2 min-w-0">
                                 {sprite ? (
@@ -507,18 +503,18 @@ export default function HabitsPanel({
                                     src={sprite}
                                     alt=""
                                     draggable={false}
-                                    className="w-7 h-7 object-contain shrink-0 select-none"
+                                    className="w-6 h-6 object-contain shrink-0 select-none"
                                   />
                                 ) : (
-                                  <span className="text-xl shrink-0">{s.icon}</span>
+                                  <span className="text-lg shrink-0">{s.icon}</span>
                                 )}
                                 <div className="min-w-0">
-                                  <div className="font-arabic text-xs font-extrabold text-[#3d2314] truncate">
+                                  <div className="font-arabic text-[11px] font-extrabold text-[#3d2314] truncate">
                                     {s.titleAr}
                                   </div>
                                   {showTranslit && s.translit && (
                                     <div
-                                      className="text-[10px] font-semibold text-[#8a4f24] truncate"
+                                      className="text-[9.5px] font-semibold text-[#8a4f24] truncate"
                                       dir="ltr"
                                     >
                                       {s.translit}
@@ -526,7 +522,7 @@ export default function HabitsPanel({
                                   )}
                                   {showTranslation && (
                                     <div
-                                      className="text-[10.5px] font-bold text-[#5c3920] truncate"
+                                      className="text-[10px] font-bold text-[#5c3920] truncate"
                                       dir="ltr"
                                     >
                                       {isEn ? s.titleEn || s.titleEs : s.titleEs}
@@ -536,7 +532,7 @@ export default function HabitsPanel({
                               </div>
 
                               {added ? (
-                                <div className="px-1.5 shrink-0">
+                                <div className="px-1 shrink-0">
                                   <ArabicText
                                     ar="✓ موجودة"
                                     translit="Mawgooda"
@@ -558,7 +554,7 @@ export default function HabitsPanel({
                                     });
                                     setShowAddModal(false);
                                   }}
-                                  className="cozy-btn cozy-btn-green px-2.5 py-1 rounded-xl shrink-0 cursor-pointer"
+                                  className="cozy-btn cozy-btn-green px-2 py-0.5 rounded-xl shrink-0 cursor-pointer"
                                 >
                                   <ArabicText
                                     ar="+ أضف"
@@ -577,16 +573,16 @@ export default function HabitsPanel({
                   ) : (
                     <form
                       onSubmit={handleCreateCustom}
-                      className="flex flex-col space-y-1.5 overflow-hidden"
+                      className="flex-1 min-h-0 flex flex-col justify-between overflow-hidden"
                     >
-                      {/* Input 1: Nombre */}
-                      <div>
+                      {/* Input 1: Nombre del Hábito */}
+                      <div className="w-[92%] mx-auto">
                         <label className="flex items-baseline justify-between gap-1 mb-0.5">
-                          <span className="font-arabic text-[12px] font-bold text-[#4A2B13]">
+                          <span className="font-arabic text-[11px] font-bold text-[#4A2B13]">
                             اسم العادة *
                           </span>
                           {subLine('Esm el-ada', 'Nombre *', 'Habit name *') && (
-                            <span dir="ltr" className="text-[9.5px] font-semibold text-[#7A543E] truncate">
+                            <span dir="ltr" className="text-[8.5px] font-semibold text-[#7A543E] truncate">
                               {subLine('Esm el-ada', 'Nombre *', 'Habit name *')}
                             </span>
                           )}
@@ -597,19 +593,19 @@ export default function HabitsPanel({
                           value={titleEs}
                           onChange={(e) => setTitleEs(e.target.value)}
                           placeholder={isEn ? 'e.g. Study verbs 20 min' : 'Ej. Estudiar verbos 20 min'}
-                          className="w-full h-8 px-3 text-[12px] font-bold text-[#3d2314] rounded-full bg-[#FFFDF7] border-2 border-[#C49A6C] focus:border-[#8B5324] outline-none"
+                          className="block w-full h-[30px] rounded-full bg-[#FFFDF7] border-2 border-[#C49A6C] focus:border-[#8B5324] outline-none px-3 text-[11px] font-bold text-[#3d2314]"
                           dir="ltr"
                         />
                       </div>
 
-                      {/* Input 2: Frase en egipcio */}
-                      <div>
+                      {/* Input 2: Frase en Egipcio */}
+                      <div className="w-[92%] mx-auto">
                         <label className="flex items-baseline justify-between gap-1 mb-0.5">
-                          <span className="font-arabic text-[12px] font-bold text-[#4A2B13]">
+                          <span className="font-arabic text-[11px] font-bold text-[#4A2B13]">
                             جملة بالمصري (اختياري)
                           </span>
                           {subLine('Gomla bel-masri', 'Opcional', 'Optional') && (
-                            <span dir="ltr" className="text-[9.5px] font-semibold text-[#7A543E] truncate">
+                            <span dir="ltr" className="text-[8.5px] font-semibold text-[#7A543E] truncate">
                               {subLine('Gomla bel-masri', 'Opcional', 'Optional')}
                             </span>
                           )}
@@ -618,28 +614,24 @@ export default function HabitsPanel({
                           type="text"
                           value={titleAr}
                           onChange={(e) => setTitleAr(e.target.value)}
-                          placeholder={
-                            isEn
-                              ? "مثال: أذاكر الأفعال (Azaker el-af'al)"
-                              : "مثال: أذاكر الأفعال (Azaker el-af'al)"
-                          }
-                          className="w-full h-8 px-3 text-[12px] font-bold text-[#3d2314] font-arabic rounded-full bg-[#FFFDF7] border-2 border-[#C49A6C] focus:border-[#8B5324] outline-none"
+                          placeholder="مثال: أذاكر الأفعال (Azaker el-af'al)"
+                          className="block w-full h-[30px] rounded-full bg-[#FFFDF7] border-2 border-[#C49A6C] focus:border-[#8B5324] outline-none px-3 text-[11px] font-bold text-[#3d2314] font-arabic"
                         />
                       </div>
 
-                      {/* Grilla compacta de 8 íconos */}
-                      <div>
-                        <label className="flex items-baseline justify-between gap-1 mb-0.5">
-                          <span className="font-arabic text-[12px] font-bold text-[#4A2B13]">
+                      {/* Selector de Íconos cuadrados contenidos */}
+                      <div className="w-[92%] mx-auto">
+                        <label className="flex items-baseline justify-between gap-1 mb-1">
+                          <span className="font-arabic text-[11px] font-bold text-[#4A2B13]">
                             الأيقونة:
                           </span>
                           {subLine('El-ayqona', 'Ícono:', 'Icon:') && (
-                            <span dir="ltr" className="text-[9.5px] font-semibold text-[#7A543E]">
+                            <span dir="ltr" className="text-[8.5px] font-semibold text-[#7A543E]">
                               {subLine('El-ayqona', 'Ícono:', 'Icon:')}
                             </span>
                           )}
                         </label>
-                        <div className="grid grid-cols-4 gap-1.5">
+                        <div className="grid grid-cols-4 gap-1.5 justify-items-center max-w-[88%] mx-auto">
                           {HABIT_ICON_OPTIONS.map((opt) => {
                             const active = icon === opt.emoji;
                             return (
@@ -650,7 +642,7 @@ export default function HabitsPanel({
                                   sfx.click();
                                   setIcon(opt.emoji);
                                 }}
-                                className={`ui-press h-9 rounded-xl border-2 flex items-center justify-center cursor-pointer transition-all ${
+                                className={`ui-press w-10 h-10 rounded-xl border-2 flex items-center justify-center cursor-pointer transition-all ${
                                   active
                                     ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] shadow-sm'
                                     : 'bg-[#FFF6E0] border-[#C49A6C] hover:bg-[#FFF0CC]'
@@ -668,15 +660,15 @@ export default function HabitsPanel({
                         </div>
                       </div>
 
-                      {/* Tipo de hábito (علامة سريعة / مؤقت تركيز) */}
-                      <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+                      {/* Tipo de Hábito (علامة سريعة / مؤقت تركيز) */}
+                      <div className="grid grid-cols-2 gap-2 w-[92%] mx-auto">
                         <button
                           type="button"
                           onClick={() => {
                             sfx.click();
                             setHabitType('check');
                           }}
-                          className={`ui-press py-1 px-1.5 rounded-xl border-2 flex flex-col items-center justify-center cursor-pointer transition-all ${
+                          className={`ui-press h-10 py-1 px-1.5 rounded-xl border-2 flex flex-col items-center justify-center cursor-pointer transition-all ${
                             habitType === 'check'
                               ? 'bg-[#e7f8dc] border-[#2E7D32] shadow-sm'
                               : 'bg-[#FFF6E0] border-[#C49A6C] opacity-80'
@@ -686,14 +678,14 @@ export default function HabitsPanel({
                             src="/assets/ui/add_habit/btn_quick_check.png"
                             alt="علامة سريعة"
                             draggable={false}
-                            className="h-6 w-auto object-contain select-none pointer-events-none"
+                            className="h-5 w-auto object-contain select-none pointer-events-none"
                           />
-                          {subLine("Alama saree'a", 'Rápida', 'Quick') && (
+                          {showTranslit && (
                             <span
                               dir="ltr"
-                              className="text-[8.5px] font-semibold text-[#7A543E] leading-tight mt-0.5 truncate max-w-full"
+                              className="text-[8px] font-semibold text-[#7A543E] leading-none mt-0.5 truncate max-w-full"
                             >
-                              {subLine("Alama saree'a", 'Rápida', 'Quick')}
+                              Alama saree&apos;a
                             </span>
                           )}
                         </button>
@@ -704,7 +696,7 @@ export default function HabitsPanel({
                             sfx.click();
                             setHabitType('timer');
                           }}
-                          className={`ui-press py-1 px-2 rounded-xl border-2 flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                          className={`ui-press h-10 py-1 px-1.5 rounded-xl border-2 flex items-center justify-center gap-1 cursor-pointer transition-all ${
                             habitType === 'timer'
                               ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] shadow-sm'
                               : 'bg-[#FFF6E0] border-[#C49A6C]'
@@ -714,18 +706,18 @@ export default function HabitsPanel({
                             src="/assets/ui/add_habit/icon_timer.png"
                             alt=""
                             draggable={false}
-                            className="w-5 h-5 object-contain shrink-0 pointer-events-none"
+                            className="w-4 h-4 object-contain shrink-0 pointer-events-none"
                           />
                           <div className="text-center leading-tight min-w-0">
-                            <div className="font-arabic text-[11px] font-bold text-[#4A2B13] truncate">
+                            <div className="font-arabic text-[10px] font-bold text-[#4A2B13] truncate">
                               مؤقت تركيز
                             </div>
-                            {subLine("Mo'aqqat tarkeez", 'Tiempo', 'Timer') && (
+                            {showTranslit && (
                               <div
                                 dir="ltr"
-                                className="text-[8.5px] font-semibold text-[#7A543E] truncate"
+                                className="text-[8px] font-semibold text-[#7A543E] truncate"
                               >
-                                {subLine("Mo'aqqat tarkeez", 'Tiempo', 'Timer')}
+                                Mo&apos;aqqat tarkeez
                               </div>
                             )}
                           </div>
@@ -733,14 +725,14 @@ export default function HabitsPanel({
                       </div>
 
                       {habitType === 'timer' && (
-                        <div className="flex items-center justify-between gap-1 pt-0.5">
+                        <div className="flex items-center justify-between gap-1 w-[92%] mx-auto">
                           <div className="flex items-center gap-1 overflow-x-auto">
                             {DURATION_PRESETS.map((m) => (
                               <button
                                 key={m}
                                 type="button"
                                 onClick={() => setDurationMinutes(m)}
-                                className={`px-1.5 py-0.5 rounded-lg border text-[10px] font-arabic font-bold shrink-0 cursor-pointer ${
+                                className={`px-1.5 py-0.5 rounded-lg border text-[9.5px] font-arabic font-bold shrink-0 cursor-pointer ${
                                   Number(durationMinutes) === m
                                     ? 'bg-[#FFE066] border-[#8B5324] text-[#4A2B13]'
                                     : 'bg-[#FFF6E0] border-[#C49A6C] text-[#5c3920]'
@@ -756,48 +748,46 @@ export default function HabitsPanel({
                             max={180}
                             value={durationMinutes}
                             onChange={(e) => setDurationMinutes(e.target.value)}
-                            className="w-14 h-6 px-2 text-[11px] font-bold text-[#3d2314] text-center rounded-full bg-[#FFFDF7] border-2 border-[#C49A6C] outline-none shrink-0"
+                            className="w-12 h-6 px-1.5 text-[10px] font-bold text-[#3d2314] text-center rounded-full bg-[#FFFDF7] border-2 border-[#C49A6C] outline-none shrink-0"
                           />
                         </div>
                       )}
 
-                      {/* Checkbox تتكرر كل يوم en una sola fila */}
-                      <label className="flex items-center justify-between gap-2 cursor-pointer pt-0.5">
-                        <div className="flex items-center gap-1.5">
-                          <input
-                            type="checkbox"
-                            checked={isDaily}
-                            onChange={(e) => setIsDaily(e.target.checked)}
-                            className="w-4 h-4 accent-[#4CAF50] shrink-0"
-                          />
-                          <span className="font-arabic text-[11px] font-bold text-[#4A2B13]">
-                            تتكرر كل يوم
-                          </span>
-                        </div>
+                      {/* Repetir cada día centrado */}
+                      <label className="flex items-center justify-center gap-1.5 w-[92%] mx-auto cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={isDaily}
+                          onChange={(e) => setIsDaily(e.target.checked)}
+                          className="w-3.5 h-3.5 accent-[#4CAF50] shrink-0"
+                        />
+                        <span className="font-arabic text-[10px] font-bold text-[#4A2B13]">
+                          تتكرر كل يوم
+                        </span>
                         {subLine('Tetkarrar kol youm', 'Cada día', 'Repeats daily') && (
-                          <span dir="ltr" className="text-[9px] font-semibold text-[#7A543E] truncate">
-                            {subLine('Tetkarrar kol youm', 'Cada día', 'Repeats daily')}
+                          <span dir="ltr" className="text-[8px] font-semibold text-[#7A543E] truncate">
+                            · {subLine('Tetkarrar kol youm', 'Cada día', 'Repeats daily')}
                           </span>
                         )}
                       </label>
 
-                      {/* Botón Guardar compacto siempre visible */}
-                      <div className="pt-1 flex flex-col items-center">
+                      {/* Botón Guardar centrado abajo */}
+                      <div className="flex flex-col items-center">
                         <button
                           type="submit"
                           aria-label="حفظ العادة"
-                          className="ui-press w-full flex flex-col items-center justify-center cursor-pointer"
+                          className="ui-press flex flex-col items-center justify-center cursor-pointer"
                         >
                           <img
                             src="/assets/ui/add_habit/btn_save.png"
                             alt="+ حفظ العادة"
                             draggable={false}
-                            className="h-9 w-auto mx-auto block object-contain select-none"
+                            className="h-[36px] w-auto mx-auto block object-contain select-none"
                           />
                           {subLine('Hefz el-ada', 'Guardar hábito', 'Save habit') && (
                             <span
                               dir="ltr"
-                              className="text-[9.5px] font-semibold text-[#7A543E] text-center leading-none mt-0.5"
+                              className="text-[9px] font-semibold text-[#7A543E] text-center leading-none mt-0.5"
                             >
                               {subLine('Hefz el-ada', 'Guardar hábito', 'Save habit')}
                             </span>
