@@ -117,7 +117,7 @@ export default function HabitsPanel({
           dailyEnergy <= 0
             ? 0
             : Math.max(1, Math.min(9, Math.round(energyRatio * 9)));
-        const barSrc = `/assets/ui/energy/bar_0${barIndex}.png?v=2`;
+        const barSrc = `/assets/ui/energy/bar_0${barIndex}.png?v=3`;
 
         return (
           <div className="bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl px-3 py-2.5 flex flex-col gap-2 shrink-0 mb-2">
@@ -183,7 +183,7 @@ export default function HabitsPanel({
               src={barSrc}
               alt=""
               draggable={false}
-              className="w-full h-5 object-fill select-none pointer-events-none"
+              className="block mx-auto w-full h-auto object-contain select-none pointer-events-none"
             />
 
             {dailyGoalReached && !bonusClaimed && (
