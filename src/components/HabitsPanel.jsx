@@ -126,7 +126,7 @@ export default function HabitsPanel({
                 src={peekSrc}
                 alt=""
                 draggable={false}
-                className={`w-12 h-12 shrink-0 object-contain drop-shadow-sm select-none ${
+                className={`w-16 h-16 -my-2 shrink-0 object-contain drop-shadow-sm select-none ${
                   dailyGoalReached ? 'animate-bounce' : ''
                 }`}
               />
@@ -141,7 +141,7 @@ export default function HabitsPanel({
                   />
                   <div
                     dir="ltr"
-                    className="absolute right-[15%] bottom-[6px] w-[48%] flex items-center justify-center text-[11px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight leading-none pointer-events-none"
+                    className="absolute left-[38%] w-[45%] top-[54%] bottom-[14%] flex items-center justify-center text-[12px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight leading-none pointer-events-none"
                   >
                     <span>{dailyEnergy} / {dailyGoal}</span>
                   </div>
