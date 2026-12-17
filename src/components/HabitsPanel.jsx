@@ -141,10 +141,9 @@ export default function HabitsPanel({
                   />
                   <div
                     dir="ltr"
-                    className="absolute inset-x-0 bottom-[6px] flex items-center justify-center gap-1 text-[11px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight leading-none pointer-events-none"
+                    className="absolute right-[15%] bottom-[6px] w-[48%] flex items-center justify-center text-[11px] font-extrabold text-[#4A2B13] tabular-nums tracking-tight leading-none pointer-events-none"
                   >
                     <span>{dailyEnergy} / {dailyGoal}</span>
-                    <span className="text-[10px]">⚡</span>
                   </div>
                 </div>
               </div>
