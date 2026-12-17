@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import ReactDOM from 'react-dom';
 import { HABIT_CATEGORIES, SUGGESTED_HABITS } from '../data/suggestedHabits';
 import { getPetById } from '../data/pets';
 import { getTodayDateStr } from '../utils/storage';
@@ -7,7 +8,17 @@ import { sfx } from '../services/sfxService';
 import ArabicText from './common/ArabicText';
 import { useLanguage } from '../context/LanguageContext';
 
-const CUSTOM_ICONS = ['⭐', '📚', '💧', '🧘', '🏃', '🛏️', '🍳', '🎧', '✍️', '🌿'];
+const HABIT_ICON_OPTIONS = [
+  { id: 'star', emoji: '⭐', src: '/assets/ui/add_habit/icon_star.png' },
+  { id: 'books', emoji: '📚', src: '/assets/ui/add_habit/icon_books.png' },
+  { id: 'water', emoji: '💧', src: '/assets/ui/add_habit/icon_water.png' },
+  { id: 'meditate', emoji: '🧘', src: '/assets/ui/add_habit/icon_meditate.png' },
+  { id: 'run', emoji: '🏃', src: '/assets/ui/add_habit/icon_run.png' },
+  { id: 'dumbbell', emoji: '🏋️', src: '/assets/ui/add_habit/icon_dumbbell.png' },
+  { id: 'search', emoji: '🔍', src: '/assets/ui/add_habit/icon_search.png' },
+  { id: 'headphones', emoji: '🎧', src: '/assets/ui/add_habit/icon_headphones.png' },
+];
+const EMOJI_TO_SPRITE = Object.fromEntries(HABIT_ICON_OPTIONS.map((o) => [o.emoji, o.src]));
 const DURATION_PRESETS = [5, 10, 15, 25, 30, 45, 60];
 
 export default function HabitsPanel({
@@ -19,7 +30,7 @@ export default function HabitsPanel({
   onClaimDailyBonus,
 }) {
   const [showAddModal, setShowAddModal] = useState(false);
-  const [addMode, setAddMode] = useState('suggested'); // 'suggested' | 'custom'
+  const [addMode, setAddMode] = useState('custom'); // 'custom' | 'suggested'
   const [selectedCat, setSelectedCat] = useState('study');
 
   // Custom habit form state
@@ -82,6 +93,7 @@ export default function HabitsPanel({
       translit: '',
       category,
       icon,
+      iconSprite: EMOJI_TO_SPRITE[icon] || null,
       type: habitType,
       durationMinutes: mins,
       xpReward,
@@ -217,7 +229,16 @@ export default function HabitsPanel({
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <span className="text-2xl shrink-0">{h.icon || '⭐'}</span>
+              {h.iconSprite || EMOJI_TO_SPRITE[h.icon] ? (
+                <img
+                  src={h.iconSprite || EMOJI_TO_SPRITE[h.icon]}
+                  alt=""
+                  draggable={false}
+                  className="w-8 h-8 object-contain shrink-0 select-none"
+                />
+              ) : (
+                <span className="text-2xl shrink-0">{h.icon || '⭐'}</span>
+              )}
               <div className="min-w-0 flex-1">
                 <div className="text-xs font-black text-[#3d2314] truncate" dir="ltr">
                   {getHabitTitle(h)}
@@ -264,10 +285,15 @@ export default function HabitsPanel({
                     sfx.click();
                     onDeleteHabit?.(h.id);
                   }}
-                  className="px-1.5 py-1 rounded-lg text-[10px] text-[#991b1b] bg-[#fee2e2]"
+                  className="ui-press w-8 h-8 flex items-center justify-center rounded-xl shrink-0 cursor-pointer"
                   title="حذف"
                 >
-                  🗑️
+                  <img
+                    src="/assets/ui/add_habit/icon_trash.png"
+                    alt="حذف"
+                    draggable={false}
+                    className="w-7 h-7 object-contain select-none"
+                  />
                 </button>
               )}
 
@@ -304,335 +330,470 @@ export default function HabitsPanel({
       {/* Modal Agregar Hábito */}
       </div>
 
-      {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3">
-          <div className="cozy-card w-full max-w-[360px] max-h-[86vh] flex flex-col overflow-hidden animate-fade-in-bounce">
-            <div className="flex items-center justify-between px-3.5 py-2 bg-[#f5dfc0] border-b-2 border-[#dfc19a]">
-              <ArabicText
-                ar="✨ إضافة عادة جديدة"
-                translit="Edafet ada gedeeda"
-                es="Agregar nuevo hábito"
-                en="Add new habit"
-                variant="header"
-                className="items-start text-right"
+      {showAddModal &&
+        ReactDOM.createPortal(
+          <div
+            className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3"
+            onClick={() => {
+              sfx.click();
+              setShowAddModal(false);
+            }}
+          >
+            <div
+              className="relative w-[94%] max-w-[375px] h-[82vh] max-h-[660px] flex flex-col animate-fade-in-bounce"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Marco crema con hojas verdes */}
+              <img
+                src="/assets/ui/add_habit/modal_frame.png"
+                alt=""
+                draggable={false}
+                className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none"
               />
+
+              {/* Botón cerrar limpio sin superposición */}
               <button
                 type="button"
                 onClick={() => {
                   sfx.click();
                   setShowAddModal(false);
                 }}
-                className="cozy-btn px-2 py-0.5 text-xs rounded-lg shrink-0"
+                aria-label="إغلاق"
+                className="ui-press absolute top-2.5 left-2.5 z-30 w-9 h-9 cursor-pointer"
               >
-                ✕
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-1.5 p-2 bg-[#faecd5] border-b border-[#dfc19a]">
-              <button
-                type="button"
-                onClick={() => setAddMode('suggested')}
-                className={`py-1.5 px-2 rounded-xl border-2 cursor-pointer ${
-                  addMode === 'suggested'
-                    ? 'bg-[#ffd04d] border-[#8A5A2B]'
-                    : 'bg-[#fffaf0] border-[#dfc19a]'
-                }`}
-              >
-                <ArabicText
-                  ar="📋 عادات جاهزة"
-                  translit="Adat gahza"
-                  es="Hábitos listos"
-                  en="Preset habits"
-                  variant="button"
+                <img
+                  src="/assets/ui/add_habit/btn_close.png"
+                  alt="✕"
+                  draggable={false}
+                  className="w-full h-full object-contain select-none"
                 />
               </button>
-              <button
-                type="button"
-                onClick={() => setAddMode('custom')}
-                className={`py-1.5 px-2 rounded-xl border-2 cursor-pointer ${
-                  addMode === 'custom'
-                    ? 'bg-[#ffd04d] border-[#8A5A2B]'
-                    : 'bg-[#fffaf0] border-[#dfc19a]'
-                }`}
+
+              {/* Área interior útil */}
+              <div
+                className="relative z-10 flex flex-col h-full pt-[42px] pb-[24px] px-[24px] overflow-hidden"
+                dir="rtl"
               >
-                <ArabicText
-                  ar="✏️ عادة خاصة بيك"
-                  translit="Ada khassa beek"
-                  es="Tu propio hábito"
-                  en="Custom habit"
-                  variant="button"
-                />
-              </button>
-            </div>
+                {/* Encabezado fijo */}
+                <div className="shrink-0 text-center mb-2">
+                  <ArabicText
+                    ar="✨ إضافة عادة جديدة"
+                    translit="Edafet ada gedeeda"
+                    es="Agregar hábito"
+                    en="Add new habit"
+                    variant="header"
+                    className="items-center text-center"
+                  />
+                </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-2.5">
-              {addMode === 'suggested' ? (
-                <>
-                  <div className="flex gap-1.5 overflow-x-auto pb-1">
-                    {HABIT_CATEGORIES.map((cat) => (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => setSelectedCat(cat.id)}
-                        className={`px-2.5 py-1 rounded-2xl whitespace-nowrap border-2 shrink-0 cursor-pointer ${
-                          selectedCat === cat.id
-                            ? 'bg-[#ffd04d] border-[#8A5A2B]'
-                            : 'bg-[#FFF5DE] border-[#D6B48A]'
-                        }`}
-                      >
-                        <ArabicText
-                          ar={`${cat.icon} ${cat.labelAr}`}
-                          translit={cat.translit}
-                          es={cat.labelEs}
-                          en={cat.labelEn}
-                          variant="tab"
-                        />
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="space-y-2">
-                    {SUGGESTED_HABITS.filter((s) => s.category === selectedCat).map((s) => {
-                      const added = existingIds.has(s.id);
-                      return (
-                        <div
-                          key={s.id}
-                          className="cozy-card-soft p-2.5 flex items-center justify-between gap-2"
-                        >
-                          <div className="flex items-center gap-2 min-w-0">
-                            <span className="text-xl shrink-0">{s.icon}</span>
-                            <div className="min-w-0">
-                              <div className="font-arabic text-xs font-extrabold text-[#3d2314] truncate">
-                                {s.titleAr}
-                              </div>
-                              {showTranslit && s.translit && (
-                                <div className="text-[10px] font-semibold text-[#8a4f24] truncate" dir="ltr">
-                                  {s.translit}
-                                </div>
-                              )}
-                              {showTranslation && (
-                                <div className="text-[11px] font-bold text-[#5c3920] truncate" dir="ltr">
-                                  {isEn ? s.titleEn || s.titleEs : s.titleEs}
-                                </div>
-                              )}
-                            </div>
-                          </div>
-
-                          {added ? (
-                            <div className="px-2 shrink-0">
-                              <ArabicText
-                                ar="✓ موجودة"
-                                translit="Mawgooda"
-                                es="Agregado"
-                                en="Added"
-                                variant="tab"
-                              />
-                            </div>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                sfx.correct();
-                                onAddHabit?.({ ...s, completedToday: false, streak: 0 });
-                                setShowAddModal(false);
-                              }}
-                              className="cozy-btn cozy-btn-green px-2.5 py-1 rounded-xl shrink-0 cursor-pointer"
-                            >
-                              <ArabicText
-                                ar="+ أضف"
-                                translit="Deef"
-                                es="Agregar"
-                                en="Add"
-                                variant="button"
-                              />
-                            </button>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </>
-              ) : (
-                <form onSubmit={handleCreateCustom} className="space-y-2.5">
-                  <div>
-                    <label className="block mb-1">
-                      <ArabicText
-                        ar="اسم العادة *"
-                        translit="Esm el-ada"
-                        es="Nombre del hábito *"
-                        en="Habit name *"
-                        variant="header"
-                        className="items-start text-right"
-                      />
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={titleEs}
-                      onChange={(e) => setTitleEs(e.target.value)}
-                      placeholder={isEn ? 'e.g. Study verbs 20 min' : 'Ej. Estudiar verbos 20 min'}
-                      className="w-full bg-[#FFF9ED] border-2 border-[#C8A176] rounded-xl px-3 py-1.5 text-xs font-bold text-[#3d2314]"
-                      dir="ltr"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block mb-1">
-                      <ArabicText
-                        ar="جملة بالمصري (اختياري)"
-                        translit="Gomla bel-masri (ekhtiyari)"
-                        es="Frase en árabe egipcio (opcional)"
-                        en="Egyptian Arabic phrase (optional)"
-                        variant="header"
-                        className="items-start text-right"
-                      />
-                    </label>
-                    <input
-                      type="text"
-                      value={titleAr}
-                      onChange={(e) => setTitleAr(e.target.value)}
-                      placeholder={
-                        isEn
-                          ? "مثال: أذاكر الأفعال (e.g. Azaker el-af'al)"
-                          : "مثال: أذاكر الأفعال (Ej. Azaker el-af'al)"
-                      }
-                      className="w-full bg-[#FFF9ED] border-2 border-[#C8A176] rounded-xl px-3 py-1.5 text-xs font-bold text-[#3d2314] font-arabic"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block mb-1">
-                      <ArabicText
-                        ar="الأيقونة:"
-                        translit="El-ayqona"
-                        es="Ícono:"
-                        en="Icon:"
-                        variant="header"
-                        className="items-start text-right"
-                      />
-                    </label>
-                    <div className="flex flex-wrap gap-1.5">
-                      {CUSTOM_ICONS.map((ic) => (
-                        <button
-                          key={ic}
-                          type="button"
-                          onClick={() => setIcon(ic)}
-                          className={`w-8 h-8 rounded-xl border-2 text-sm cursor-pointer ${
-                            icon === ic ? 'bg-[#ffd04d] border-[#5C2E16]' : 'bg-[#FFF9ED] border-[#dfc19a]'
-                          }`}
-                        >
-                          {ic}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setHabitType('check')}
-                      className={`py-1.5 px-2 rounded-xl border-2 cursor-pointer ${
-                        habitType === 'check'
-                          ? 'bg-[#b5eb86] border-[#2E5A1E]'
-                          : 'bg-[#FFF9ED] border-[#dfc19a]'
-                      }`}
-                    >
-                      <ArabicText
-                        ar="✓ علامة سريعة"
-                        translit="Alama saree'a"
-                        es="Marca rápida"
-                        en="Quick check"
-                        variant="button"
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setHabitType('timer')}
-                      className={`py-1.5 px-2 rounded-xl border-2 cursor-pointer ${
-                        habitType === 'timer'
-                          ? 'bg-[#ffd04d] border-[#8A5A2B]'
-                          : 'bg-[#FFF9ED] border-[#dfc19a]'
-                      }`}
-                    >
-                      <ArabicText
-                        ar="⏱️ مؤقت تركيز"
-                        translit="Mo'aqqat tarkeez"
-                        es="Temporizador"
-                        en="Focus timer"
-                        variant="button"
-                      />
-                    </button>
-                  </div>
-
-                  {habitType === 'timer' && (
-                    <div className="space-y-1.5">
-                      <div className="flex flex-wrap gap-1">
-                        {DURATION_PRESETS.map((m) => (
-                          <button
-                            key={m}
-                            type="button"
-                            onClick={() => setDurationMinutes(m)}
-                            className={`px-2 py-1 rounded-lg border-2 cursor-pointer ${
-                              Number(durationMinutes) === m
-                                ? 'bg-[#ffd04d] border-[#8A5A2B]'
-                                : 'bg-[#FFF9ED] border-[#dfc19a]'
-                            }`}
-                          >
-                            <ArabicText
-                              ar={`${m} د`}
-                              translit={`${m} d`}
-                              es={`${m} min`}
-                              en={`${m} min`}
-                              variant="tab"
-                            />
-                          </button>
-                        ))}
-                      </div>
-                      <input
-                        type="number"
-                        min={1}
-                        max={180}
-                        value={durationMinutes}
-                        onChange={(e) => setDurationMinutes(e.target.value)}
-                        className="w-24 bg-[#FFF9ED] border-2 border-[#C8A176] rounded-xl px-2.5 py-1 text-xs font-bold text-[#3d2314]"
-                      />
-                    </div>
-                  )}
-
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={isDaily}
-                      onChange={(e) => setIsDaily(e.target.checked)}
-                    />
-                    <ArabicText
-                      ar="تتكرر كل يوم"
-                      translit="Tetkarrar kol youm"
-                      es="Se repite cada día"
-                      en="Repeats every day"
-                      variant="header"
-                      className="items-start text-right"
-                    />
-                  </label>
-
+                {/* Pestañas fijas */}
+                <div className="shrink-0 grid grid-cols-2 gap-1.5 mb-2.5">
                   <button
-                    type="submit"
-                    className="cozy-btn cozy-btn-green w-full py-2 rounded-xl cursor-pointer"
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      setAddMode('custom');
+                    }}
+                    className={`ui-press py-1.5 px-2 rounded-2xl border-2 flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                      addMode === 'custom'
+                        ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] shadow-sm -translate-y-0.5'
+                        : 'bg-[#FFF6E0] border-[#C49A6C]'
+                    }`}
                   >
+                    <img
+                      src="/assets/ui/add_habit/icon_edit.png"
+                      alt=""
+                      draggable={false}
+                      className="w-5 h-5 object-contain shrink-0 pointer-events-none"
+                    />
                     <ArabicText
-                      ar="✓ حفظ العادة"
-                      translit="Hefz el-ada"
-                      es="Guardar hábito"
-                      en="Save habit"
+                      ar="عادة خاصة بيك"
+                      translit="Ada khassa beek"
+                      es="Hábito propio"
+                      en="Custom habit"
                       variant="button"
                     />
                   </button>
-                </form>
-              )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      setAddMode('suggested');
+                    }}
+                    className={`ui-press py-1.5 px-2 rounded-2xl border-2 flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                      addMode === 'suggested'
+                        ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] shadow-sm -translate-y-0.5'
+                        : 'bg-[#FFF6E0] border-[#C49A6C]'
+                    }`}
+                  >
+                    <img
+                      src="/assets/ui/add_habit/icon_calendar.png"
+                      alt=""
+                      draggable={false}
+                      className="w-5 h-5 object-contain shrink-0 pointer-events-none"
+                    />
+                    <ArabicText
+                      ar="عادات جاهزة"
+                      translit="Adat gahza"
+                      es="Hábitos listos"
+                      en="Preset habits"
+                      variant="button"
+                    />
+                  </button>
+                </div>
+
+                {addMode === 'suggested' ? (
+                  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 space-y-2">
+                    <div className="flex gap-1.5 overflow-x-auto pb-1">
+                      {HABIT_CATEGORIES.map((cat) => (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => {
+                            sfx.click();
+                            setSelectedCat(cat.id);
+                          }}
+                          className={`px-2.5 py-1 rounded-2xl whitespace-nowrap border-2 shrink-0 cursor-pointer ${
+                            selectedCat === cat.id
+                              ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324]'
+                              : 'bg-[#FFF6E0] border-[#C49A6C]'
+                          }`}
+                        >
+                          <ArabicText
+                            ar={`${cat.icon} ${cat.labelAr}`}
+                            translit={cat.translit}
+                            es={cat.labelEs}
+                            en={cat.labelEn}
+                            variant="tab"
+                          />
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="space-y-2">
+                      {SUGGESTED_HABITS.filter((s) => s.category === selectedCat).map((s) => {
+                        const added = existingIds.has(s.id);
+                        const sprite = EMOJI_TO_SPRITE[s.icon];
+                        return (
+                          <div
+                            key={s.id}
+                            className="bg-[#FFF8E7] border-2 border-[#D9B68C] rounded-2xl p-2 flex items-center justify-between gap-2"
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              {sprite ? (
+                                <img
+                                  src={sprite}
+                                  alt=""
+                                  draggable={false}
+                                  className="w-7 h-7 object-contain shrink-0 select-none"
+                                />
+                              ) : (
+                                <span className="text-xl shrink-0">{s.icon}</span>
+                              )}
+                              <div className="min-w-0">
+                                <div className="font-arabic text-xs font-extrabold text-[#3d2314] truncate">
+                                  {s.titleAr}
+                                </div>
+                                {showTranslit && s.translit && (
+                                  <div
+                                    className="text-[10px] font-semibold text-[#8a4f24] truncate"
+                                    dir="ltr"
+                                  >
+                                    {s.translit}
+                                  </div>
+                                )}
+                                {showTranslation && (
+                                  <div
+                                    className="text-[10.5px] font-bold text-[#5c3920] truncate"
+                                    dir="ltr"
+                                  >
+                                    {isEn ? s.titleEn || s.titleEs : s.titleEs}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+
+                            {added ? (
+                              <div className="px-1.5 shrink-0">
+                                <ArabicText
+                                  ar="✓ موجودة"
+                                  translit="Mawgooda"
+                                  es="Agregado"
+                                  en="Added"
+                                  variant="tab"
+                                />
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  sfx.correct();
+                                  onAddHabit?.({
+                                    ...s,
+                                    iconSprite: sprite || null,
+                                    completedToday: false,
+                                    streak: 0,
+                                  });
+                                  setShowAddModal(false);
+                                }}
+                                className="cozy-btn cozy-btn-green px-2.5 py-1 rounded-xl shrink-0 cursor-pointer"
+                              >
+                                <ArabicText
+                                  ar="+ أضف"
+                                  translit="Deef"
+                                  es="Agregar"
+                                  en="Add"
+                                  variant="button"
+                                />
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={handleCreateCustom}
+                    className="flex-1 min-h-0 flex flex-col overflow-hidden"
+                  >
+                    {/* Zona desplazable */}
+                    <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 space-y-2.5">
+                      <div>
+                        <label className="block mb-1">
+                          <ArabicText
+                            ar="اسم العادة *"
+                            translit="Esm el-ada"
+                            es="Nombre del hábito *"
+                            en="Habit name *"
+                            variant="header"
+                            className="items-start text-right"
+                          />
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={titleEs}
+                          onChange={(e) => setTitleEs(e.target.value)}
+                          placeholder={isEn ? 'e.g. Study verbs 20 min' : 'Ej. Estudiar verbos 20 min'}
+                          className="w-full py-1.5 px-3 text-sm font-bold text-[#3d2314] rounded-full bg-[#FFFDF7] border-2 border-[#C49A6C] focus:border-[#8B5324] outline-none"
+                          dir="ltr"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block mb-1">
+                          <ArabicText
+                            ar="جملة بالمصري (اختياري)"
+                            translit="Gomla bel-masri (ekhtiyari)"
+                            es="Frase en árabe egipcio (opcional)"
+                            en="Egyptian Arabic phrase (optional)"
+                            variant="header"
+                            className="items-start text-right"
+                          />
+                        </label>
+                        <input
+                          type="text"
+                          value={titleAr}
+                          onChange={(e) => setTitleAr(e.target.value)}
+                          placeholder={
+                            isEn
+                              ? "مثال: أذاكر الأفعال (e.g. Azaker el-af'al)"
+                              : "مثال: أذاكر الأفعال (Ej. Azaker el-af'al)"
+                          }
+                          className="w-full py-1.5 px-3 text-sm font-bold text-[#3d2314] font-arabic rounded-full bg-[#FFFDF7] border-2 border-[#C49A6C] focus:border-[#8B5324] outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block mb-1">
+                          <ArabicText
+                            ar="الأيقونة:"
+                            translit="El-ayqona"
+                            es="Ícono:"
+                            en="Icon:"
+                            variant="header"
+                            className="items-start text-right"
+                          />
+                        </label>
+                        <div className="grid grid-cols-4 gap-1.5">
+                          {HABIT_ICON_OPTIONS.map((opt) => {
+                            const active = icon === opt.emoji;
+                            return (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => {
+                                  sfx.click();
+                                  setIcon(opt.emoji);
+                                }}
+                                className={`ui-press h-11 rounded-2xl border-2 flex items-center justify-center cursor-pointer transition-all ${
+                                  active
+                                    ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] shadow-sm scale-[1.03]'
+                                    : 'bg-[#FFF6E0] border-[#C49A6C] hover:bg-[#FFF0CC]'
+                                }`}
+                              >
+                                <img
+                                  src={opt.src}
+                                  alt={opt.id}
+                                  draggable={false}
+                                  className="w-7 h-7 object-contain select-none pointer-events-none"
+                                />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sfx.click();
+                            setHabitType('check');
+                          }}
+                          className={`ui-press py-1.5 px-1.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
+                            habitType === 'check'
+                              ? 'bg-[#e7f8dc] border-[#2E7D32] shadow-sm'
+                              : 'bg-[#FFF6E0] border-[#C49A6C] opacity-80'
+                          }`}
+                        >
+                          <img
+                            src="/assets/ui/add_habit/btn_quick_check.png"
+                            alt="علامة سريعة"
+                            draggable={false}
+                            className="h-7 w-auto object-contain select-none pointer-events-none"
+                          />
+                          {showTranslit && (
+                            <span className="text-[9px] font-semibold text-[#8a4f24] leading-tight" dir="ltr">
+                              Alama saree&apos;a
+                            </span>
+                          )}
+                          {showTranslation && (
+                            <span className="text-[9px] font-bold text-[#5c3920] leading-tight" dir="ltr">
+                              {isEn ? 'Quick check' : 'Marca rápida'}
+                            </span>
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sfx.click();
+                            setHabitType('timer');
+                          }}
+                          className={`ui-press py-1.5 px-2 rounded-2xl border-2 flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
+                            habitType === 'timer'
+                              ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324] shadow-sm'
+                              : 'bg-[#FFF6E0] border-[#C49A6C]'
+                          }`}
+                        >
+                          <img
+                            src="/assets/ui/add_habit/icon_timer.png"
+                            alt=""
+                            draggable={false}
+                            className="w-6 h-6 object-contain shrink-0 pointer-events-none"
+                          />
+                          <ArabicText
+                            ar="مؤقت تركيز"
+                            translit="Mo'aqqat tarkeez"
+                            es="Temporizador"
+                            en="Focus timer"
+                            variant="button"
+                          />
+                        </button>
+                      </div>
+
+                      {habitType === 'timer' && (
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap gap-1">
+                            {DURATION_PRESETS.map((m) => (
+                              <button
+                                key={m}
+                                type="button"
+                                onClick={() => setDurationMinutes(m)}
+                                className={`px-2 py-0.5 rounded-xl border-2 cursor-pointer ${
+                                  Number(durationMinutes) === m
+                                    ? 'bg-gradient-to-b from-[#FFE066] to-[#F5B82E] border-[#8B5324]'
+                                    : 'bg-[#FFF6E0] border-[#C49A6C]'
+                                }`}
+                              >
+                                <ArabicText
+                                  ar={`${m} د`}
+                                  translit={`${m} d`}
+                                  es={`${m} min`}
+                                  en={`${m} min`}
+                                  variant="tab"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                          <input
+                            type="number"
+                            min={1}
+                            max={180}
+                            value={durationMinutes}
+                            onChange={(e) => setDurationMinutes(e.target.value)}
+                            className="w-24 py-1 px-3 text-xs font-bold text-[#3d2314] rounded-full bg-[#FFFDF7] border-2 border-[#C49A6C] focus:border-[#8B5324] outline-none"
+                          />
+                        </div>
+                      )}
+
+                      <label className="flex items-center gap-2 cursor-pointer pt-0.5">
+                        <input
+                          type="checkbox"
+                          checked={isDaily}
+                          onChange={(e) => setIsDaily(e.target.checked)}
+                          className="w-4 h-4 accent-[#4CAF50] shrink-0"
+                        />
+                        <ArabicText
+                          ar="تتكرر كل يوم"
+                          translit="Tetkarrar kol youm"
+                          es="Se repite cada día"
+                          en="Repeats every day"
+                          variant="header"
+                          className="items-start text-right"
+                        />
+                      </label>
+                    </div>
+
+                    {/* Pie fijo con botón guardar siempre visible */}
+                    <div className="shrink-0 pt-2 flex flex-col items-center">
+                      <button
+                        type="submit"
+                        aria-label="حفظ العادة"
+                        className="ui-press w-full flex flex-col items-center justify-center cursor-pointer"
+                      >
+                        <img
+                          src="/assets/ui/add_habit/btn_save.png"
+                          alt="+ حفظ العادة"
+                          draggable={false}
+                          className="h-11 w-auto max-w-full object-contain select-none"
+                        />
+                        {(showTranslit || showTranslation) && (
+                          <div className="flex items-center justify-center gap-1.5 mt-0.5 text-[9.5px] leading-none" dir="ltr">
+                            {showTranslit && (
+                              <span className="font-semibold text-[#8a4f24]">Hefz el-ada</span>
+                            )}
+                            {showTranslit && showTranslation && (
+                              <span className="text-[#8a4f24]">·</span>
+                            )}
+                            {showTranslation && (
+                              <span className="font-bold text-[#5c3920]">
+                                {isEn ? 'Save habit' : 'Guardar hábito'}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
