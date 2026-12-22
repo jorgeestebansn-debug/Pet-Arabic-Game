@@ -80,7 +80,7 @@ export const PETS = [
 
 PETS.forEach((pet) => {
   const a = PET_ANCHORS[pet.id];
-  pet.sprite = `/assets/pets/${pet.id}.png`;
+  pet.sprite = `/assets/pets/${pet.id}.png?v=2`;
   pet.bodyGroup = a.bodyGroup;
   pet.anchors = {
     ...a,

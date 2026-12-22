@@ -36,7 +36,7 @@ export default function HudBar({
             <img
               src={petSpecies?.sprite}
               alt={gameState.petName}
-              className="w-12 h-12 object-contain pixelated scale-125 translate-y-1"
+              className="w-12 h-12 object-contain scale-115 translate-y-1"
             />
           </div>
 

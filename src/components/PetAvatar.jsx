@@ -124,7 +124,7 @@ export default function PetAvatar({
           alt={pet.nameEs}
           draggable={false}
           style={{ zIndex: 10 }}
-          className="relative w-full h-full object-contain pixelated"
+          className="relative w-full h-full object-contain"
         />
 
         {front.map(renderLayerImg)}
