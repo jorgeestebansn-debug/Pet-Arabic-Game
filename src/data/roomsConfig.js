@@ -246,7 +246,7 @@ export const ROOMS_CONFIG = {
         labelEs: 'Bañera',
         labelEn: 'Bathtub',
         icon: '🛁',
-        positionClass: 'left-[-24%] bottom-[23%] w-[64%] z-[14]',
+        positionClass: 'left-[-24%] bottom-[23%] w-[57%] z-[14]',
         maxHeightClass: 'max-h-none',
         hasFloorShadow: true,
       },
