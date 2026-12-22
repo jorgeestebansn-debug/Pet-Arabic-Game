@@ -31,7 +31,7 @@ export default function RoomStage({
   const validBgId = ROOM_BACKGROUNDS.some((b) => b.id === roomData?.backgroundId)
     ? roomData.backgroundId
     : roomConfig.defaultBackgroundId || 'bg_cozy_wood';
-  const bgSrc = `/assets/backgrounds/${validBgId}.png?v=3`;
+  const bgSrc = `/assets/backgrounds/${validBgId}.png?v=4`;
   const slotsMap = roomData?.slots || {};
 
   const isSleepingInThisRoom =

@@ -315,12 +315,26 @@ export function createEmptySlots(roomId) {
   return Object.fromEntries(cfg.slots.map((s) => [s.id, null]));
 }
 
+export const DEFAULT_BATHROOM_SLOTS = {
+  tub: 'bath_tub_classic',
+  sink: 'bath_sink_mirror',
+  toilet: 'bath_toilet_white',
+  window: 'bath_window_arch',
+  towel_rack: 'bath_towel_rack',
+  bath_mat: 'bath_mat_soft',
+};
+
+export const DEFAULT_BATHROOM_ITEM_IDS = Object.values(DEFAULT_BATHROOM_SLOTS);
+
 export function createDefaultFirstFloorRooms() {
   return ROOMS_LIST.map((cfg) => ({
     id: cfg.id,
     nameAr: cfg.nameAr,
     backgroundId: cfg.defaultBackgroundId,
-    slots: createEmptySlots(cfg.id),
+    slots:
+      cfg.id === 'bathroom'
+        ? { ...createEmptySlots(cfg.id), ...DEFAULT_BATHROOM_SLOTS }
+        : createEmptySlots(cfg.id),
   }));
 }
 

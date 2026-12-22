@@ -80,19 +80,19 @@ export default function ItemPixelIcon({ itemId, className = 'w-12 h-12' }) {
     );
   }
 
-  if (COZY_SLOT_SPRITE_IDS.has(item.id)) {
-    return renderCozySlotSprite(item.id, className);
-  }
-
   if (item.image) {
     return (
       <img
         src={item.image}
         alt={item.nameAr || ''}
         draggable={false}
-        className={`${className} object-contain pixelated select-none`}
+        className={`${className} object-contain select-none`}
       />
     );
+  }
+
+  if (COZY_SLOT_SPRITE_IDS.has(item.id)) {
+    return renderCozySlotSprite(item.id, className);
   }
 
   if (isRoomDecorCategory(item.category)) {
