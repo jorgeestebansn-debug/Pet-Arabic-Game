@@ -120,7 +120,7 @@ export default function RoomStage({
                     <ItemPixelIcon
                       itemId={item}
                       className={`w-full h-auto object-contain object-bottom ${
-                        slot.isRugSlot ? 'max-h-[78px]' : 'max-h-[135px]'
+                        slot.maxHeightClass || (slot.isRugSlot ? 'max-h-[78px]' : 'max-h-[135px]')
                       }`}
                     />
                   </div>
