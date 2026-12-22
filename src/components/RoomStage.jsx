@@ -192,7 +192,7 @@ export default function RoomStage({
 
       {/* Sombra fija de la mascota (oculta mientras duerme en la cama) */}
       {!isSleepingInThisRoom && (
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-[15.5%] z-[19] w-20 h-3.5 rounded-full bg-[#3a1d0d]/28 blur-[1.5px] pointer-events-none" />
+        <div className="absolute left-1/2 -translate-x-1/2 bottom-[15.2%] z-[19] w-20 h-3.5 rounded-full bg-[#3a1d0d]/28 blur-[1.5px] pointer-events-none" />
       )}
 
       {/* Mascota siempre centrada en la parte inferior con animación CSS idle (o sobre la cama al dormir) */}
@@ -204,7 +204,7 @@ export default function RoomStage({
         className={`absolute cursor-pointer transition-all duration-300 ${
           isSleepingInThisRoom
             ? 'left-[24%] -translate-x-1/2 bottom-[33%] z-[18] scale-90'
-            : 'left-1/2 -translate-x-1/2 bottom-[16%] z-[20]'
+            : 'left-1/2 -translate-x-1/2 bottom-[14.5%] z-[20]'
         }`}
       >
         <div
@@ -231,7 +231,7 @@ export default function RoomStage({
                     ? '💤'
                     : null
             }
-            sizeClass="w-36 h-36 sm:w-40 sm:h-40"
+            sizeClass="w-40 h-40 sm:w-44 sm:h-44"
             debugOverrides={debugOverrides}
           />
         </div>

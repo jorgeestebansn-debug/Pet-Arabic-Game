@@ -739,12 +739,12 @@ export const SHOP_ITEMS = [
   { id: 'kitchen_fridge_mint', category: 'furnitureLeft', nameAr: 'تلاجة مينت', descAr: 'تلاجة لطيفة بلون مينت هادي.', price: 130, unlockLevel: 1, roomWidth: 140 },
   { id: 'kitchen_stove_classic', category: 'furnitureRight', nameAr: 'بوتاجاز كلاسيك', descAr: 'بوتاجاز بفرن عشان نطبخ أكل حلو.', price: 135, unlockLevel: 1, roomWidth: 145 },
   { id: 'kitchen_cabinet_wood', category: 'wallDecor', nameAr: 'دولاب مطبخ خشب', descAr: 'دولاب حيط خشبي للمطبخ.', price: 95, unlockLevel: 1, roomWidth: 135 },
-  { id: 'bath_tub_classic', category: 'furnitureLeft', nameAr: 'بانيو برغاوي', descAr: 'بانيو دافي وفيه بطة صفرا.', price: 0, unlockLevel: 1, roomWidth: 185, image: '/assets/bathroom/bath_tub_classic.png' },
-  { id: 'bath_sink_mirror', category: 'furnitureRight', nameAr: 'حوض ومراية', descAr: 'حوض أبيض بمراية خشب حلوة.', price: 0, unlockLevel: 1, roomWidth: 130, image: '/assets/bathroom/bath_sink_mirror.png' },
-  { id: 'bath_toilet_white', category: 'furnitureRight', nameAr: 'تواليت أبيض', descAr: 'تواليت بسيط ونظيف للحمام.', price: 0, unlockLevel: 1, roomWidth: 115, image: '/assets/bathroom/bath_toilet_white.png' },
-  { id: 'bath_window_arch', category: 'window', nameAr: 'شباك خشب بقوس', descAr: 'شباك خشب دافي بزرعة صغيرة.', price: 0, unlockLevel: 1, roomWidth: 130, image: '/assets/bathroom/bath_window_arch.png' },
-  { id: 'bath_towel_rack', category: 'wallDecor', nameAr: 'فوطة وعلاقة', descAr: 'فوطتين ناعمين على علاقة خشب.', price: 0, unlockLevel: 1, roomWidth: 105, image: '/assets/bathroom/bath_towel_rack.png' },
-  { id: 'bath_mat_soft', category: 'rug', nameAr: 'دواسة حمام', descAr: 'دواسة ناعمة بلون أزرق سماوي.', price: 0, unlockLevel: 1, roomWidth: 180, image: '/assets/bathroom/bath_mat_soft.png' },
+  { id: 'bath_tub_classic', category: 'furnitureLeft', nameAr: 'بانيو برغاوي', descAr: 'بانيو دافي وفيه بطة صفرا.', price: 0, unlockLevel: 1, roomWidth: 185, image: '/assets/bathroom/bath_tub_classic.png?v=2' },
+  { id: 'bath_sink_mirror', category: 'furnitureRight', nameAr: 'حوض ومراية', descAr: 'حوض أبيض بمراية خشب حلوة.', price: 0, unlockLevel: 1, roomWidth: 130, image: '/assets/bathroom/bath_sink_mirror.png?v=2' },
+  { id: 'bath_toilet_white', category: 'furnitureRight', nameAr: 'تواليت أبيض', descAr: 'تواليت بسيط ونظيف للحمام.', price: 0, unlockLevel: 1, roomWidth: 115, image: '/assets/bathroom/bath_toilet_white.png?v=2' },
+  { id: 'bath_window_arch', category: 'window', nameAr: 'شباك خشب بقوس', descAr: 'شباك خشب دافي بزرعة صغيرة.', price: 0, unlockLevel: 1, roomWidth: 130, image: '/assets/bathroom/bath_window_arch.png?v=2' },
+  { id: 'bath_towel_rack', category: 'wallDecor', nameAr: 'فوطة وعلاقة', descAr: 'فوطتين ناعمين على علاقة خشب.', price: 0, unlockLevel: 1, roomWidth: 105, image: '/assets/bathroom/bath_towel_rack.png?v=2' },
+  { id: 'bath_mat_soft', category: 'rug', nameAr: 'دواسة حمام', descAr: 'دواسة ناعمة بلون أزرق سماوي.', price: 0, unlockLevel: 1, roomWidth: 180, image: '/assets/bathroom/bath_mat_soft.png?v=2' },
 ];
 
 const DECOR_I18N = {
