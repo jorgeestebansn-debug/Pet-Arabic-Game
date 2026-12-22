@@ -1,4 +1,12 @@
 import { DEFAULT_INITIAL_HABITS } from '../data/suggestedHabits';
+import {
+  FIRST_FLOOR_ROOM_IDS,
+  ROOMS_CONFIG,
+  createDefaultFirstFloorRooms,
+  createEmptySlots,
+  getCompatibleSlotsForItem,
+} from '../data/roomsConfig';
+import { getItemById } from '../data/shopItems';
 
 const STORAGE_KEY = 'masripets_save_v1';
 
@@ -95,11 +103,9 @@ export const DEFAULT_GAME_STATE = {
   neighborFriendship: {},
   neighborMemory: {},
   completedChapters: [],
-  activeRoomId: 'p1_1',
-  ownedBackgrounds: ['bg_blank_white', 'bg_cozy_wood'],
-  houseRooms: [
-    { id: 'p1_1', floor: 1, col: 1, nameAr: 'الصالة', backgroundId: 'bg_cozy_wood', placedItems: [] },
-  ],
+  activeRoomId: 'bedroom',
+  ownedBackgrounds: ['bg_cozy_wood', 'bg_cream_diamond', 'bg_green_stripes', 'bg_blue_tiles'],
+  houseRooms: createDefaultFirstFloorRooms(),
   habits: DEFAULT_INITIAL_HABITS,
   dailyEnergy: 0,
   dailyEnergyGoal: 60,
@@ -123,6 +129,84 @@ export const DEFAULT_GAME_STATE = {
   },
   lastUpdatedAt: Date.now(),
 };
+
+function normalizeFirstFloorRooms(savedRooms, savedEquippedRoom) {
+  const defaults = createDefaultFirstFloorRooms();
+  const byId = new Map(
+    Array.isArray(savedRooms) ? savedRooms.map((r) => [r.id, r]) : []
+  );
+  const alreadyMigrated = FIRST_FLOOR_ROOM_IDS.every((id) => {
+    const r = byId.get(id);
+    return r && r.slots && typeof r.slots === 'object';
+  });
+
+  if (alreadyMigrated) {
+    return FIRST_FLOOR_ROOM_IDS.map((id) => {
+      const cfg = ROOMS_CONFIG[id];
+      const existing = byId.get(id);
+      const baseSlots = createEmptySlots(id);
+      const mergedSlots = { ...baseSlots };
+      for (const slotDef of cfg.slots) {
+        const val = existing.slots?.[slotDef.id];
+        if (typeof val === 'string' && getItemById(val)) {
+          mergedSlots[slotDef.id] = val;
+        }
+      }
+      return {
+        id,
+        nameAr: cfg.nameAr,
+        backgroundId: existing.backgroundId || cfg.defaultBackgroundId,
+        slots: mergedSlots,
+      };
+    });
+  }
+
+  // Migración desde guardado antiguo (placedItems / p1_1 / equippedRoom) hacia las 4 habitaciones fijas
+  const rooms = defaults.map((r) => ({ ...r, slots: { ...r.slots } }));
+  const roomMap = Object.fromEntries(rooms.map((r) => [r.id, r]));
+
+  const placeInFirstMatch = (itemId, preferRoomId = 'bedroom') => {
+    const item = getItemById(itemId);
+    if (!item) return;
+    const compat = getCompatibleSlotsForItem(item);
+    if (!compat.length) return;
+    const order = [preferRoomId, ...FIRST_FLOOR_ROOM_IDS.filter((id) => id !== preferRoomId)];
+    for (const rId of order) {
+      const rCfg = ROOMS_CONFIG[rId];
+      const matchSlot = rCfg.slots.find((s) => compat.includes(s.id) && !roomMap[rId].slots[s.id]);
+      if (matchSlot) {
+        roomMap[rId].slots[matchSlot.id] = itemId;
+        return;
+      }
+    }
+  };
+
+  if (Array.isArray(savedRooms)) {
+    const legacyMain = savedRooms.find((r) => r.id === 'p1_1') || savedRooms[0];
+    if (legacyMain?.backgroundId && legacyMain.backgroundId !== 'bg_blank_white') {
+      roomMap.bedroom.backgroundId = legacyMain.backgroundId;
+    }
+    for (const r of savedRooms) {
+      if (Array.isArray(r.placedItems)) {
+        for (const p of r.placedItems) {
+          if (p?.itemId) {
+            placeInFirstMatch(p.itemId, FIRST_FLOOR_ROOM_IDS.includes(r.id) ? r.id : 'bedroom');
+          }
+        }
+      }
+    }
+  }
+
+  if (savedEquippedRoom && typeof savedEquippedRoom === 'object') {
+    for (const itemId of Object.values(savedEquippedRoom)) {
+      if (typeof itemId === 'string' && itemId) {
+        placeInFirstMatch(itemId, 'bedroom');
+      }
+    }
+  }
+
+  return rooms;
+}
 
 export function loadGameState() {
   try {
@@ -172,9 +256,26 @@ export function loadGameState() {
         }))
       : rawHabits;
 
+    const normalizedRooms = normalizeFirstFloorRooms(migrated.houseRooms, migrated.equippedRoom);
+    const normalizedActiveRoomId = FIRST_FLOOR_ROOM_IDS.includes(migrated.activeRoomId)
+      ? migrated.activeRoomId
+      : 'bedroom';
+    const normalizedBackgrounds = Array.from(
+      new Set([
+        'bg_cozy_wood',
+        'bg_cream_diamond',
+        'bg_green_stripes',
+        'bg_blue_tiles',
+        ...(Array.isArray(migrated.ownedBackgrounds) ? migrated.ownedBackgrounds : []),
+      ])
+    );
+
     return {
       ...DEFAULT_GAME_STATE,
       ...migrated,
+      activeRoomId: normalizedActiveRoomId,
+      ownedBackgrounds: normalizedBackgrounds,
+      houseRooms: normalizedRooms,
       level: Math.max(parsed.level ?? 1, calculateLevelFromXp(xp)),
       stats: mergedStats,
       equipped: {

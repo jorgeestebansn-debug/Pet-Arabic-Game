@@ -1,6 +1,7 @@
 import React from 'react';
 import { getItemById, isRoomDecorCategory, PET_WEAR_SLOTS } from '../data/shopItems';
 import { renderRoomDecorItem } from './RoomBackground';
+import { COZY_SLOT_SPRITE_IDS, renderCozySlotSprite } from './CozySlotSprites';
 
 /**
  * Renderiza el icono de cualquier ítem:
@@ -77,6 +78,10 @@ export default function ItemPixelIcon({ itemId, className = 'w-12 h-12' }) {
         )}
       </svg>
     );
+  }
+
+  if (COZY_SLOT_SPRITE_IDS.has(item.id)) {
+    return renderCozySlotSprite(item.id, className);
   }
 
   if (item.image) {

@@ -13,6 +13,12 @@ import {
   saveGameState,
 } from './utils/storage';
 import { isRoomDecorCategory } from './data/shopItems';
+import {
+  FIRST_FLOOR_ROOM_IDS,
+  ROOMS_CONFIG,
+  createDefaultFirstFloorRooms,
+  getCompatibleSlotsForItem,
+} from './data/roomsConfig';
 import AdoptionScreen from './components/AdoptionScreen';
 import HudBar from './components/HudBar';
 import RoomBackground from './components/RoomBackground';
@@ -34,7 +40,6 @@ import RpgDialogueScene from './components/RpgDialogueScene';
 import LevelUpModal from './components/LevelUpModal';
 import SceneTransition from './components/SceneTransition';
 import HouseScene from './components/HouseScene';
-import BuildRoomModal from './components/BuildRoomModal';
 import { LanguageProvider } from './context/LanguageContext';
 import ArabicText from './components/common/ArabicText';
 import FocusTimerOverlay from './components/FocusTimerOverlay';
@@ -71,7 +76,6 @@ export default function App() {
   const [transitionText, setTransitionText] = useState('');
   const [houseRoomType, setHouseRoomType] = useState('home'); // 'home' | 'kitchen'
   const [activeStory, setActiveStory] = useState(null); // { neighbor, chapter }
-  const [buildRoomSlot, setBuildRoomSlot] = useState(null);
   const [debugOverrides, setDebugOverrides] = useState({});
 
   const switchSceneWithTransition = (target, customText = '') => {
@@ -287,6 +291,93 @@ export default function App() {
     };
   };
 
+  const assignDecorToFirstFloorRooms = (prev, item, toggleIfSame = false) => {
+    const rooms = prev.houseRooms?.length ? prev.houseRooms : createDefaultFirstFloorRooms();
+    const compat = getCompatibleSlotsForItem(item);
+    if (!compat.length) return rooms;
+    const preferredRoomId = FIRST_FLOOR_ROOM_IDS.includes(prev.activeRoomId)
+      ? prev.activeRoomId
+      : 'bedroom';
+    const order = [
+      preferredRoomId,
+      ...FIRST_FLOOR_ROOM_IDS.filter((id) => id !== preferredRoomId),
+    ];
+    for (const rId of order) {
+      const cfg = ROOMS_CONFIG[rId];
+      const matchSlot = cfg?.slots.find((s) => compat.includes(s.id));
+      if (matchSlot) {
+        return rooms.map((r) => {
+          if (r.id !== rId) return r;
+          const prevVal = r.slots?.[matchSlot.id] || null;
+          return {
+            ...r,
+            slots: {
+              ...(r.slots || {}),
+              [matchSlot.id]: toggleIfSame && prevVal === item.id ? null : item.id,
+            },
+          };
+        });
+      }
+    }
+    return rooms;
+  };
+
+  const handleEquipRoomSlot = (roomId, slotId, itemId) => {
+    setGameState((prev) => {
+      const rooms = prev.houseRooms?.length ? prev.houseRooms : createDefaultFirstFloorRooms();
+      return {
+        ...prev,
+        houseRooms: rooms.map((r) =>
+          r.id === roomId
+            ? {
+                ...r,
+                slots: {
+                  ...(r.slots || {}),
+                  [slotId]: itemId || null,
+                },
+              }
+            : r
+        ),
+      };
+    });
+    if (itemId) {
+      triggerTemporaryReaction('decorate', 'happy');
+    }
+  };
+
+  const handleQuickBuyAndEquip = (roomId, slotId, item) => {
+    if (!item || gameState.coins < item.price) return;
+    setGameState((prev) => {
+      if (prev.coins < item.price) return prev;
+      const rooms = prev.houseRooms?.length ? prev.houseRooms : createDefaultFirstFloorRooms();
+      return {
+        ...prev,
+        coins: prev.coins - item.price,
+        ownedItems: Array.from(new Set([...(prev.ownedItems || []), item.id])),
+        equippedRoom: {
+          ...(prev.equippedRoom || {}),
+          [item.category]: item.id,
+        },
+        houseRooms: rooms.map((r) =>
+          r.id === roomId
+            ? {
+                ...r,
+                slots: {
+                  ...(r.slots || {}),
+                  [slotId]: item.id,
+                },
+              }
+            : r
+        ),
+        stats: {
+          ...prev.stats,
+          happiness: Math.min(100, (prev.stats?.happiness ?? 70) + 10),
+        },
+      };
+    });
+    triggerTemporaryReaction('decorate', 'happy');
+  };
+
   const handleBuyItem = (item) => {
     if (gameState.coins < item.price) return;
     sfx.coin();
@@ -310,6 +401,7 @@ export default function App() {
           ...(prev.equippedRoom || {}),
           [item.category]: item.id,
         },
+        houseRooms: assignDecorToFirstFloorRooms(prev, item, false),
         stats: {
           ...prev.stats,
           happiness: Math.min(100, prev.stats.happiness + 10),
@@ -345,6 +437,7 @@ export default function App() {
             ...(prev.equippedRoom || {}),
             [item.category]: currentInSlot === item.id ? null : item.id,
           },
+          houseRooms: assignDecorToFirstFloorRooms(prev, item, true),
         };
       });
       triggerTemporaryReaction('decorate', 'happy');
@@ -655,7 +748,7 @@ export default function App() {
                     new Set([...(prev.ownedBackgrounds || ['bg_cozy_wood']), bg.id])
                   );
                   const rooms = (prev.houseRooms || []).map((r) =>
-                    r.id === (prev.activeRoomId || 'p1_1')
+                    r.id === (prev.activeRoomId || 'bedroom')
                       ? { ...r, backgroundId: bg.id }
                       : r
                   );
@@ -669,7 +762,7 @@ export default function App() {
                 setGameState((prev) => ({
                   ...prev,
                   houseRooms: (prev.houseRooms || []).map((r) =>
-                    r.id === (prev.activeRoomId || 'p1_1')
+                    r.id === (prev.activeRoomId || 'bedroom')
                       ? { ...r, backgroundId: bgId }
                       : r
                   ),
@@ -732,15 +825,11 @@ export default function App() {
               roomMood={roomMood}
               debugOverrides={isDebugMode ? debugOverrides : null}
               isEditMode={activeTab === 'inventory' || activeTab === 'decor'}
+              editInitialTab={activeTab === 'inventory' ? 'clothes' : 'furniture'}
+              showVocabOverlay={activeTab === 'home'}
               onCloseEditMode={() => setActiveTab('home')}
-              onUpdatePlacedItems={(roomId, nextPlaced) => {
-                setGameState((prev) => ({
-                  ...prev,
-                  houseRooms: (prev.houseRooms || []).map((r) =>
-                    r.id === roomId ? { ...r, placedItems: nextPlaced } : r
-                  ),
-                }));
-              }}
+              onEquipRoomSlot={handleEquipRoomSlot}
+              onQuickBuyAndEquip={handleQuickBuyAndEquip}
               onApplyBackground={(roomId, bgId) => {
                 setGameState((prev) => ({
                   ...prev,
@@ -753,8 +842,6 @@ export default function App() {
               onSelectRoom={(roomId) =>
                 setGameState((prev) => ({ ...prev, activeRoomId: roomId }))
               }
-              onRequestBuildRoom={(slot) => setBuildRoomSlot(slot)}
-              onOpenBackgroundShop={() => setActiveTab('shop')}
               onPetTap={() => {
                 sfx.correct();
                 setRoomOverrideLine(null);
@@ -814,35 +901,6 @@ export default function App() {
             onCancelTimer={() =>
               setGameState((prev) => ({ ...prev, activeTimer: null }))
             }
-          />
-        )}
-
-        {buildRoomSlot && (
-          <BuildRoomModal
-            slot={buildRoomSlot}
-            coins={gameState.coins}
-            onConfirm={(slot, customName, customIcon) => {
-              if (gameState.coins < slot.cost) return;
-              setGameState((prev) => {
-                const newRoom = {
-                  id: slot.id,
-                  floor: slot.floor,
-                  col: slot.col,
-                  nameAr: customName,
-                  icon: customIcon || '🏠',
-                  backgroundId: 'bg_blank_white',
-                  placedItems: [],
-                };
-                return {
-                  ...prev,
-                  coins: prev.coins - slot.cost,
-                  activeRoomId: slot.id,
-                  houseRooms: [...(prev.houseRooms || []), newRoom],
-                };
-              });
-              setBuildRoomSlot(null);
-            }}
-            onClose={() => setBuildRoomSlot(null)}
           />
         )}
 
@@ -989,8 +1047,8 @@ export default function App() {
                   setGameState((prev) => {
                     const rooms = prev.houseRooms?.length
                       ? prev.houseRooms
-                      : [{ id: 'p1_1', floor: 1, col: 1, nameAr: 'الصالة', backgroundId: 'bg_cozy_wood', placedItems: [] }];
-                    const targetId = prev.activeRoomId || rooms[0].id;
+                      : createDefaultFirstFloorRooms();
+                    const targetId = prev.activeRoomId || 'bedroom';
                     const updated = rooms.map((r) =>
                       r.id === targetId ? { ...r, backgroundId: bgId } : r
                     );

@@ -725,6 +725,25 @@ export const SHOP_ITEMS = [
   { id: 'art_star', category: 'wallDecor', nameAr: 'لوحة نجمة', descAr: 'برواز بنجمة ذهبية.', price: 60, unlockLevel: 1, roomWidth: 105, image: '/assets/furniture/art_star.png' },
   { id: 'clock_modern', category: 'wallDecor', nameAr: 'ساعة حيط', descAr: 'ساعة حيط كلاسيك مدورة.', price: 75, unlockLevel: 1, roomWidth: 105, image: '/assets/furniture/clock_modern.png' },
   { id: 'wall_shelf_books', category: 'wallDecor', nameAr: 'رف حيط بكتب', descAr: 'رف حيط صغير بكتب وزرعة.', price: 85, unlockLevel: 1, roomWidth: 125, image: '/assets/furniture/wall_shelf_books.png' },
+
+  // ==================== أثاث الصالة وأوضة النوم للرانورات الثابتة ====================
+  { id: 'wardrobe_wood', category: 'furnitureRight', nameAr: 'دولاب خشب', descAr: 'دولاب كبير للهدوم.', price: 140, unlockLevel: 1, roomWidth: 165, image: '/assets/furniture/wardrobe_wood.png' },
+  { id: 'dresser_3drawer', category: 'furnitureRight', nameAr: 'تسريحة ٣ أدراج', descAr: 'وحدة أدراج خشبية أنيقة.', price: 115, unlockLevel: 1, roomWidth: 145, image: '/assets/furniture/dresser_3drawer.png' },
+  { id: 'sofa_blue', category: 'furnitureLeft', nameAr: 'كنبة زرقا', descAr: 'كنبة واسعة مريحة للصالة.', price: 150, unlockLevel: 1, roomWidth: 195, image: '/assets/furniture/sofa_blue.png' },
+  { id: 'sofa_cream', category: 'furnitureLeft', nameAr: 'كنبة بيج', descAr: 'كنبة دافية بلون كريمي.', price: 160, unlockLevel: 1, roomWidth: 195, image: '/assets/furniture/sofa_cream.png' },
+  { id: 'sofa_dark', category: 'furnitureLeft', nameAr: 'كنبة سودة', descAr: 'كنبة مودرن مريحة جداً.', price: 155, unlockLevel: 1, roomWidth: 195, image: '/assets/furniture/sofa_dark.png' },
+  { id: 'tv_stand', category: 'furnitureRight', nameAr: 'تلفزيون وترابيزة', descAr: 'شاشة وترابيزة صالة مودرن.', price: 175, unlockLevel: 1, roomWidth: 190, image: '/assets/furniture/tv_stand.png' },
+
+  // ==================== المطبخ والحمام (رانورات ثابتة) ====================
+  { id: 'kitchen_fridge_cream', category: 'furnitureLeft', nameAr: 'تلاجة كريمي', descAr: 'تلاجة دافية بلون كريمي للمطبخ.', price: 120, unlockLevel: 1, roomWidth: 140 },
+  { id: 'kitchen_fridge_mint', category: 'furnitureLeft', nameAr: 'تلاجة مينت', descAr: 'تلاجة لطيفة بلون مينت هادي.', price: 130, unlockLevel: 1, roomWidth: 140 },
+  { id: 'kitchen_stove_classic', category: 'furnitureRight', nameAr: 'بوتاجاز كلاسيك', descAr: 'بوتاجاز بفرن عشان نطبخ أكل حلو.', price: 135, unlockLevel: 1, roomWidth: 145 },
+  { id: 'kitchen_cabinet_wood', category: 'wallDecor', nameAr: 'دولاب مطبخ خشب', descAr: 'دولاب حيط خشبي للمطبخ.', price: 95, unlockLevel: 1, roomWidth: 135 },
+  { id: 'bath_tub_classic', category: 'furnitureLeft', nameAr: 'بانيو برغاوي', descAr: 'بانيو دافي وفيه بطة صفرا.', price: 150, unlockLevel: 1, roomWidth: 185 },
+  { id: 'bath_sink_mirror', category: 'furnitureRight', nameAr: 'حوض ومراية', descAr: 'حوض أبيض بمراية خشب حلوة.', price: 110, unlockLevel: 1, roomWidth: 130 },
+  { id: 'bath_toilet_white', category: 'furnitureRight', nameAr: 'تواليت أبيض', descAr: 'تواليت بسيط ونظيف للحمام.', price: 90, unlockLevel: 1, roomWidth: 115 },
+  { id: 'bath_towel_rack', category: 'wallDecor', nameAr: 'فوطة وعلاقة', descAr: 'فوطتين ناعمين على علاقة خشب.', price: 55, unlockLevel: 1, roomWidth: 105 },
+  { id: 'bath_mat_soft', category: 'rug', nameAr: 'دواسة حمام', descAr: 'دواسة ناعمة بلون أزرق سماوي.', price: 45, unlockLevel: 1, roomWidth: 180 },
 ];
 
 const DECOR_I18N = {
@@ -787,11 +806,104 @@ const DECOR_I18N = {
   shay_nana: { translit: "Shay ben-ne'na'", nameEs: 'Té con menta', nameEn: 'Mint tea' },
   mango_juice: { translit: "Aseer manga sa'e'", nameEs: 'Jugo de mango frío', nameEn: 'Cold mango juice' },
   koshari: { translit: 'Koshari masri', nameEs: 'Koshari egipcio', nameEn: 'Egyptian koshari' },
+  // Muebles para las 4 habitaciones fijas
+  wardrobe_wood: { translit: 'Dolab khashab', nameEs: 'Ropero de madera', nameEn: 'Wooden wardrobe' },
+  dresser_3drawer: { translit: 'Tasreeha talat adrag', nameEs: 'Cómoda de madera', nameEn: 'Wooden dresser' },
+  sofa_blue: { translit: 'Kanaba zarqa', nameEs: 'Sofá azul', nameEn: 'Blue sofa' },
+  sofa_cream: { translit: 'Kanaba beige', nameEs: 'Sofá beige', nameEn: 'Cream sofa' },
+  sofa_dark: { translit: 'Kanaba soda', nameEs: 'Sofá oscuro', nameEn: 'Dark sofa' },
+  tv_stand: { translit: 'Televizyoon w tarabeza', nameEs: 'Mueble con televisor', nameEn: 'TV and stand' },
+  kitchen_fridge_cream: { translit: 'Tallaga krimi', nameEs: 'Refrigerador crema', nameEn: 'Cream fridge' },
+  kitchen_fridge_mint: { translit: 'Tallaga mint', nameEs: 'Refrigerador menta', nameEn: 'Mint fridge' },
+  kitchen_stove_classic: { translit: 'Botagaz klasik', nameEs: 'Estufa clásica', nameEn: 'Classic stove' },
+  kitchen_cabinet_wood: { translit: 'Dolab matbakh khashab', nameEs: 'Alacena de madera', nameEn: 'Wooden kitchen cabinet' },
+  bath_tub_classic: { translit: 'Banyo be-raghawi', nameEs: 'Bañera con espuma', nameEn: 'Bubble bathtub' },
+  bath_sink_mirror: { translit: 'Hod w meraya', nameEs: 'Lavabo con espejo', nameEn: 'Sink with mirror' },
+  bath_toilet_white: { translit: 'Twalet abyad', nameEs: 'Inodoro blanco', nameEn: 'White toilet' },
+  bath_towel_rack: { translit: 'Fota w ellaqa', nameEs: 'Toallero con toallas', nameEn: 'Towel rack' },
+  bath_mat_soft: { translit: 'Dawwaset hammam', nameEs: 'Alfombra de baño', nameEn: 'Bath mat' },
+};
+
+const ITEM_SLOT_TYPES = {
+  // Camas
+  bed_wood_blue: ['bed'],
+  bed_cream_gold: ['bed'],
+  bed_charcoal_royal: ['bed'],
+  bed_arch_green: ['bed'],
+  bed_led_navy: ['bed'],
+  bed_pink_heart: ['bed'],
+  bed_silver_blue: ['bed'],
+  bed_slatted_green: ['bed'],
+  bed_modern_led: ['bed'],
+  // Ventanas (todas las habitaciones)
+  win_dark_plant: ['window'],
+  win_shutter_flowers: ['window'],
+  win_stone_arch: ['window'],
+  win_modern_aluminum: ['window'],
+  win_wood_vines: ['window'],
+  win_bay_roof: ['window'],
+  win_industrial_grid: ['window'],
+  win_dark_arch: ['window'],
+  win_venetian_blinds: ['window'],
+  win_arch_shutters: ['window'],
+  win_tall_double: ['window'],
+  win_cream_vines: ['window'],
+  win_balcony_rail: ['window'],
+  win_gable_attic: ['window'],
+  // Dormitorio & Sala
+  desk_study: ['desk'],
+  table_square: ['desk', 'table'],
+  table_round: ['table'],
+  table_coffee: ['table'],
+  wardrobe_wood: ['wardrobe'],
+  dresser_3drawer: ['wardrobe'],
+  bookshelf_dark: ['wardrobe', 'tv_unit'],
+  cabinet_white: ['wardrobe', 'cabinet'],
+  sofa_blue: ['sofa'],
+  sofa_cream: ['sofa'],
+  sofa_dark: ['sofa'],
+  tv_stand: ['tv_unit'],
+  shelf_plant_books: ['tv_unit'],
+  nightstand_small: ['desk', 'plant'],
+  // Alfombras
+  rug_blue_rect: ['rug', 'bath_mat'],
+  rug_diamond_cream: ['rug'],
+  rug_blue_round: ['rug', 'bath_mat'],
+  rug_green_rect: ['rug'],
+  rug_kilim: ['rug'],
+  rug_nile: ['rug'],
+  // Plantas y lámparas
+  plant_fiddle: ['plant', 'lamp'],
+  deco_plant: ['plant', 'lamp'],
+  lamp_floor_cream: ['lamp', 'plant'],
+  lamp_desk_black: ['lamp', 'plant'],
+  deco_lamp: ['lamp', 'plant'],
+  deco_fanous: ['lamp', 'plant'],
+  // Decoración / Cocina / Baño
+  kitchen_fridge_cream: ['fridge'],
+  kitchen_fridge_mint: ['fridge'],
+  kitchen_stove_classic: ['stove'],
+  kitchen_cabinet_wood: ['cabinet'],
+  wall_shelf_books: ['cabinet', 'decor'],
+  clock_modern: ['decor'],
+  wall_clock: ['decor'],
+  art_mountain: ['decor'],
+  art_star: ['decor'],
+  wall_pyramids: ['decor'],
+  wall_shelf: ['decor'],
+  bath_tub_classic: ['tub'],
+  bath_sink_mirror: ['sink'],
+  bath_toilet_white: ['toilet'],
+  bath_towel_rack: ['towel_rack'],
+  bath_mat_soft: ['bath_mat'],
 };
 
 SHOP_ITEMS.forEach((item) => {
   if (DECOR_I18N[item.id]) {
     Object.assign(item, DECOR_I18N[item.id]);
+  }
+  if (ITEM_SLOT_TYPES[item.id]) {
+    item.slotTypes = ITEM_SLOT_TYPES[item.id];
   }
 });
 
