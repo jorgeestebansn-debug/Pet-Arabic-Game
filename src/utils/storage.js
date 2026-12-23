@@ -2,6 +2,8 @@ import { DEFAULT_INITIAL_HABITS } from '../data/suggestedHabits';
 import {
   DEFAULT_BATHROOM_ITEM_IDS,
   DEFAULT_BATHROOM_SLOTS,
+  DEFAULT_KITCHEN_ITEM_IDS,
+  DEFAULT_KITCHEN_SLOTS,
   FIRST_FLOOR_ROOM_IDS,
   ROOMS_CONFIG,
   createDefaultFirstFloorRooms,
@@ -79,7 +81,7 @@ export const DEFAULT_GAME_STATE = {
     happiness: 82,
     energy: 85,
   },
-  ownedItems: [...DEFAULT_BATHROOM_ITEM_IDS],
+  ownedItems: [...DEFAULT_BATHROOM_ITEM_IDS, ...DEFAULT_KITCHEN_ITEM_IDS],
   foodInventory: {
     aish_baladi: 2,
     tameya: 1,
@@ -156,6 +158,9 @@ function normalizeFirstFloorRooms(savedRooms, savedEquippedRoom) {
       }
       if (id === 'bathroom' && !Object.values(mergedSlots).some(Boolean)) {
         Object.assign(mergedSlots, DEFAULT_BATHROOM_SLOTS);
+      }
+      if (id === 'kitchen' && !Object.values(mergedSlots).some(Boolean)) {
+        Object.assign(mergedSlots, DEFAULT_KITCHEN_SLOTS);
       }
       return {
         id,
@@ -281,6 +286,7 @@ export function loadGameState() {
       ownedItems: Array.from(
         new Set([
           ...DEFAULT_BATHROOM_ITEM_IDS,
+          ...DEFAULT_KITCHEN_ITEM_IDS,
           ...(Array.isArray(migrated.ownedItems) ? migrated.ownedItems : []),
         ])
       ),
