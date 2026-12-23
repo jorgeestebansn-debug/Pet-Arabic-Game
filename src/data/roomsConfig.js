@@ -24,18 +24,20 @@ export const ROOMS_CONFIG = {
         labelEs: 'Cama',
         labelEn: 'Bed',
         icon: '🛏️',
-        positionClass: 'left-[3%] bottom-[29%] w-[42%] z-[14]',
+        positionClass: 'left-[1%] bottom-[24%] w-[43%] z-[14]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: true,
         isBedSlot: true,
       },
       {
         id: 'desk',
-        labelAr: 'مكتب',
-        translit: 'Maktab',
-        labelEs: 'Escritorio',
-        labelEn: 'Desk',
-        icon: '🪑',
-        positionClass: 'right-[5%] bottom-[20%] w-[31%] z-[16]',
+        labelAr: 'كومودينو',
+        translit: 'Komodino',
+        labelEs: 'Mesa de noche',
+        labelEn: 'Nightstand',
+        icon: '🏮',
+        positionClass: 'left-[53%] -translate-x-1/2 bottom-[25.5%] w-[19%] z-[12]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: true,
       },
       {
@@ -45,7 +47,8 @@ export const ROOMS_CONFIG = {
         labelEs: 'Ventana',
         labelEn: 'Window',
         icon: '🪟',
-        positionClass: 'left-1/2 -translate-x-1/2 top-[31.5%] w-[34%] z-[10]',
+        positionClass: 'left-1/2 -translate-x-1/2 top-[22%] w-[43%] z-[10]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: false,
       },
       {
@@ -55,7 +58,8 @@ export const ROOMS_CONFIG = {
         labelEs: 'Ropero',
         labelEn: 'Wardrobe',
         icon: '🚪',
-        positionClass: 'right-[4%] bottom-[31%] w-[30%] z-[13]',
+        positionClass: 'right-[2%] bottom-[24%] w-[28%] z-[13]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: true,
       },
       {
@@ -65,19 +69,32 @@ export const ROOMS_CONFIG = {
         labelEs: 'Alfombra',
         labelEn: 'Rug',
         icon: '🧶',
-        positionClass: 'left-1/2 -translate-x-1/2 bottom-[13%] w-[60%] z-[8]',
+        positionClass: 'left-1/2 -translate-x-1/2 bottom-[11.5%] w-[70%] z-[8]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: false,
         isRugSlot: true,
       },
       {
         id: 'plant',
-        labelAr: 'زرعة',
-        translit: "Zar'a",
-        labelEs: 'Planta',
-        labelEn: 'Plant',
+        labelAr: 'رف',
+        translit: 'Raff',
+        labelEs: 'Repisa',
+        labelEn: 'Shelf',
         icon: '🪴',
-        positionClass: 'left-[5%] bottom-[20%] w-[20%] z-[16]',
-        hasFloorShadow: true,
+        positionClass: 'left-[2%] bottom-[52%] w-[25%] z-[11]',
+        maxHeightClass: 'max-h-none',
+        hasFloorShadow: false,
+      },
+      {
+        id: 'decor',
+        labelAr: 'برواز',
+        translit: 'Berwaz',
+        labelEs: 'Cuadro',
+        labelEn: 'Frame',
+        icon: '🖼️',
+        positionClass: 'right-[2%] bottom-[53%] w-[25%] z-[11]',
+        maxHeightClass: 'max-h-none',
+        hasFloorShadow: false,
       },
     ],
   },
@@ -339,6 +356,18 @@ export function createEmptySlots(roomId) {
   return Object.fromEntries(cfg.slots.map((s) => [s.id, null]));
 }
 
+export const DEFAULT_BEDROOM_SLOTS = {
+  bed: 'bedroom_bed_cozy',
+  desk: 'bedroom_nightstand_lamp',
+  window: 'bedroom_window_curtains',
+  wardrobe: 'bedroom_wardrobe_cozy',
+  rug: 'bedroom_rug_kilim',
+  plant: 'bedroom_shelf_flowers',
+  decor: 'bedroom_frame_meadow',
+};
+
+export const DEFAULT_BEDROOM_ITEM_IDS = Object.values(DEFAULT_BEDROOM_SLOTS);
+
 export const DEFAULT_KITCHEN_SLOTS = {
   fridge: 'kitchen_fridge_cream',
   stove: 'kitchen_stove_classic',
@@ -372,7 +401,9 @@ export function createDefaultFirstFloorRooms() {
         ? { ...createEmptySlots(cfg.id), ...DEFAULT_BATHROOM_SLOTS }
         : cfg.id === 'kitchen'
           ? { ...createEmptySlots(cfg.id), ...DEFAULT_KITCHEN_SLOTS }
-          : createEmptySlots(cfg.id),
+          : cfg.id === 'bedroom'
+            ? { ...createEmptySlots(cfg.id), ...DEFAULT_BEDROOM_SLOTS }
+            : createEmptySlots(cfg.id),
   }));
 }
 
