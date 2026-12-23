@@ -49,6 +49,44 @@ const NEIGHBORHOOD_LOADING_DOTS = {
   ],
 };
 
+const HOME_LOADING_DOTS = {
+  cat: [
+    { left: '43.56%', top: '85.36%' },
+    { left: '50.03%', top: '85.41%' },
+    { left: '56.12%', top: '85.52%' },
+  ],
+  deer: [
+    { left: '43.87%', top: '84.13%' },
+    { left: '50.03%', top: '84.13%' },
+    { left: '56.00%', top: '84.14%' },
+  ],
+  bluebird: [
+    { left: '43.49%', top: '82.31%' },
+    { left: '49.94%', top: '82.33%' },
+    { left: '56.41%', top: '82.32%' },
+  ],
+  panda: [
+    { left: '43.44%', top: '83.92%' },
+    { left: '49.93%', top: '83.92%' },
+    { left: '56.41%', top: '83.94%' },
+  ],
+  rabbit: [
+    { left: '44.37%', top: '83.04%' },
+    { left: '49.92%', top: '82.96%' },
+    { left: '55.47%', top: '83.00%' },
+  ],
+  raccoon: [
+    { left: '43.49%', top: '82.34%' },
+    { left: '49.89%', top: '82.37%' },
+    { left: '56.43%', top: '82.32%' },
+  ],
+  fox: [
+    { left: '43.23%', top: '84.52%' },
+    { left: '49.92%', top: '84.50%' },
+    { left: '56.61%', top: '84.50%' },
+  ],
+};
+
 export default function SceneTransition({ targetScene, petId = 'fox', customText = '' }) {
   const pet = getPetById(petId);
 
@@ -69,10 +107,17 @@ export default function SceneTransition({ targetScene, petId = 'fox', customText
 
   const isNeighborhoodLoading =
     targetScene === 'neighborhood' && !customText && Boolean(NEIGHBORHOOD_LOADING_DOTS[pet.id]);
+  const isHomeLoading =
+    targetScene === 'house' && !customText && Boolean(HOME_LOADING_DOTS[pet.id]);
 
-  if (isNeighborhoodLoading) {
-    const dots = NEIGHBORHOOD_LOADING_DOTS[pet.id];
-    const dotSizeClass = pet.id === 'fox' ? 'w-3.5 h-3.5' : 'w-3 h-3';
+  if (isNeighborhoodLoading || isHomeLoading) {
+    const dots = isNeighborhoodLoading
+      ? NEIGHBORHOOD_LOADING_DOTS[pet.id]
+      : HOME_LOADING_DOTS[pet.id];
+    const dotSizeClass = isHomeLoading || pet.id === 'fox' ? 'w-3.5 h-3.5' : 'w-3 h-3';
+    const imgSrc = isNeighborhoodLoading
+      ? `/assets/ui/loading_neighborhood_${pet.id}.jpg?v=2`
+      : `/assets/ui/loading_home_${pet.id}.jpg?v=1`;
     return (
       <div
         className="absolute inset-0 z-[100] bg-[#f7ebd2] overflow-hidden select-none animate-fade-in-bounce"
@@ -80,7 +125,7 @@ export default function SceneTransition({ targetScene, petId = 'fox', customText
       >
         <div className="relative w-full h-full">
           <img
-            src={`/assets/ui/loading_neighborhood_${pet.id}.jpg?v=2`}
+            src={imgSrc}
             alt={text}
             draggable={false}
             className="w-full h-full object-cover object-center select-none pointer-events-none"
