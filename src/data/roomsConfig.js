@@ -116,7 +116,8 @@ export const ROOMS_CONFIG = {
         labelEs: 'Sofá',
         labelEn: 'Sofa',
         icon: '🛋️',
-        positionClass: 'left-[3%] bottom-[29%] w-[44%] z-[14]',
+        positionClass: 'left-[2%] bottom-[26%] w-[50%] z-[14]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: true,
       },
       {
@@ -126,7 +127,8 @@ export const ROOMS_CONFIG = {
         labelEs: 'Mesa de centro',
         labelEn: 'Coffee table',
         icon: '☕',
-        positionClass: 'left-1/2 -translate-x-1/2 bottom-[27%] w-[29%] z-[15]',
+        positionClass: 'left-[53%] -translate-x-1/2 bottom-[22.5%] w-[28%] z-[15]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: true,
       },
       {
@@ -136,17 +138,19 @@ export const ROOMS_CONFIG = {
         labelEs: 'Ventana',
         labelEn: 'Window',
         icon: '🪟',
-        positionClass: 'left-1/2 -translate-x-1/2 top-[31.5%] w-[34%] z-[10]',
+        positionClass: 'left-1/2 -translate-x-1/2 top-[23%] w-[41%] z-[10]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: false,
       },
       {
         id: 'tv_unit',
-        labelAr: 'تلفزيون',
-        translit: 'Televizyoon',
-        labelEs: 'Mueble TV',
-        labelEn: 'TV unit',
-        icon: '📺',
-        positionClass: 'right-[4%] bottom-[30%] w-[35%] z-[13]',
+        labelAr: 'مكتبة',
+        translit: 'Maktaba',
+        labelEs: 'Estantería',
+        labelEn: 'Bookshelf',
+        icon: '📚',
+        positionClass: 'right-[2%] bottom-[25%] w-[29%] z-[13]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: true,
       },
       {
@@ -156,19 +160,21 @@ export const ROOMS_CONFIG = {
         labelEs: 'Alfombra',
         labelEn: 'Rug',
         icon: '🧶',
-        positionClass: 'left-1/2 -translate-x-1/2 bottom-[13%] w-[60%] z-[8]',
+        positionClass: 'left-1/2 -translate-x-1/2 bottom-[11.5%] w-[68%] z-[8]',
+        maxHeightClass: 'max-h-none',
         hasFloorShadow: false,
         isRugSlot: true,
       },
       {
         id: 'lamp',
-        labelAr: 'أباجورة',
-        translit: 'Abagora',
-        labelEs: 'Lámpara',
-        labelEn: 'Lamp',
-        icon: '🏮',
-        positionClass: 'right-[5%] bottom-[20%] w-[20%] z-[16]',
-        hasFloorShadow: true,
+        labelAr: 'برواز',
+        translit: 'Berwaz',
+        labelEs: 'Cuadro',
+        labelEn: 'Frame',
+        icon: '🖼️',
+        positionClass: 'right-[3%] bottom-[53%] w-[26%] z-[11]',
+        maxHeightClass: 'max-h-none',
+        hasFloorShadow: false,
       },
     ],
   },
@@ -356,6 +362,17 @@ export function createEmptySlots(roomId) {
   return Object.fromEntries(cfg.slots.map((s) => [s.id, null]));
 }
 
+export const DEFAULT_LIVING_SLOTS = {
+  sofa: 'living_sofa_cream',
+  table: 'living_coffee_table',
+  window: 'living_window_plant',
+  tv_unit: 'living_bookshelf_cozy',
+  rug: 'living_rug_terracotta',
+  lamp: 'living_frame_landscape',
+};
+
+export const DEFAULT_LIVING_ITEM_IDS = Object.values(DEFAULT_LIVING_SLOTS);
+
 export const DEFAULT_BEDROOM_SLOTS = {
   bed: 'bedroom_bed_cozy',
   desk: 'bedroom_nightstand_lamp',
@@ -403,7 +420,9 @@ export function createDefaultFirstFloorRooms() {
           ? { ...createEmptySlots(cfg.id), ...DEFAULT_KITCHEN_SLOTS }
           : cfg.id === 'bedroom'
             ? { ...createEmptySlots(cfg.id), ...DEFAULT_BEDROOM_SLOTS }
-            : createEmptySlots(cfg.id),
+            : cfg.id === 'living'
+              ? { ...createEmptySlots(cfg.id), ...DEFAULT_LIVING_SLOTS }
+              : createEmptySlots(cfg.id),
   }));
 }
 

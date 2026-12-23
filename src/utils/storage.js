@@ -6,6 +6,8 @@ import {
   DEFAULT_BEDROOM_SLOTS,
   DEFAULT_KITCHEN_ITEM_IDS,
   DEFAULT_KITCHEN_SLOTS,
+  DEFAULT_LIVING_ITEM_IDS,
+  DEFAULT_LIVING_SLOTS,
   FIRST_FLOOR_ROOM_IDS,
   ROOMS_CONFIG,
   createDefaultFirstFloorRooms,
@@ -87,6 +89,7 @@ export const DEFAULT_GAME_STATE = {
     ...DEFAULT_BATHROOM_ITEM_IDS,
     ...DEFAULT_KITCHEN_ITEM_IDS,
     ...DEFAULT_BEDROOM_ITEM_IDS,
+    ...DEFAULT_LIVING_ITEM_IDS,
   ],
   foodInventory: {
     aish_baladi: 2,
@@ -170,6 +173,9 @@ function normalizeFirstFloorRooms(savedRooms, savedEquippedRoom) {
       }
       if (id === 'bedroom' && !Object.values(mergedSlots).some(Boolean)) {
         Object.assign(mergedSlots, DEFAULT_BEDROOM_SLOTS);
+      }
+      if (id === 'living' && !Object.values(mergedSlots).some(Boolean)) {
+        Object.assign(mergedSlots, DEFAULT_LIVING_SLOTS);
       }
       return {
         id,
@@ -297,6 +303,7 @@ export function loadGameState() {
           ...DEFAULT_BATHROOM_ITEM_IDS,
           ...DEFAULT_KITCHEN_ITEM_IDS,
           ...DEFAULT_BEDROOM_ITEM_IDS,
+          ...DEFAULT_LIVING_ITEM_IDS,
           ...(Array.isArray(migrated.ownedItems) ? migrated.ownedItems : []),
         ])
       ),
