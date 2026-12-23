@@ -1,6 +1,54 @@
 import React, { useEffect } from 'react';
 import { getPetById } from '../data/pets';
 
+const NEIGHBORHOOD_LOADING_DOTS = {
+  cat: [
+    { left: '45.33%', top: '75.30%' },
+    { left: '49.84%', top: '75.24%' },
+    { left: '54.53%', top: '75.25%' },
+  ],
+  rabbit: [
+    { left: '45.25%', top: '75.22%' },
+    { left: '49.78%', top: '75.25%' },
+    { left: '54.32%', top: '75.19%' },
+  ],
+  bluebird: [
+    { left: '45.45%', top: '75.21%' },
+    { left: '49.91%', top: '75.22%' },
+    { left: '54.52%', top: '75.20%' },
+  ],
+  deer: [
+    { left: '45.45%', top: '75.24%' },
+    { left: '49.86%', top: '75.24%' },
+    { left: '54.39%', top: '75.25%' },
+  ],
+  raccoon: [
+    { left: '45.24%', top: '75.48%' },
+    { left: '49.79%', top: '75.24%' },
+    { left: '54.41%', top: '75.17%' },
+  ],
+  panda: [
+    { left: '45.29%', top: '75.24%' },
+    { left: '49.79%', top: '75.27%' },
+    { left: '54.20%', top: '75.23%' },
+  ],
+  penguin: [
+    { left: '45.25%', top: '75.26%' },
+    { left: '49.89%', top: '75.22%' },
+    { left: '54.42%', top: '75.26%' },
+  ],
+  squirrel: [
+    { left: '45.28%', top: '75.21%' },
+    { left: '49.87%', top: '75.22%' },
+    { left: '54.51%', top: '75.15%' },
+  ],
+  fox: [
+    { left: '43.47%', top: '82.42%' },
+    { left: '49.94%', top: '82.42%' },
+    { left: '56.48%', top: '82.43%' },
+  ],
+};
+
 export default function SceneTransition({ targetScene, petId = 'fox', customText = '' }) {
   const pet = getPetById(petId);
 
@@ -19,10 +67,12 @@ export default function SceneTransition({ targetScene, petId = 'fox', customText
       ? 'طالعين نتمشى في الحي...'
       : 'راجعين البيت...');
 
-  const isFoxNeighborhood =
-    petId === 'fox' && targetScene === 'neighborhood' && !customText;
+  const isNeighborhoodLoading =
+    targetScene === 'neighborhood' && !customText && Boolean(NEIGHBORHOOD_LOADING_DOTS[pet.id]);
 
-  if (isFoxNeighborhood) {
+  if (isNeighborhoodLoading) {
+    const dots = NEIGHBORHOOD_LOADING_DOTS[pet.id];
+    const dotSizeClass = pet.id === 'fox' ? 'w-3.5 h-3.5' : 'w-3 h-3';
     return (
       <div
         className="absolute inset-0 z-[100] bg-[#f7ebd2] overflow-hidden select-none animate-fade-in-bounce"
@@ -30,25 +80,21 @@ export default function SceneTransition({ targetScene, petId = 'fox', customText
       >
         <div className="relative w-full h-full">
           <img
-            src="/assets/ui/loading_neighborhood_fox.jpg"
+            src={`/assets/ui/loading_neighborhood_${pet.id}.jpg?v=2`}
             alt={text}
             draggable={false}
             className="w-full h-full object-cover object-center select-none pointer-events-none"
           />
           {/* Puntos dorados animados exactamente sobre los 3 círculos del cartel */}
-          {[
-            { left: '45.31%', top: '75.24%', delay: '0ms' },
-            { left: '49.89%', top: '75.23%', delay: '220ms' },
-            { left: '54.63%', top: '75.17%', delay: '440ms' },
-          ].map((dot, idx) => (
+          {dots.map((dot, idx) => (
             <span
               key={idx}
               style={{
                 left: dot.left,
                 top: dot.top,
-                animationDelay: dot.delay,
+                animationDelay: `${idx * 220}ms`,
               }}
-              className="loading-dot-glow absolute w-3 h-3 rounded-full bg-gradient-to-b from-[#fff7b8] via-[#ffd85c] to-[#f4a62a] border border-[#a96b1f]/80 pointer-events-none"
+              className={`loading-dot-glow absolute ${dotSizeClass} rounded-full bg-gradient-to-b from-[#fff7b8] via-[#ffd85c] to-[#f4a62a] border border-[#a96b1f]/80 pointer-events-none`}
             />
           ))}
         </div>
