@@ -77,6 +77,7 @@ export default function App() {
   const [houseRoomType, setHouseRoomType] = useState('home'); // 'home' | 'kitchen'
   const [activeStory, setActiveStory] = useState(null); // { neighbor, chapter }
   const [debugOverrides, setDebugOverrides] = useState({});
+  const [pressedSideBtn, setPressedSideBtn] = useState(null);
 
   const switchSceneWithTransition = (target, customText = '') => {
     if (transitionTarget) return;
@@ -905,114 +906,123 @@ export default function App() {
         )}
 
         {activeTab === 'home' && (
-          <main className="relative z-10 flex-1 flex flex-col justify-between pt-[76px] pb-[98px] px-3 pointer-events-none">
-            {/* Palabra del día (كلمة اليوم) en la esquina superior izquierda */}
-            <div className="pointer-events-none w-full flex justify-start">
-              <DailyWordCard
-                gameState={gameState}
-                onSaveVocabWord={(wordObj) => {
-                  setGameState((prev) => {
-                    const list = prev.savedVocabulary || [];
-                    if (list.some((w) => w.id === wordObj.id || w.ar === wordObj.ar)) {
-                      return prev;
-                    }
-                    return {
-                      ...prev,
-                      savedVocabulary: [wordObj, ...list],
-                    };
+          <>
+            {/* Menú 5 (Capa 15): Cartel colgante de Palabra del Día (superior izquierda) */}
+            <DailyWordCard
+              gameState={gameState}
+              onSaveVocabWord={(wordObj) => {
+                setGameState((prev) => {
+                  const list = prev.savedVocabulary || [];
+                  if (list.some((w) => w.id === wordObj.id || w.ar === wordObj.ar)) {
+                    return prev;
+                  }
+                  return {
+                    ...prev,
+                    savedVocabulary: [wordObj, ...list],
+                  };
+                });
+              }}
+              onClaimDailyWordReward={(dateKey) => {
+                setGameState((prev) => {
+                  if (prev.lastDailyWordDate === dateKey) return prev;
+                  return applyXpAndCoins(prev, 5, 10, {
+                    lastDailyWordDate: dateKey,
                   });
-                }}
-                onClaimDailyWordReward={(dateKey) => {
-                  setGameState((prev) => {
-                    if (prev.lastDailyWordDate === dateKey) return prev;
-                    return applyXpAndCoins(prev, 5, 10, {
-                      lastDailyWordDate: dateKey,
-                    });
-                  });
-                }}
-              />
-            </div>
+                });
+              }}
+            />
 
-            {/* أزرار الجنب بالسبرايتات الجديدة + الصاحب في النص */}
-            <div className="relative flex items-end justify-center pb-5 pointer-events-none">
-              {/* العمود الشمال: المهام • الحي (Town) • السوق */}
-              <div className="absolute left-1 bottom-10 flex flex-col gap-1.5 items-center z-30 pointer-events-auto">
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    setMissionsInitialSubTab('missions');
-                    setActiveTab('missions');
-                  }}
-                  className="ui-press relative w-[66px] h-[80px] cursor-pointer drop-shadow-md"
-                  title="المهام • Missions"
-                >
-                  <img
-                    src="/assets/ui/side_card_missions.png?v=2"
-                    alt="المهام Missions"
-                    className="w-full h-full object-contain pointer-events-none select-none"
-                  />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    switchSceneWithTransition('neighborhood');
-                  }}
-                  className="ui-press relative w-[68px] h-[74px] cursor-pointer drop-shadow-md"
-                  title="الحي • Town"
-                >
-                  <img
-                    src="/assets/ui/side_card_town.png?v=2"
-                    alt="الحي El-haay Town"
-                    className="w-full h-full object-contain pointer-events-none select-none"
-                  />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sfx.click();
-                    switchSceneWithTransition('market', 'داخلين السوق...');
-                  }}
-                  className="ui-press relative w-[68px] h-[74px] cursor-pointer drop-shadow-md"
-                  title="السوق • Market"
-                >
-                  <img
-                    src="/assets/ui/side_card_market.png?v=2"
-                    alt="السوق Market"
-                    className="w-full h-full object-contain pointer-events-none select-none"
-                  />
-                </button>
-              </div>
-
-              {/* الصاحب بيتحرك بحرية جوه HouseScene */}
-              <div className="w-36 h-36 sm:w-40 sm:h-40 pointer-events-none" />
-
-              {/* اليمين: عادات (Habits) */}
+            {/* Menú 4 (Capa 18): Botones flotantes laterales — SOLO 3 botones (المهام، الحي a la izquierda; عادات a la derecha) */}
+            <div
+              style={{ left: '2%', bottom: '15%', width: '16.5%' }}
+              className="absolute z-[18] flex flex-col gap-2 items-center pointer-events-auto select-none"
+            >
               <button
                 type="button"
+                onPointerDown={() => setPressedSideBtn('missions')}
+                onPointerUp={() => setPressedSideBtn(null)}
+                onPointerLeave={() => setPressedSideBtn(null)}
+                onPointerCancel={() => setPressedSideBtn(null)}
                 onClick={() => {
                   sfx.click();
-                  setMissionsInitialSubTab('habits');
+                  setPressedSideBtn(null);
+                  setMissionsInitialSubTab('missions');
                   setActiveTab('missions');
                 }}
-                className={`ui-press pointer-events-auto absolute right-1 bottom-12 z-30 w-[68px] h-[80px] cursor-pointer drop-shadow-md ${
-                  (gameState.habits || []).some((h) => !h.completedToday)
-                    ? 'idle-wiggle'
-                    : ''
-                }`}
-                title="عادات • Habits"
+                className="ui-press relative w-full cursor-pointer bg-transparent border-0 p-0 block drop-shadow-[0_4px_8px_rgba(45,22,8,0.28)]"
+                title="المهام • Missions"
               >
                 <img
-                  src="/assets/ui/side_card_habits.png?v=2"
-                  alt="عادات Habits"
-                  className="w-full h-full object-contain pointer-events-none select-none"
+                  src={
+                    pressedSideBtn === 'missions'
+                      ? '/assets/ui/cozy_hud/side_missions_pressed.png'
+                      : '/assets/ui/cozy_hud/side_missions_normal.png'
+                  }
+                  alt="المهام"
+                  draggable={false}
+                  className="w-full h-auto block object-contain pointer-events-none select-none"
+                />
+              </button>
+
+              <button
+                type="button"
+                onPointerDown={() => setPressedSideBtn('town')}
+                onPointerUp={() => setPressedSideBtn(null)}
+                onPointerLeave={() => setPressedSideBtn(null)}
+                onPointerCancel={() => setPressedSideBtn(null)}
+                onClick={() => {
+                  sfx.click();
+                  setPressedSideBtn(null);
+                  switchSceneWithTransition('neighborhood');
+                }}
+                className="ui-press relative w-full cursor-pointer bg-transparent border-0 p-0 block drop-shadow-[0_4px_8px_rgba(45,22,8,0.28)]"
+                title="الحي • Town"
+              >
+                <img
+                  src={
+                    pressedSideBtn === 'town'
+                      ? '/assets/ui/cozy_hud/side_town_pressed.png'
+                      : '/assets/ui/cozy_hud/side_town_normal.png'
+                  }
+                  alt="الحي"
+                  draggable={false}
+                  className="w-full h-auto block object-contain pointer-events-none select-none"
                 />
               </button>
             </div>
-          </main>
+
+            <button
+              type="button"
+              onPointerDown={() => setPressedSideBtn('habits')}
+              onPointerUp={() => setPressedSideBtn(null)}
+              onPointerLeave={() => setPressedSideBtn(null)}
+              onPointerCancel={() => setPressedSideBtn(null)}
+              onClick={() => {
+                sfx.click();
+                setPressedSideBtn(null);
+                setMissionsInitialSubTab('habits');
+                setActiveTab('missions');
+              }}
+              style={{ right: '2%', bottom: '15.5%', width: '16.5%' }}
+              className={`ui-press absolute z-[18] pointer-events-auto cursor-pointer bg-transparent border-0 p-0 block select-none drop-shadow-[0_4px_8px_rgba(45,22,8,0.28)] ${
+                (gameState.habits || []).some((h) => !h.completedToday)
+                  ? 'idle-wiggle'
+                  : ''
+              }`}
+              title="عادات • Habits"
+            >
+              <img
+                src={
+                  pressedSideBtn === 'habits'
+                    ? '/assets/ui/cozy_hud/side_habits_pressed.png'
+                    : '/assets/ui/cozy_hud/side_habits_normal.png'
+                }
+                alt="عادات"
+                draggable={false}
+                className="w-full h-auto block object-contain pointer-events-none select-none"
+              />
+            </button>
+          </>
         )}
 
         {activeTab !== 'home' && activeTab !== 'inventory' && activeTab !== 'decor' && (
@@ -1310,33 +1320,33 @@ export default function App() {
           </div>
         )}
 
-        {/* الشريط السفلي: البيت • زينة • كلماتي • صحبي • دولابي */}
+        {/* Menú 1 (Capas 20 y 25): Barra inferior completa anclada al borde inferior */}
         {activeTab !== 'inventory' && activeTab !== 'decor' && (
-          <nav className="absolute bottom-2 inset-x-2 z-40 select-none pointer-events-auto">
-            {/* Hojitas decorativas en las esquinas del dock */}
+          <nav
+            style={{ height: '11.5%' }}
+            className="absolute bottom-0 left-0 right-0 z-[25] select-none pointer-events-auto"
+          >
+            {/* Capa 20: Fondo de tela/papel cosido beige a todo lo ancho */}
             <img
-              src="/assets/ui/deco_leaves.png"
+              src="/assets/ui/cozy_hud/nav_bar_bg.png"
               alt=""
-              className="w-10 h-8 object-contain absolute -left-2 -bottom-1 pointer-events-none select-none z-0 opacity-90"
-            />
-            <img
-              src="/assets/ui/deco_leaves.png"
-              alt=""
-              className="w-10 h-8 object-contain absolute -right-2 -bottom-1 -scale-x-100 pointer-events-none select-none z-0 opacity-90"
+              draggable={false}
+              className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none drop-shadow-[0_-4px_10px_rgba(45,22,8,0.22)]"
             />
 
-            <div className="relative z-10 grid grid-cols-5 gap-1 px-1.5 pt-1.5 pb-2 items-end bg-gradient-to-b from-[#fff9ed] to-[#f2dec0] border-[2.5px] border-[#b88652] rounded-[24px] shadow-[0_4px_0_#9d7145,0_8px_18px_rgba(45,22,8,0.28)]">
+            {/* Capa 25: 5 pestañas distribuidas equitativamente (البيت • زينة • كلماتي • صاحبي • دولابي) */}
+            <div className="relative z-[25] w-full h-full grid grid-cols-5 items-end gap-1 px-2 pb-1.5 pt-1">
               {[
-                { id: 'home', spriteKey: 'home', ar: 'البيت', translit: 'El-beit', es: 'Casa', en: 'Home' },
-                { id: 'decor', spriteKey: 'decor', ar: 'زينة', translit: 'Zeena', es: 'Decor', en: 'Decor' },
-                { id: 'vocab', spriteKey: 'words', ar: 'كلماتي', translit: 'Kelmati', es: 'Palabras', en: 'Words', badge: unreadVocabCount },
-                { id: 'pet', spriteKey: 'pet', ar: 'صحبي', translit: 'Sohabi', es: 'Mascota', en: 'Pet' },
-                { id: 'inventory', spriteKey: 'closet', ar: 'دولابي', translit: 'Dolabi', es: 'Armario', en: 'Closet' },
+                { id: 'home', spriteKey: 'home', ar: 'البيت', title: 'البيت • Home' },
+                { id: 'decor', spriteKey: 'decor', ar: 'زينة', title: 'زينة • Decor' },
+                { id: 'vocab', spriteKey: 'words', ar: 'كلماتي', title: 'كلماتي • Words', badge: unreadVocabCount },
+                { id: 'pet', spriteKey: 'pet', ar: 'صاحبي', title: 'صاحبي • Pet' },
+                { id: 'inventory', spriteKey: 'closet', ar: 'دولابي', title: 'دولابي • Closet' },
               ].map((tab) => {
                 const isActive = activeTab === tab.id;
-                const iconSrc = isActive
-                  ? `/assets/ui/nav_${tab.spriteKey}_active.png`
-                  : `/assets/ui/nav_${tab.spriteKey}_inactive.png`;
+                const spriteSrc = isActive
+                  ? `/assets/ui/cozy_hud/nav_${tab.spriteKey}_active.png`
+                  : `/assets/ui/cozy_hud/nav_${tab.spriteKey}_inactive.png`;
 
                 return (
                   <button
@@ -1349,28 +1359,24 @@ export default function App() {
                       }
                       setActiveTab(tab.id);
                     }}
-                    className={`ui-press relative flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1 px-0.5 cursor-pointer transition-all ${
+                    title={tab.title}
+                    aria-label={tab.title}
+                    className={`ui-press relative w-full h-full flex items-end justify-center p-0 bg-transparent border-0 cursor-pointer transition-transform duration-150 ${
                       isActive
-                        ? '-mt-3 bg-gradient-to-b from-[#a8e86b] to-[#68c23b] border-2 border-[#3e7d22] shadow-[0_3px_0_#3e7d22]'
-                        : 'hover:bg-[#ebd3b0]/45'
+                        ? '-translate-y-1.5 scale-[1.08] drop-shadow-[0_4px_8px_rgba(92,50,18,0.32)]'
+                        : 'hover:-translate-y-0.5'
                     } ${tab.badge > 0 && !isActive ? 'idle-wiggle' : ''}`}
                   >
                     {tab.badge > 0 && (
-                      <span className="min-w-4 h-4 px-1 rounded-full bg-[#e53935] border border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute -top-1 right-0.5 shadow-sm z-20">
+                      <span className="min-w-4 h-4 px-1 rounded-full bg-[#e53935] border border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute top-0 right-1 shadow-sm z-30 pointer-events-none">
                         {tab.badge > 99 ? '99+' : tab.badge}
                       </span>
                     )}
                     <img
-                      src={iconSrc}
+                      src={spriteSrc}
                       alt={tab.ar}
-                      className="w-9 h-8 object-contain pointer-events-none select-none drop-shadow-sm"
-                    />
-                    <ArabicText
-                      ar={tab.ar}
-                      translit={tab.translit}
-                      es={tab.es}
-                      en={tab.en}
-                      variant="nav"
+                      draggable={false}
+                      className="w-full h-full max-h-[82px] object-contain pointer-events-none select-none"
                     />
                   </button>
                 );

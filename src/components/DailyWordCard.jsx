@@ -30,7 +30,6 @@ export default function DailyWordCard({
   onClaimDailyWordReward,
 }) {
   const { nativeLang } = useLanguage();
-  const [showMeaning, setShowMeaning] = useState(true);
   const [justClaimedToast, setJustClaimedToast] = useState(false);
 
   const daily = useMemo(() => getDailyWordForToday(), []);
@@ -50,7 +49,7 @@ export default function DailyWordCard({
     }
   };
 
-  const speakWord = (rate) => {
+  const speakWord = (rate = 1.0) => {
     sfx.click();
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -61,7 +60,7 @@ export default function DailyWordCard({
 
   const handleSave = () => {
     if (isSaved) {
-      sfx.click();
+      speakWord(0.8);
       return;
     }
     sfx.correct();
@@ -80,111 +79,87 @@ export default function DailyWordCard({
   };
 
   const meaningText = nativeLang === 'en' ? word.en : word.es;
+  const saveLabel = nativeLang === 'en' ? 'احفظ • Save' : 'احفظ • Guardar';
 
   return (
-    <div className="pointer-events-auto relative z-20 w-[256px] max-w-[66vw] aspect-[732/594] select-none drop-shadow-md -ml-2 -mt-2">
-      {/* Sprite glossy exacto con su relación de aspecto 732x594 */}
-      <img
-        src="/assets/ui/panel_word_of_day.png"
-        alt="كلمة اليوم"
-        className="w-full h-full object-contain pointer-events-none select-none"
-      />
+    <div
+      style={{ left: '1.5%', top: '7.5%', width: '44.5%' }}
+      className="absolute z-[15] pointer-events-auto select-none"
+    >
+      <div className="relative w-full drop-shadow-[0_6px_12px_rgba(45,22,8,0.28)]">
+        {/* Marco colgante de madera con cuerdas, hojas, zorrito, medalla y tarjeta de papel */}
+        <img
+          src="/assets/ui/cozy_hud/wotd_board.png"
+          alt="كلمة اليوم • Word of the Day"
+          draggable={false}
+          className="w-full h-auto block object-contain pointer-events-none select-none"
+        />
 
-      {/* 1. Encabezado centrado a la derecha de la estrella (sin tocarla) */}
-      <div
-        style={{ left: '31%', right: '9%', top: '18.5%', height: '12%' }}
-        className="absolute flex items-center justify-center gap-1"
-      >
-        <span className="text-[10px] font-black text-[#6b3c17] leading-none truncate tracking-tight">
-          {nativeLang === 'en'
-            ? 'كلمة اليوم · Word of the Day'
-            : 'كلمة اليوم · Palabra del día'}
-        </span>
+        {/* Bonus +5 XP toast al interactuar por primera vez hoy */}
         {justClaimedToast && (
-          <span className="text-[8.5px] font-black px-1 py-0.5 rounded-full bg-[#e8f5e9] text-[#2e7d32] shrink-0 animate-bounce">
+          <span className="absolute right-[6%] top-[19%] z-20 px-1.5 py-0.5 rounded-full bg-[#e8f5e9] border border-[#398e2b] text-[9px] font-black text-[#1c4610] shadow-sm animate-bounce pointer-events-none">
             +5
           </span>
         )}
-      </div>
 
-      {/* 2. Palabra árabe + transliteración en el cuerpo crema */}
-      <div
-        style={{ left: '14%', right: '8%', top: '31.5%', height: '29%' }}
-        className="absolute flex flex-col items-center justify-center"
-      >
-        <p
-          className="font-arabic text-xl sm:text-2xl font-black leading-tight text-center text-[#3d2314] truncate max-w-full"
-          dir="rtl"
+        {/* Área interactiva de la tarjeta de papel beige (dentro de los 4 remaches) — toca para escuchar */}
+        <button
+          type="button"
+          onClick={() => speakWord(1.0)}
+          style={{ left: '16%', right: '16%', top: '41%', bottom: '28%' }}
+          className="ui-press absolute flex flex-col items-center justify-center gap-0.5 px-1 cursor-pointer bg-transparent border-0 text-center"
+          title={nativeLang === 'en' ? 'Tap to listen' : 'Toca para escuchar'}
         >
-          {word.ar}
-        </p>
-        <p
-          className="text-xs italic font-bold text-[#7A543E] text-center leading-tight truncate max-w-full"
-          dir="ltr"
-        >
-          {word.translit}
-        </p>
-      </div>
-
-      {/* 3. Significado exactamente dentro de la píldora crema dibujada */}
-      <button
-        type="button"
-        onClick={() => {
-          sfx.click();
-          setShowMeaning((v) => !v);
-        }}
-        style={{ left: '15%', right: '8%', top: '61.5%', height: '12.5%' }}
-        className="ui-press absolute flex items-center justify-center px-2 text-xs font-extrabold text-[#4A2B13] cursor-pointer bg-transparent"
-        title={nativeLang === 'en' ? 'Toggle meaning' : 'Mostrar / ocultar significado'}
-      >
-        {showMeaning ? (
-          <span className="truncate" dir="ltr">
+          <span
+            dir="rtl"
+            className="font-arabic font-black text-[21px] sm:text-[24px] leading-[1.1] text-[#3B2314] truncate max-w-full"
+          >
+            {word.ar}
+          </span>
+          <span
+            dir="ltr"
+            className="font-display font-semibold text-[12px] sm:text-[13px] leading-tight text-[#4A2C16] truncate max-w-full"
+          >
+            {word.translit}
+          </span>
+          <span
+            dir="ltr"
+            className="font-medium text-[11px] sm:text-[12px] leading-tight text-[#5C3A21] truncate max-w-full"
+          >
             {meaningText}
           </span>
-        ) : (
-          <span className="font-arabic text-[11px] text-[#8a4f24]" dir="rtl">
-            🤔 معناها إيه؟
-          </span>
-        )}
-      </button>
+        </button>
 
-      {/* 4. Botón VERDE (izquierda): Audio normal 1.0x (sin emojis) */}
-      <button
-        type="button"
-        onClick={() => speakWord(1.0)}
-        style={{ left: '13.5%', width: '27.0%', top: '76.8%', height: '15.7%' }}
-        className="ui-press absolute flex items-center justify-center gap-1 font-arabic font-black text-[11px] text-[#1c4610] whitespace-nowrap cursor-pointer bg-transparent"
-        title="اسمع (1.0x)"
-      >
-        اسمع
-      </button>
-
-      {/* 5. Botón AZUL (centro): Audio lento 0.75x (sin emojis) */}
-      <button
-        type="button"
-        onClick={() => speakWord(0.75)}
-        style={{ left: '41.8%', width: '25.5%', top: '76.8%', height: '15.7%' }}
-        className="ui-press absolute flex items-center justify-center gap-1 font-arabic font-black text-[11px] text-[#12385c] whitespace-nowrap cursor-pointer bg-transparent"
-        title="بالراحة (0.75x)"
-      >
-        بالراحة
-      </button>
-
-      {/* 6. Botón AMARILLO (derecha): Guardar con tu ícono de marcador */}
-      <button
-        type="button"
-        onClick={handleSave}
-        style={{ left: '69.3%', width: '24.5%', top: '76.8%', height: '15.0%' }}
-        className="ui-press absolute flex items-center justify-center gap-0.5 font-arabic font-black text-[10px] text-[#4a2810] whitespace-nowrap cursor-pointer bg-transparent"
-        title={isSaved ? 'محفوظة' : 'احفظ'}
-      >
-        <img
-          src={isSaved ? '/assets/ui/fx_check.png' : '/assets/ui/icon_bookmark.png'}
-          alt=""
-          className="w-3.5 h-3.5 object-contain pointer-events-none select-none shrink-0"
-        />
-        <span>{isSaved ? 'محفوظة' : 'احفظ'}</span>
-      </button>
+        {/* Botón dorado inferior con listón: Save / Saved */}
+        <button
+          type="button"
+          onClick={handleSave}
+          style={{ left: '11%', right: '11%', top: '76.5%' }}
+          className="ui-press absolute cursor-pointer bg-transparent border-0 p-0 block"
+          title={isSaved ? 'اتحفظ • Saved' : saveLabel}
+        >
+          <div className="relative w-full">
+            <img
+              src={
+                isSaved
+                  ? '/assets/ui/cozy_hud/wotd_btn_saved_glow.png'
+                  : '/assets/ui/cozy_hud/wotd_btn_save_blank.png'
+              }
+              alt={isSaved ? 'اتحفظ • Saved' : saveLabel}
+              draggable={false}
+              className="w-full h-auto block object-contain pointer-events-none select-none"
+            />
+            {!isSaved && (
+              <span
+                style={{ left: '8%', right: '8%', top: '12%', height: '54%' }}
+                className="absolute flex items-center justify-center font-arabic font-black text-[11px] sm:text-[12px] text-[#FFFDF7] drop-shadow-[0_1.5px_2px_rgba(92,50,18,0.85)] whitespace-nowrap pointer-events-none"
+              >
+                {saveLabel}
+              </span>
+            )}
+          </div>
+        </button>
+      </div>
     </div>
   );
 }

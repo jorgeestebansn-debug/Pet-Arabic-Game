@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import RoomStage from './RoomStage';
 import BottomChestDrawer from './BottomChestDrawer';
 import ArabicText from './common/ArabicText';
+import { useLanguage } from '../context/LanguageContext';
 import {
   FIRST_FLOOR_ROOM_IDS,
-  ROOMS_LIST,
+  ROOMS_CONFIG,
   createDefaultFirstFloorRooms,
   getRoomConfig,
 } from '../data/roomsConfig';
@@ -75,6 +76,7 @@ export default function HouseScene({
   onPetTap,
   onSelectRoom,
 }) {
+  const { nativeLang } = useLanguage();
   const rooms = gameState.houseRooms?.length
     ? gameState.houseRooms
     : createDefaultFirstFloorRooms();
@@ -242,63 +244,74 @@ export default function HouseScene({
         />
       </div>
 
-      {/* Selector compacto de las 4 habitaciones del primer piso (esquina superior derecha) */}
+      {/* Menú 3 (Capa 15): Selector colgante de las 4 habitaciones (esquina superior derecha) */}
       {(showVocabOverlay || isEditMode) && (
         <div
           onClick={(e) => e.stopPropagation()}
-          style={{ top: '76px', right: '10px' }}
-          className="absolute z-[18] pointer-events-auto flex flex-col gap-1 w-[138px] p-1.5 rounded-2xl bg-[#FFF6E0]/95 border-2 border-[#8A5A2B] shadow-[0_6px_14px_rgba(45,22,8,0.28)] select-none"
-          dir="rtl"
+          style={{ top: '7.5%', right: '1.5%', width: '48%' }}
+          className="absolute z-[15] pointer-events-auto flex flex-col items-center select-none"
         >
-        <div className="grid grid-cols-2 gap-1">
-          {ROOMS_LIST.map((rCfg) => {
-            const isCurrent = rCfg.id === activeRoomId;
-            return (
-              <button
-                key={rCfg.id}
-                type="button"
-                onClick={() => {
-                  sfx.click();
-                  onSelectRoom?.(rCfg.id);
-                }}
-                className={`ui-press flex flex-col items-center justify-center rounded-xl py-1 px-0.5 border text-center cursor-pointer transition-colors ${
-                  isCurrent
-                    ? 'bg-gradient-to-b from-[#ffe066] to-[#f5b82e] border-[#8A5A2B] text-[#3d2314] shadow-sm'
-                    : 'bg-[#fffaf0] border-[#dfc19a] text-[#6e492e] hover:bg-[#fff0d0]'
-                }`}
-                title={`${rCfg.nameAr} • ${rCfg.nameEs}`}
-              >
-                <span className="text-sm leading-none">{rCfg.icon}</span>
-                <span className="font-arabic font-black text-[9px] leading-tight mt-0.5 truncate max-w-full">
-                  {rCfg.nameAr}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center justify-between gap-1 px-0.5 pt-0.5 border-t border-[#e8cfa9]">
-          <button
-            type="button"
-            onClick={() => handleStepRoom(-1)}
-            aria-label="الغرفة السابقة"
-            className="ui-press w-5 h-5 rounded-full bg-[#fffaf0] border border-[#c49766] text-[#4a2810] text-[10px] font-black flex items-center justify-center cursor-pointer"
-          >
-            ›
-          </button>
-          <span className="font-arabic font-black text-[9.5px] text-[#3d2314] truncate">
-            {activeRoomConfig.icon} {activeRoomConfig.nameAr}
-          </span>
+          {/* Letrero colgante con 2 cuerdas */}
           <button
             type="button"
             onClick={() => handleStepRoom(1)}
-            aria-label="الغرفة التالية"
-            className="ui-press w-5 h-5 rounded-full bg-[#fffaf0] border border-[#c49766] text-[#4a2810] text-[10px] font-black flex items-center justify-center cursor-pointer"
+            className="ui-press relative w-[92%] cursor-pointer bg-transparent border-0 p-0 block drop-shadow-[0_4px_8px_rgba(45,22,8,0.22)]"
+            title={`${activeRoomConfig.nameAr} • ${nativeLang === 'en' ? activeRoomConfig.nameEn : activeRoomConfig.nameEs}`}
           >
-            ‹
+            <img
+              src="/assets/ui/cozy_hud/room_sign_plaque.png"
+              alt={activeRoomConfig.nameAr}
+              draggable={false}
+              className="w-full h-auto block object-contain pointer-events-none select-none"
+            />
+            <span
+              dir="rtl"
+              style={{ left: '5%', right: '5%', top: '53%', bottom: '5%' }}
+              className="absolute flex items-center justify-center gap-1 font-arabic font-extrabold text-[10.5px] sm:text-[11.5px] text-[#3B2314] leading-none truncate pointer-events-none"
+            >
+              <span>▾</span>
+              <span dir="ltr" className="font-display font-bold">
+                {nativeLang === 'en' ? activeRoomConfig.nameEn : activeRoomConfig.nameEs}
+              </span>
+              <span>•</span>
+              <span>{activeRoomConfig.nameAr}</span>
+            </span>
           </button>
+
+          {/* Cuerda horizontal con los 4 banderines (activo con clip metálico y brillo cálido) */}
+          <div className="relative w-full -mt-0.5 drop-shadow-[0_4px_8px_rgba(45,22,8,0.22)]">
+            <img
+              src={`/assets/ui/cozy_hud/room_flags_${activeRoomId}.png`}
+              alt=""
+              draggable={false}
+              className="w-full h-auto block object-contain pointer-events-none select-none"
+            />
+            {/* 4 áreas interactivas exactas alineadas a los 4 banderines (izq -> der: bedroom, living, kitchen, bathroom) */}
+            <div
+              dir="ltr"
+              style={{ left: '7%', right: '7%', top: '8%', bottom: '4%' }}
+              className="absolute grid grid-cols-4 gap-1"
+            >
+              {FIRST_FLOOR_ROOM_IDS.map((rId) => {
+                const rCfg = ROOMS_CONFIG[rId];
+                const label = `${rCfg.nameAr} • ${nativeLang === 'en' ? rCfg.nameEn : rCfg.nameEs}`;
+                return (
+                  <button
+                    key={rId}
+                    type="button"
+                    onClick={() => {
+                      sfx.click();
+                      onSelectRoom?.(rId);
+                    }}
+                    aria-label={label}
+                    title={label}
+                    className="ui-press w-full h-full cursor-pointer bg-transparent border-0 rounded-b-lg"
+                  />
+                );
+              })}
+            </div>
+          </div>
         </div>
-      </div>
       )}
 
       {/* Mini-tarjeta de vocabulario (y controles de cama si aplica) al tocar un mueble equipado */}
