@@ -248,7 +248,7 @@ export default function HouseScene({
       {(showVocabOverlay || isEditMode) && (
         <div
           onClick={(e) => e.stopPropagation()}
-          style={{ top: '7.5%', right: '1.5%', width: '48%' }}
+          style={{ top: '5.2%', right: '1.5%', width: '48%' }}
           className="absolute z-[15] pointer-events-auto flex flex-col items-center select-none"
         >
           {/* Letrero colgante con 2 cuerdas */}

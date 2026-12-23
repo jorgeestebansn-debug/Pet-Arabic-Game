@@ -83,7 +83,7 @@ export default function DailyWordCard({
 
   return (
     <div
-      style={{ left: '1.5%', top: '7.5%', width: '44.5%' }}
+      style={{ left: '1.5%', top: '5.2%', width: '44.5%' }}
       className="absolute z-[15] pointer-events-auto select-none"
     >
       <div className="relative w-full drop-shadow-[0_6px_12px_rgba(45,22,8,0.28)]">

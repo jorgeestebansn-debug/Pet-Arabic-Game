@@ -21,13 +21,13 @@ export default function HudBar({
 
   return (
     <header className="absolute top-0 inset-x-0 z-[25] select-none pointer-events-none">
-      {/* Capa 20: Barra superior de madera cosida a todo lo ancho */}
-      <div className="relative w-full">
+      {/* Capa 20: Barra superior de madera cosida a todo lo ancho (más alta para abrazar el medallón y las cuerdas) */}
+      <div className="relative w-full h-[78px] sm:h-[84px]">
         <img
           src="/assets/ui/cozy_hud/top_bar.png"
           alt=""
           draggable={false}
-          className="w-full h-auto block select-none pointer-events-none drop-shadow-[0_3px_6px_rgba(45,22,8,0.28)]"
+          className="w-full h-full block object-fill select-none pointer-events-none drop-shadow-[0_3px_6px_rgba(45,22,8,0.28)]"
         />
 
         {/* Capa 25: Contenido HUD exactamente alineado sobre la barra de madera */}
@@ -38,7 +38,7 @@ export default function HudBar({
             sfx.click();
             onOpenPetCare?.();
           }}
-          style={{ left: '1.8%', top: '8%', width: '39.5%' }}
+          style={{ left: '1.8%', top: '6%', width: '39.5%' }}
           className="ui-press absolute z-[25] pointer-events-auto cursor-pointer block p-0 bg-transparent border-0"
           title={`${gameState.petName} · مستوى ${gameState.level}`}
         >
@@ -85,7 +85,7 @@ export default function HudBar({
 
             {/* Barra dinámica de progreso XP dentro del contenedor café */}
             <div
-              style={{ left: '54.5%', top: '42%', width: '37.5%', height: '11.5%' }}
+              style={{ left: '53.5%', top: '40.5%', width: '39%', height: '12%' }}
               className="absolute rounded-full overflow-hidden pointer-events-none"
             >
               <div
@@ -98,7 +98,7 @@ export default function HudBar({
 
         {/* 2. Píldora de monedas (centro-derecha) con botón verde + independiente */}
         <div
-          style={{ left: '43%', top: '16%', width: '33.5%' }}
+          style={{ left: '43%', top: '14%', width: '33.5%' }}
           className="absolute z-[25] pointer-events-auto"
         >
           <div className="relative w-full">
@@ -132,7 +132,7 @@ export default function HudBar({
 
         {/* 3. Píldora de corazones (derecha) con botón verde + independiente */}
         <div
-          style={{ right: '2%', top: '16%', width: '20.8%' }}
+          style={{ right: '2%', top: '14%', width: '20.8%' }}
           className="absolute z-[25] pointer-events-auto"
         >
           <div className="relative w-full">
