@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { getLevelProgress } from '../utils/storage';
+import { useLanguage } from '../context/LanguageContext';
 import { sfx } from '../services/sfxService';
 
 export default function HudBar({
@@ -10,8 +11,10 @@ export default function HudBar({
   onOpenShop,
   onOpenPetCare,
 }) {
+  const { nativeLang, showTranslit, showTranslation } = useLanguage();
   const [showNeedsPopover, setShowNeedsPopover] = useState(false);
   const xpInfo = getLevelProgress(gameState.xp);
+  const isEn = nativeLang === 'en';
 
   const avgWellbeing = Math.round(
     (gameState.stats.hunger + gameState.stats.happiness + gameState.stats.energy) / 3
@@ -74,14 +77,31 @@ export default function HudBar({
               Lvl {gameState.level}
             </span>
 
-            {/* Texto superior derecho: مستوى X */}
-            <span
-              dir="rtl"
-              style={{ left: '50%', top: '15%', width: '43%', height: '24%' }}
-              className="absolute flex items-center justify-center font-arabic font-black text-[11px] sm:text-[12px] text-[#3B2314] tabular-nums leading-none truncate pointer-events-none"
+            {/* Texto superior derecho: مستوى X + transliteración / traducción */}
+            <div
+              style={{ left: '49%', top: '12%', width: '45%', height: '28%' }}
+              className="absolute flex flex-col items-center justify-center leading-none pointer-events-none"
             >
-              مستوى {gameState.level}
-            </span>
+              <span
+                dir="rtl"
+                className="font-arabic font-black text-[10.5px] sm:text-[11.5px] text-[#3B2314] tabular-nums leading-none truncate max-w-full"
+              >
+                مستوى {gameState.level}
+              </span>
+              {(showTranslit || showTranslation) && (
+                <span
+                  dir="ltr"
+                  className="text-[7px] sm:text-[7.5px] font-bold text-[#7A543E] leading-none truncate max-w-full mt-[1px]"
+                >
+                  {[
+                    showTranslit ? `Mostawa ${gameState.level}` : '',
+                    showTranslation ? (isEn ? `Lvl ${gameState.level}` : `Nivel ${gameState.level}`) : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
+              )}
+            </div>
 
             {/* Barra dinámica de progreso XP dentro del contenedor café */}
             <div
@@ -169,9 +189,21 @@ export default function HudBar({
       {showNeedsPopover && (
         <div className="mx-3 mt-4 pointer-events-auto rounded-2xl bg-[#FFF8EB]/98 border-2 border-[#8A5A2B] shadow-[0_10px_24px_rgba(45,22,8,0.34)] p-3 space-y-2.5" dir="rtl">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-arabic font-extrabold text-xs text-[#3B2314]">
-              حالة {gameState.petName} ({gameState.petGender === 'f' ? 'بنت' : 'ولد'})
-            </span>
+            <div className="flex flex-col leading-tight">
+              <span className="font-arabic font-extrabold text-xs text-[#3B2314]">
+                حالة {gameState.petName} ({gameState.petGender === 'f' ? 'بنت' : 'ولد'})
+              </span>
+              {(showTranslit || showTranslation) && (
+                <span className="text-[9.5px] font-semibold text-[#7A543E]" dir="ltr">
+                  {[
+                    showTranslit ? `Halet ${gameState.petName}` : '',
+                    showTranslation ? (isEn ? `${gameState.petName}'s status` : `Estado de ${gameState.petName}`) : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
+              )}
+            </div>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -179,10 +211,17 @@ export default function HudBar({
                   sfx.click();
                   onToggleVoiceMute?.();
                 }}
-                className="ui-press px-2 py-0.5 rounded-lg bg-[#faecd5] border border-[#c49766] text-[11px] font-arabic font-bold text-[#4A2C16] cursor-pointer"
+                className="ui-press px-2 py-0.5 rounded-lg bg-[#faecd5] border border-[#c49766] text-[10px] font-arabic font-bold text-[#4A2C16] cursor-pointer leading-tight flex flex-col items-center"
                 title={gameState.settings?.voiceMuted ? 'شغّل الصوت' : 'اكتم الصوت'}
               >
-                {gameState.settings?.voiceMuted ? '🔇 مكتوم' : '🔊 الصوت'}
+                <span>{gameState.settings?.voiceMuted ? '🔇 مكتوم' : '🔊 الصوت'}</span>
+                {(showTranslit || showTranslation) && (
+                  <span className="text-[8px] text-[#7A543E]" dir="ltr">
+                    {gameState.settings?.voiceMuted
+                      ? (isEn ? 'Muted' : 'Silencio')
+                      : (isEn ? 'Sound' : 'Sonido')}
+                  </span>
+                )}
               </button>
               <button
                 type="button"
@@ -191,10 +230,15 @@ export default function HudBar({
                   setShowNeedsPopover(false);
                   onOpenSettings?.();
                 }}
-                className="ui-press px-2 py-0.5 rounded-lg bg-[#faecd5] border border-[#c49766] text-[11px] font-arabic font-bold text-[#4A2C16] cursor-pointer"
+                className="ui-press px-2 py-0.5 rounded-lg bg-[#faecd5] border border-[#c49766] text-[10px] font-arabic font-bold text-[#4A2C16] cursor-pointer leading-tight flex flex-col items-center"
                 title="إعدادات"
               >
-                ⚙️ إعدادات
+                <span>⚙️ إعدادات</span>
+                {(showTranslit || showTranslation) && (
+                  <span className="text-[8px] text-[#7A543E]" dir="ltr">
+                    {isEn ? 'Settings' : 'Ajustes'}
+                  </span>
+                )}
               </button>
               <button
                 type="button"
@@ -213,6 +257,11 @@ export default function HudBar({
                 <span>🍲 الشبع</span>
                 <span className="tabular-nums">{Math.round(gameState.stats.hunger)}%</span>
               </div>
+              {(showTranslit || showTranslation) && (
+                <div className="text-[8.5px] font-semibold text-[#7A543E] truncate" dir="ltr">
+                  {[showTranslit ? 'Shaba' : '', showTranslation ? (isEn ? 'Fullness' : 'Saciedad') : ''].filter(Boolean).join(' · ')}
+                </div>
+              )}
               <div className="h-2 rounded-full bg-[#dcc3a4] overflow-hidden mt-0.5">
                 <div
                   className="h-full bg-[#4ade80] rounded-full"
@@ -225,6 +274,11 @@ export default function HudBar({
                 <span>💛 السعادة</span>
                 <span className="tabular-nums">{Math.round(gameState.stats.happiness)}%</span>
               </div>
+              {(showTranslit || showTranslation) && (
+                <div className="text-[8.5px] font-semibold text-[#7A543E] truncate" dir="ltr">
+                  {[showTranslit ? "Sa'ada" : '', showTranslation ? (isEn ? 'Happiness' : 'Felicidad') : ''].filter(Boolean).join(' · ')}
+                </div>
+              )}
               <div className="h-2 rounded-full bg-[#dcc3a4] overflow-hidden mt-0.5">
                 <div
                   className="h-full bg-[#fbbf24] rounded-full"
@@ -237,6 +291,11 @@ export default function HudBar({
                 <span>⚡ الطاقة</span>
                 <span className="tabular-nums">{Math.round(gameState.stats.energy)}%</span>
               </div>
+              {(showTranslit || showTranslation) && (
+                <div className="text-[8.5px] font-semibold text-[#7A543E] truncate" dir="ltr">
+                  {[showTranslit ? 'Taqa' : '', showTranslation ? (isEn ? 'Energy' : 'Energía') : ''].filter(Boolean).join(' · ')}
+                </div>
+              )}
               <div className="h-2 rounded-full bg-[#dcc3a4] overflow-hidden mt-0.5">
                 <div
                   className="h-full bg-[#38bdf8] rounded-full"

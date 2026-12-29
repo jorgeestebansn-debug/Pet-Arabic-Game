@@ -949,7 +949,7 @@ export default function App() {
                   setMissionsInitialSubTab('missions');
                   setActiveTab('missions');
                 }}
-                className="ui-press relative w-full cursor-pointer bg-transparent border-0 p-0 block drop-shadow-[0_4px_8px_rgba(45,22,8,0.28)]"
+                className="ui-press relative w-full cursor-pointer bg-transparent border-0 p-0 flex flex-col items-center drop-shadow-[0_4px_8px_rgba(45,22,8,0.28)]"
                 title="المهام • Missions"
               >
                 <img
@@ -962,6 +962,14 @@ export default function App() {
                   draggable={false}
                   className="w-full h-auto block object-contain pointer-events-none select-none"
                 />
+                <span className="-mt-1 px-1.5 py-[1px] rounded-full bg-[#FFF6E0]/95 border border-[#c49766] shadow-sm leading-none pointer-events-none">
+                  <ArabicText
+                    translit="El-mahamm"
+                    es="Misiones"
+                    en="Missions"
+                    variant="nav"
+                  />
+                </span>
               </button>
 
               <button
@@ -975,7 +983,7 @@ export default function App() {
                   setPressedSideBtn(null);
                   switchSceneWithTransition('neighborhood');
                 }}
-                className="ui-press relative w-full cursor-pointer bg-transparent border-0 p-0 block drop-shadow-[0_4px_8px_rgba(45,22,8,0.28)]"
+                className="ui-press relative w-full cursor-pointer bg-transparent border-0 p-0 flex flex-col items-center drop-shadow-[0_4px_8px_rgba(45,22,8,0.28)]"
                 title="الحي • Town"
               >
                 <img
@@ -988,6 +996,14 @@ export default function App() {
                   draggable={false}
                   className="w-full h-auto block object-contain pointer-events-none select-none"
                 />
+                <span className="-mt-1 px-1.5 py-[1px] rounded-full bg-[#FFF6E0]/95 border border-[#c49766] shadow-sm leading-none pointer-events-none">
+                  <ArabicText
+                    translit="El-hayy"
+                    es="Barrio"
+                    en="Town"
+                    variant="nav"
+                  />
+                </span>
               </button>
             </div>
 
@@ -1004,7 +1020,7 @@ export default function App() {
                 setActiveTab('missions');
               }}
               style={{ right: '2%', bottom: '15.5%', width: '16.5%' }}
-              className={`ui-press absolute z-[18] pointer-events-auto cursor-pointer bg-transparent border-0 p-0 block select-none drop-shadow-[0_4px_8px_rgba(45,22,8,0.28)] ${
+              className={`ui-press absolute z-[18] pointer-events-auto cursor-pointer bg-transparent border-0 p-0 flex flex-col items-center select-none drop-shadow-[0_4px_8px_rgba(45,22,8,0.28)] ${
                 (gameState.habits || []).some((h) => !h.completedToday)
                   ? 'idle-wiggle'
                   : ''
@@ -1021,6 +1037,14 @@ export default function App() {
                 draggable={false}
                 className="w-full h-auto block object-contain pointer-events-none select-none"
               />
+              <span className="-mt-1 px-1.5 py-[1px] rounded-full bg-[#FFF6E0]/95 border border-[#c49766] shadow-sm leading-none pointer-events-none">
+                <ArabicText
+                  translit="Adat"
+                  es="Hábitos"
+                  en="Habits"
+                  variant="nav"
+                />
+              </span>
             </button>
           </>
         )}
@@ -1335,13 +1359,13 @@ export default function App() {
             />
 
             {/* Capa 25: 5 pestañas distribuidas equitativamente (البيت • زينة • كلماتي • صاحبي • دولابي) */}
-            <div className="relative z-[25] w-full h-full grid grid-cols-5 items-end gap-1 px-2 pb-1.5 pt-1">
+            <div className="relative z-[25] w-full h-full grid grid-cols-5 items-end gap-1 px-2 pb-1 pt-0.5">
               {[
-                { id: 'home', spriteKey: 'home', ar: 'البيت', title: 'البيت • Home' },
-                { id: 'decor', spriteKey: 'decor', ar: 'زينة', title: 'زينة • Decor' },
-                { id: 'vocab', spriteKey: 'words', ar: 'كلماتي', title: 'كلماتي • Words', badge: unreadVocabCount },
-                { id: 'pet', spriteKey: 'pet', ar: 'صاحبي', title: 'صاحبي • Pet' },
-                { id: 'inventory', spriteKey: 'closet', ar: 'دولابي', title: 'دولابي • Closet' },
+                { id: 'home', spriteKey: 'home', ar: 'البيت', translit: 'El-beit', es: 'Casa', en: 'Home', title: 'البيت • Home' },
+                { id: 'decor', spriteKey: 'decor', ar: 'زينة', translit: 'Zeena', es: 'Decor', en: 'Decor', title: 'زينة • Decor' },
+                { id: 'vocab', spriteKey: 'words', ar: 'كلماتي', translit: 'Kelmati', es: 'Palabras', en: 'Words', title: 'كلماتي • Words', badge: unreadVocabCount },
+                { id: 'pet', spriteKey: 'pet', ar: 'صاحبي', translit: 'Sahbi', es: 'Mascota', en: 'Pet', title: 'صاحبي • Pet' },
+                { id: 'inventory', spriteKey: 'closet', ar: 'دولابي', translit: 'Dolabi', es: 'Armario', en: 'Closet', title: 'دولابي • Closet' },
               ].map((tab) => {
                 const isActive = activeTab === tab.id;
                 const spriteSrc = isActive
@@ -1361,9 +1385,9 @@ export default function App() {
                     }}
                     title={tab.title}
                     aria-label={tab.title}
-                    className={`ui-press relative w-full h-full flex items-end justify-center p-0 bg-transparent border-0 cursor-pointer transition-transform duration-150 ${
+                    className={`ui-press relative w-full h-full flex flex-col items-center justify-end p-0 bg-transparent border-0 cursor-pointer transition-transform duration-150 ${
                       isActive
-                        ? '-translate-y-1.5 scale-[1.08] drop-shadow-[0_4px_8px_rgba(92,50,18,0.32)]'
+                        ? '-translate-y-1 scale-[1.06] drop-shadow-[0_4px_8px_rgba(92,50,18,0.32)]'
                         : 'hover:-translate-y-0.5'
                     } ${tab.badge > 0 && !isActive ? 'idle-wiggle' : ''}`}
                   >
@@ -1376,7 +1400,13 @@ export default function App() {
                       src={spriteSrc}
                       alt={tab.ar}
                       draggable={false}
-                      className="w-full h-full max-h-[82px] object-contain pointer-events-none select-none"
+                      className="w-full h-[64%] max-h-[58px] object-contain pointer-events-none select-none"
+                    />
+                    <ArabicText
+                      translit={tab.translit}
+                      es={tab.es}
+                      en={tab.en}
+                      variant="nav"
                     />
                   </button>
                 );

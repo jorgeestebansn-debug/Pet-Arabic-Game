@@ -76,7 +76,7 @@ export default function HouseScene({
   onPetTap,
   onSelectRoom,
 }) {
-  const { nativeLang } = useLanguage();
+  const { nativeLang, showTranslit, showTranslation } = useLanguage();
   const rooms = gameState.houseRooms?.length
     ? gameState.houseRooms
     : createDefaultFirstFloorRooms();
@@ -264,18 +264,34 @@ export default function HouseScene({
               draggable={false}
               className="w-full h-auto block object-contain pointer-events-none select-none"
             />
-            <span
-              dir="rtl"
-              style={{ left: '5%', right: '5%', top: '53%', bottom: '5%' }}
-              className="absolute flex items-center justify-center gap-1 font-arabic font-extrabold text-[10.5px] sm:text-[11.5px] text-[#3B2314] leading-none truncate pointer-events-none"
+            <div
+              style={{ left: '5%', right: '5%', top: '51%', bottom: '4%' }}
+              className="absolute flex flex-col items-center justify-center leading-none pointer-events-none"
             >
-              <span>▾</span>
-              <span dir="ltr" className="font-display font-bold">
-                {nativeLang === 'en' ? activeRoomConfig.nameEn : activeRoomConfig.nameEs}
+              <span
+                dir="rtl"
+                className="flex items-center justify-center gap-1 font-arabic font-extrabold text-[10px] sm:text-[11px] text-[#3B2314] leading-none truncate max-w-full"
+              >
+                <span>▾</span>
+                <span>{activeRoomConfig.nameAr}</span>
+                {showTranslation && (
+                  <>
+                    <span>•</span>
+                    <span dir="ltr" className="font-display font-bold">
+                      {nativeLang === 'en' ? activeRoomConfig.nameEn : activeRoomConfig.nameEs}
+                    </span>
+                  </>
+                )}
               </span>
-              <span>•</span>
-              <span>{activeRoomConfig.nameAr}</span>
-            </span>
+              {showTranslit && activeRoomConfig.translit && (
+                <span
+                  dir="ltr"
+                  className="text-[7.5px] sm:text-[8px] font-semibold italic text-[#7A543E] leading-none truncate max-w-full mt-[1px]"
+                >
+                  {activeRoomConfig.translit}
+                </span>
+              )}
+            </div>
           </button>
 
           {/* Cuerda horizontal con los 4 banderines (activo con clip metálico y brillo cálido) */}
