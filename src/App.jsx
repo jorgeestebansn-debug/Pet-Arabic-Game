@@ -1359,13 +1359,13 @@ export default function App() {
             />
 
             {/* Capa 25: 5 pestañas distribuidas equitativamente (البيت • زينة • كلماتي • صاحبي • دولابي) */}
-            <div className="relative z-[25] w-full h-full grid grid-cols-5 items-end gap-1 px-2 pb-1 pt-0.5">
+            <div className="relative z-[25] w-full h-full grid grid-cols-5 items-end gap-1 px-2 pb-1.5 pt-1">
               {[
-                { id: 'home', spriteKey: 'home', ar: 'البيت', translit: 'El-beit', es: 'Casa', en: 'Home', title: 'البيت • Home' },
-                { id: 'decor', spriteKey: 'decor', ar: 'زينة', translit: 'Zeena', es: 'Decor', en: 'Decor', title: 'زينة • Decor' },
-                { id: 'vocab', spriteKey: 'words', ar: 'كلماتي', translit: 'Kelmati', es: 'Palabras', en: 'Words', title: 'كلماتي • Words', badge: unreadVocabCount },
-                { id: 'pet', spriteKey: 'pet', ar: 'صاحبي', translit: 'Sahbi', es: 'Mascota', en: 'Pet', title: 'صاحبي • Pet' },
-                { id: 'inventory', spriteKey: 'closet', ar: 'دولابي', translit: 'Dolabi', es: 'Armario', en: 'Closet', title: 'دولابي • Closet' },
+                { id: 'home', spriteKey: 'home', ar: 'البيت', es: 'Casa', en: 'Home', title: 'البيت • Home' },
+                { id: 'decor', spriteKey: 'decor', ar: 'زينة', es: 'Decor', en: 'Decor', title: 'زينة • Decor' },
+                { id: 'vocab', spriteKey: 'words', ar: 'كلماتي', es: 'Palabras', en: 'Words', title: 'كلماتي • Words', badge: unreadVocabCount },
+                { id: 'pet', spriteKey: 'pet', ar: 'صاحبي', es: 'Mascota', en: 'Pet', title: 'صاحبي • Pet' },
+                { id: 'inventory', spriteKey: 'closet', ar: 'دولابي', es: 'Armario', en: 'Closet', title: 'دولابي • Closet' },
               ].map((tab) => {
                 const isActive = activeTab === tab.id;
                 const spriteSrc = isActive
@@ -1400,10 +1400,9 @@ export default function App() {
                       src={spriteSrc}
                       alt={tab.ar}
                       draggable={false}
-                      className="w-full h-[64%] max-h-[58px] object-contain pointer-events-none select-none"
+                      className="w-full h-[74%] max-h-[68px] object-contain pointer-events-none select-none"
                     />
                     <ArabicText
-                      translit={tab.translit}
                       es={tab.es}
                       en={tab.en}
                       variant="nav"
