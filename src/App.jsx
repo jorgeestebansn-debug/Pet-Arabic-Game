@@ -1346,10 +1346,7 @@ export default function App() {
 
         {/* Menú 1 (Capas 20 y 25): Barra inferior completa anclada al borde inferior */}
         {activeTab !== 'inventory' && activeTab !== 'decor' && (
-          <nav
-            style={{ height: '11.5%' }}
-            className="absolute bottom-0 left-0 right-0 z-[25] select-none pointer-events-auto"
-          >
+          <nav className="absolute bottom-0 left-0 right-0 h-24 z-[25] select-none pointer-events-auto">
             {/* Capa 20: Fondo de tela/papel cosido beige a todo lo ancho */}
             <img
               src="/assets/ui/cozy_hud/nav_bar_bg.png"
@@ -1358,8 +1355,8 @@ export default function App() {
               className="absolute inset-0 w-full h-full object-fill pointer-events-none select-none drop-shadow-[0_-4px_10px_rgba(45,22,8,0.22)]"
             />
 
-            {/* Capa 25: 5 pestañas distribuidas equitativamente (البيت • زينة • كلماتي • صاحبي • دولابي) */}
-            <div className="relative z-[25] w-full h-full grid grid-cols-5 items-end gap-1 px-2 pb-1.5 pt-1">
+            {/* Capa 25: 5 pestañas centradas estrictamente dentro del marco punteado */}
+            <div className="relative z-[25] w-full h-full box-border flex items-center justify-around px-3 pt-2.5 pb-4">
               {[
                 { id: 'home', spriteKey: 'home', ar: 'البيت', es: 'Casa', en: 'Home', title: 'البيت • Home' },
                 { id: 'decor', spriteKey: 'decor', ar: 'زينة', es: 'Decor', en: 'Decor', title: 'زينة • Decor' },
@@ -1371,6 +1368,8 @@ export default function App() {
                 const spriteSrc = isActive
                   ? `/assets/ui/cozy_hud/nav_${tab.spriteKey}_active.png`
                   : `/assets/ui/cozy_hud/nav_${tab.spriteKey}_inactive.png`;
+                const labelText =
+                  gameState.settings?.studyLanguage === 'en' ? tab.en : tab.es;
 
                 return (
                   <button
@@ -1385,14 +1384,12 @@ export default function App() {
                     }}
                     title={tab.title}
                     aria-label={tab.title}
-                    className={`ui-press relative w-full h-full flex flex-col items-center justify-end p-0 bg-transparent border-0 cursor-pointer transition-transform duration-150 ${
-                      isActive
-                        ? '-translate-y-1 scale-[1.06] drop-shadow-[0_4px_8px_rgba(92,50,18,0.32)]'
-                        : 'hover:-translate-y-0.5'
-                    } ${tab.badge > 0 && !isActive ? 'idle-wiggle' : ''}`}
+                    className={`ui-press relative flex-1 min-w-0 h-full flex flex-col items-center justify-center gap-0.5 p-0 bg-transparent border-0 cursor-pointer transition-transform duration-150 ${
+                      tab.badge > 0 && !isActive ? 'idle-wiggle' : ''
+                    }`}
                   >
                     {tab.badge > 0 && (
-                      <span className="min-w-4 h-4 px-1 rounded-full bg-[#e53935] border border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute top-0 right-1 shadow-sm z-30 pointer-events-none">
+                      <span className="min-w-4 h-4 px-1 rounded-full bg-[#e53935] border border-[#fff9ee] text-[9px] font-black text-white flex items-center justify-center absolute top-0 right-1.5 shadow-sm z-30 pointer-events-none">
                         {tab.badge > 99 ? '99+' : tab.badge}
                       </span>
                     )}
@@ -1400,13 +1397,18 @@ export default function App() {
                       src={spriteSrc}
                       alt={tab.ar}
                       draggable={false}
-                      className="w-full h-[74%] max-h-[68px] object-contain pointer-events-none select-none"
+                      className={`h-12 w-auto max-w-full object-contain pointer-events-none select-none transition-transform duration-150 ${
+                        isActive
+                          ? 'scale-105 origin-top drop-shadow-[0_3px_6px_rgba(92,50,18,0.28)]'
+                          : ''
+                      }`}
                     />
-                    <ArabicText
-                      es={tab.es}
-                      en={tab.en}
-                      variant="nav"
-                    />
+                    <span
+                      dir="ltr"
+                      className="text-[10.5px] font-semibold text-[#4A2C16] leading-none tracking-tight whitespace-nowrap pointer-events-none"
+                    >
+                      {labelText}
+                    </span>
                   </button>
                 );
               })}
